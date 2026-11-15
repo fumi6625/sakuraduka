@@ -181,7 +181,7 @@ const ACT={
  dsMode(m){DS.mode=m;drillSheet(DS.key)},dsN(n){DS.n=+n;drillSheet(DS.key)},dsLv(l){DS.lv=+l;drillSheet(DS.key)},
  drillGo(){drillGo()},
  mistDrill(){const items=weakItems(20).map(freshen);if(!items.length){toast('いまミスはありません');return}closePage();startSession({title:'ミス退治（自由練習）',subj:'総',items,skipBrief:true})},
- naiLog(){const c=naiCalc(),label=($('#naiLabel')||{}).value||'学校のテスト';needPin('テストの結果を記録します（目標の点ではなく、実際の点を入れてあるか確かめてから）。',()=>{S.tl.push({d:today(),tot:Math.round(c.tot),nn:Math.round(c.nn),gk:c.g,label});S.tl=S.tl.slice(-40);save();renderNaiLog();toast('記録した（めやす）')})},
+ naiLog(){const c=naiCalc(),label=($('#naiLabel')||{}).value||'学校のテスト';if(!c.ready){toast('中1・中2の評定を入れてから、記録してね');return}needPin('テストの結果を記録します（目標の点ではなく、実際の点を入れてあるか確かめてから）。',()=>{S.tl.push({d:today(),tot:Math.round(c.tot),nn:Math.round(c.nn),gk:c.g,label});S.tl=S.tl.slice(-40);save();renderNaiLog();toast('記録した（めやす）')})},
  scAdd(){
   const label=($('#scLabel').value||'').trim()||'学校のテスト',m=$('#scMonth').value||today().slice(0,7),sc={};
   for(const j of SC_SJ){const v=$('#scIn'+j).value;if(v==='')continue;const n=+v;if(!(n>=0&&n<=100)){toast('点数は0〜100で入れてね');return}sc[j]=Math.round(n)}
