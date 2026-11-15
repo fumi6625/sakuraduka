@@ -1077,6 +1077,10 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 #memo .mmc.sel{box-shadow:0 0 0 4px var(--yellow)}
 #memo .mmb.sel{outline:3px solid var(--yellow)}
 #memo .mmb{min-height:44px;white-space:nowrap;padding:0 12px}
+
+/* 学校のテストの点数の表 */
+.sct{width:100%;border-collapse:collapse;font-size:15px}.sct th,.sct td{padding:6px 4px;text-align:center;border-bottom:2px solid rgba(var(--line-rgb),.15)}.sct td:first-child,.sct th:first-child{text-align:left;white-space:nowrap}.sct td:first-child{font-size:13px}.sct th{font-size:13px;color:var(--mu)}
+#scBox input{width:100%;min-height:44px;box-sizing:border-box}
 </style>
 <div id="bg" aria-hidden="true"></div>
 <div class="app">
@@ -1156,6 +1160,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 <section class="pg" id="pg-diag" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>いまの学力を知ろう</h1></div>
 <div class="card"><p class="eyebrow px">DIAGNOSIS</p><h1>いまの学力を知ろう</h1>
   <p>点数が低くても大丈夫。ここが「スタート地点」で、あとは上がるだけです。4つのステップで、現在地と目標のズレを見える化します。</p></div>
+ <div class="card" id="scCard"><h2>学校のテストの点数（5教科）</h2><div id="scBox"></div></div>
  <div class="card"><h2>STEP1　通知表の評定を入れる（内申シミュレーター）</h2>
   <p class="mini">中1は学年末、中2は最新の評定を選ぶ。中3は目標の合計を決める。</p>
   <div class="nai" id="naiBox"></div>
@@ -1265,7 +1270,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 <canvas id="fx" aria-hidden="true"></canvas>
 <script id="data">
 /* アプリのバージョン。直したら、ここの数字と日付を上げる（ホームの右上とメニューの下に出る） */
-const APP_VER='さくらクエスト v2.5（11/4・ぜんぶやろう表示）';
+const APP_VER='さくらクエスト v2.6（11/15・テストの点数を反映）';
 const SJL=['国','数','英','理','社'];
 const SJN={国:'国語',数:'数学',英:'英語',理:'理科',社:'社会',総:'総合'};
 const NAI_SUBJ=['国語','社会','数学','理科','英語','音楽','美術','保健体育','技術・家庭'];
@@ -1365,7 +1370,21 @@ const ROADMAP=[
 
 /* 合格への近づき具合の「予定」：週5日（月〜金）・正答率85%で続けた子の、実力の見こみ(K)の進み（月末と入試の日の値）。
    scripts/plan-curve.mjs で作る。教材やルートを変えたら作りなおす（tests/path.test.mjs が、古くなっていないかを確かめる） */
-const PLAN_PATH={"d":["2026-10-18","2026-10-31","2026-11-30","2026-12-31","2027-01-31","2027-02-28","2027-03-31","2027-04-30","2027-05-31","2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31","2027-11-30","2027-12-31","2028-01-31","2028-02-29","2028-03-01"],"K":{英:[0,10,50,108,176,237,301,373,440,518,559,591,631,649,688,743,792,794,795],国:[0,8,31,79,128,179,232,283,329,356,399,432,463,483,506,522,530,547,548],数:[0,8,54,96,115,148,186,193,203,214,223,231,272,279,290,291,301,307,307],理:[0,2,14,36,60,83,112,142,163,192,216,226,237,247,257,264,273,288,291],社:[0,1,15,35,58,83,108,137,159,181,210,242,275,303,334,339,350,365,367]}};
+const PLAN_PATH={"d":["2026-10-18","2026-10-31","2026-11-30","2026-12-31","2027-01-31","2027-02-28","2027-03-31","2027-04-30","2027-05-31","2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31","2027-11-30","2027-12-31","2028-01-31","2028-02-29","2028-03-01"],"K":{英:[0,8,36,71,124,180,236,311,394,481,525,557,582,610,654,723,766,786,790],国:[0,11,44,110,177,241,314,357,382,412,454,480,512,533,547,547,556,564,564],数:[0,28,74,96,122,164,195,202,216,231,235,244,281,287,293,292,301,303,304],理:[0,2,12,31,51,70,96,117,140,159,183,211,228,234,245,250,259,270,271],社:[0,1,20,44,72,98,128,160,187,214,246,273,311,335,348,357,365,378,381]}};
+/* 学校のテストの点数（保護者から受け取った記録。5教科のみ・100点満点）。
+   s＝本人の得点、a＝学年の平均点（わかるときだけ）。d＝実施の月（日はふめい）。
+   はじめて開いたとき、アプリの記録（S.sc）にコピーされる。あとの記録は、診断ページ「学校のテストの点数」から足す。
+   出題への使い方は 35-scores.js：直近3回（新しいほど重く）の点が低い教科ほど、その教科の日を多く・新しい問題を多めに。点が高い教科は、計算のはじめのLvを上げる */
+const SCORES=[
+ {d:'2025-05',label:'中1 1学期 中間',s:{国:59,社:74,数:85,理:69,英:87},a:{国:52.6,社:70.1,数:71.2,理:51.3,英:72.5}},
+ {d:'2025-06',label:'中1 1学期 期末',s:{国:56,社:57,数:70,理:53,英:74},a:{国:49,社:53.6,数:53.6,理:53.2,英:58.9}},
+ {d:'2025-09',label:'中1 2学期 中間',s:{国:66,社:57,数:80,理:83,英:80},a:{国:56.1,社:42.9,数:45.7,理:57.9,英:45.7}},
+ {d:'2025-11',label:'中1 2学期 期末',s:{国:68,社:57,数:79,理:85,英:67},a:{}},
+ {d:'2026-02',label:'中1 学年末',s:{国:59,社:54,数:80,理:74,英:67},a:{国:54.3,社:45.9,数:49.5,理:54.2,英:44.8}},
+ {d:'2026-05',label:'中2 1学期 中間',s:{国:68,社:59,数:82,理:63,英:76},a:{国:50.4,社:54.4,数:54.6,理:56.5,英:54.6}},
+ {d:'2026-06',label:'中2 1学期 期末',s:{国:44,社:72,数:88,理:71,英:65},a:{国:49.3,社:61.1,数:47.3,理:50.7,英:43.3}},
+ {d:'2026-09',label:'中2 2学期 中間',s:{国:40,社:51,数:92,理:78,英:77},a:{}}
+];
 const SJ=[
  {id:'数',c:'#27358a',goal:'大阪府B問題で7割（63点）以上。安全圏は8割。',
   rhythm:['毎日：計算5問（5分）','月・水・金：教科書の例題→類題→章末（各20〜30分）','土：ミス図鑑の再戦と、弱点の単元','日：週ボス（数学2問）'],
@@ -7991,9 +8010,10 @@ let memStore=null;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(e){return memStore}},set(v){memStore=v;try{localStorage.setItem(KEY,v)}catch(e){}}};
 const DEF={nick:'',team:'pink',sound:1,exam:'2028-03-01',xp:0,coin:0,streak:0,best:0,last:'',freeze:1,
  days:{},ms:{},mc:{},got:{},mrw:{},nai:{a:{},b:{},t3:39,gk:315,set:0},diag:{},badges:{},shop:null,gacha:null,
- wk:{},memo:['','',''],tab:'home',sj:'数',dg:'国',srs:{},gx:{},gs:{},light:{},refl:{},rt:null,tot:{n:0,ok:0},rlog:[],tier:'auto',start:'',pin:'',pinOn:0,pinSkip:'',tf:{n:0,ok:0},at:'',subLast:{},sw:{},kh:{},tl:[],theme:'normal',flowAuto:1,pinFail:{n:0,until:0}};
+ wk:{},memo:['','',''],tab:'home',sj:'数',dg:'国',srs:{},gx:{},gs:{},light:{},refl:{},rt:null,tot:{n:0,ok:0},rlog:[],tier:'auto',start:'',pin:'',pinOn:0,pinSkip:'',tf:{n:0,ok:0},at:'',subLast:{},sw:{},kh:{},tl:[],sc:[],scv:0,theme:'normal',flowAuto:1,pinFail:{n:0,until:0}};
 const fresh=()=>{const o=JSON.parse(JSON.stringify(DEF));o.shop=SHOP0.map(x=>({n:x[0],c:x[1]}));o.gacha=GACHA0.slice();return o};
-const norm=o=>{o=o||{};const r=Object.assign(fresh(),o);r.nai=Object.assign({},DEF.nai,o.nai);r.tot=Object.assign({n:0,ok:0},o.tot);r.tf=Object.assign({n:0,ok:0},o.tf);r.pinFail=Object.assign({n:0,until:0},o.pinFail);if(!r.shop)r.shop=fresh().shop;if(!r.gacha)r.gacha=fresh().gacha;return r};
+const norm=o=>{o=o||{};const r=Object.assign(fresh(),o);r.nai=Object.assign({},DEF.nai,o.nai);r.tot=Object.assign({n:0,ok:0},o.tot);r.tf=Object.assign({n:0,ok:0},o.tf);r.pinFail=Object.assign({n:0,until:0},o.pinFail);if(!r.sc||!r.sc.length){r.sc=typeof SCORES!=='undefined'&&!r.scv?JSON.parse(JSON.stringify(SCORES)):(r.sc||[]);r.scv=1}   // 学校のテストの点数：はじめて開いたとき、受け取った記録を入れる（れんぞく日数などの記録は、そのまま引きつぐ）
+if(!r.shop)r.shop=fresh().shop;if(!r.gacha)r.gacha=fresh().gacha;return r};
 let S;
 try{S=norm(JSON.parse(ls.get()||'{}'))}catch(e){S=fresh()}
 const save=()=>ls.set(JSON.stringify(S));
@@ -8702,11 +8722,11 @@ function makeGen(id,lv,seed){
  const g=GEN[id],o=g.f(mulberry(seed),lv);
  return{id:'G:'+id+':'+lv+':'+seed,bank:'MG',subj:g.subj,k:'gen',gid:id,lv,tag:id,q:o.q,accept:o.a||[],disp:o.disp,exp:(o.exp||[]).join('\n'),ch:o.ch||null,unit:o.unit||'',v:o.v};
 }
-const genLv=id=>(S.gs[id]&&S.gs[id].lv)||1;
+const genLv=id=>(S.gs[id]&&S.gs[id].lv)||(GEN[id]?scStartLv(GEN[id].subj):1);
 const newSeed=()=>Math.floor(Math.random()*4e9)+1;
 /* 正答率が高いと難しく、低いとやさしく（直近10問で判断） */
 function genResult(id,ok){
- const s=S.gs[id]||(S.gs[id]={lv:1,rc:[],n:0,ok:0});
+ const s=S.gs[id]||(S.gs[id]={lv:genLv(id),rc:[],n:0,ok:0});
  s.n++;if(ok)s.ok++;s.rc.push(ok?1:0);if(s.rc.length>10)s.rc.shift();
  if(s.rc.length>=8){const acc=sum(s.rc)/s.rc.length;
   if(acc>=.85&&s.lv<3){s.lv++;s.rc=[];return'up'}
@@ -8941,7 +8961,8 @@ const WDP=[
    （週に数日しかやらない子でも、全教科にふれるように）。教科ごとに「最後にやった日」から数える。曜日どおりの教科には3日ぶんの有利をつける */
 function subTypeFor(date,wd){
  let best=wd,bs=-1;
- for(const t of [1,2,3,4,5,6,0]){const l=S.subLast[t],sc=(l?diff(l,date):99)+(t===wd?3:0);if(sc>bs){bs=sc;best=t}}
+ for(const t of [1,2,3,4,5,6,0]){const l=S.subLast[t],sc=(l?diff(l,date):99)+(t===wd?3:0)+(WDP[t].boss||t===6?0:Math.round(scWeak(WDP[t].subj)*3));   // 学校のテストが低い教科は、日が早く回ってくる（−3〜+3日ぶん）
+ if(sc>bs){bs=sc;best=t}}
  return best;
 }
 /* 内訳（カテゴリごとの問題数と、そのうち新しい問題の数） */
@@ -8989,6 +9010,7 @@ function bMem(date,tier,cur,ex){
  const newN=Math.max(minNew,Math.round((total-due.length)*th));
  const PAT=tier>=2?['EW','SQ','EW','OQ','JG','EW','OQ','JK','SQ','EW','JI','OQ','EW','JG','SQ','EW','JK','EW','JI','JS']:effD(date)>=7?['EW','JK','EW','SQ','JK','OQ','EW']:['EW','JK','EW','EW','JK'];   // 新しい問題の配分（20回で：英単語7・社会3・理科3・国語の文法2・漢字2・ことわざ2・類義語1）。日ごとに先頭をずらして、まんべんなく回す
  const cnt={EW:0,JK:0,SQ:0,OQ:0,JG:0,JI:0,JS:0};for(let j=0;j<newN;j++)cnt[PAT[(dn(date)*3+j)%PAT.length]]++;
+ {const wj=scWeak('国'),sh=wj>.3?(wj>.7?2:1):0,jb=['JK','JG','JI'];for(let j=0;j<sh&&cnt.EW>2;j++){cnt.EW--;cnt[jb[(dn(date)+j)%3]]++}}   // 国語のテストの点が低いときは、新しい英単語を1〜2問へらして、国語の新しい問題にまわす
  const sx=exSet(ex,due);
  const ews=ewNew(cnt.EW,sx,date),jks=newItems('JK',cnt.JK,{prefs:cur.jk,ex:sx});
  const sqs=cnt.SQ?newItems('SQ',cnt.SQ,{prefs:cur.sc,ex:sx}):[],oqs=cnt.OQ?newItems('OQ',cnt.OQ,{prefs:cur.so,ex:sx}):[];
@@ -9046,7 +9068,7 @@ function bSub(date,wd0,cur,ex,tier){
  /* 復習がたまっているときだけ、新しい問題をへらす。たまり＝復習される教材の、まだ若い（箱0〜3）期限切れ。
     教科（教材）ごとに数えるので、たまっていない教科は減らさない。その日の主役の教科は、下限まで必ず新しい問題を入れる */
  const th=throttle(date),all=dueCount(true,REVB),gb=all>260?.6:all>160?.8:1;
- const nn=(b,n,min=1)=>{const y=dueCount(true,it=>it.bank===b);return Math.max(min,Math.round(n*(y>60?.4:y>30?.7:1)*gb*th))};
+ const nn=(b,n,min=1)=>{const y=dueCount(true,it=>it.bank===b);return Math.max(min,Math.round(n*(y>60?.4:y>30?.7:1)*gb*th*scFactor(BK[b].subj)))};
  if(wd===1){
   const g=newItems('EG',nn('EG',6,3),{prefs:cur.g,ex}),sx=exSet(ex,g),dg=dueItems(it=>it.bank==='EG'&&!sx.has(it.id),6);
   const ev=[...dueItems(it=>it.bank==='EV'&&!sx.has(it.id),2),...newItems('EV',nn('EV',2),{ex:sx})];
@@ -9333,7 +9355,7 @@ const GOAL_AUTO={
  '2026-11|3':{f:()=>{const m=mistakeStats();return m.all>=10&&m.dead>=5}},
  '2027-02|2':{n:800,f:n=>{const q=qaStat();return q.n>=n&&q.acc>=.8}},
  '2027-02|3':{n:40,mis:1,f:n=>mistakeStats().dead>=n},
- '2027-05|3':{n:100,mis:1,f:n=>mistakeStats().dead>=n},
+ '2027-05|3':{n:70,mis:1,f:n=>mistakeStats().dead>=n},
  '2028-02|2':{n:250,mis:1,f:n=>mistakeStats().dead>=n}};
 const isAutoGoal=(k,i)=>!!GOAL_AUTO[gid(k,i)];
 /* ミスの数の目標は、まちがいの少ない子（正答率が高い子）には、数をへらす（できる子ほど届かなくならないように）。正答率8.5割までは、そのまま */
@@ -9561,6 +9583,26 @@ function levelOf(it){
  }
  return it._lv=r;
 }
+/* ===== 学校のテストの点数と、出題の調整（画面に触れない部分） =====
+   S.sc＝[{d:'2026-09',label,s:{国,数,英,理,社},a:{…学年平均}}]。直近3回を、新しいほど重く（.5/.3/.2）平均して、教科ごとの「苦手度」を出す。
+   苦手度 weak＝(72点−平均点)/25（−1〜1）。低い教科は、その教科の日を先に回し、新しい問題を多めに。高い教科は、計算のはじめのレベルを上げる。
+   点数は「ようすをみる目安」。決めつけない（人とくらべない・責めない言い方で出す） */
+const SC_SJ=['国','数','英','理','社'];
+const scSorted=()=>(S.sc||[]).slice().sort((a,b)=>String(a.d).localeCompare(String(b.d)));
+function scoreProfile(){
+ const L=scSorted().slice(-3).reverse(),W=[.5,.3,.2],out={};
+ SC_SJ.forEach(j=>{
+  let w=0,m=0;
+  L.forEach((x,i)=>{const v=x.s&&x.s[j];if(v===undefined||v===null||v==='')return;m+=(+v)*W[i];w+=W[i]});
+  out[j]=w?{m:m/w,n:L.length}:null;
+ });
+ return out;
+}
+const scWeak=j=>{const p=scoreProfile()[j];return p?Math.max(-1,Math.min(1,(72-p.m)/25)):0};
+/* 新しい問題の数にかける倍率（その教科が苦手なら多め、得意なら少しだけ少なめ）。.85〜1.3 */
+const scFactor=j=>1+Math.max(-.15,Math.min(.3,scWeak(j)*.3));
+/* 計算の「はじめのレベル」：その教科の点が85点以上なら、Lv.2から（Lv.1ばかりで飽きないように） */
+const scStartLv=j=>{const p=scoreProfile()[j];return p&&p.m>=85?2:1};
 /* ===== 画面の共通部品：アイコン・インクの飛沫・音・読み上げ・演出 ===== */
 /* 色を白とまぜてやわらかくする（先生ごとのこい色を、明るいテーマの画面にあわせて使う） */
 const soft=(hex,k=.55)=>{const n=parseInt(String(hex).replace('#',''),16);if(isNaN(n))return hex;const m=c=>Math.round(c+(255-c)*k);return 'rgb('+m(n>>16&255)+','+m(n>>8&255)+','+m(n&255)+')'};
@@ -10362,7 +10404,25 @@ function closePage(){PG='';$$('.pg').forEach(p=>p.hidden=true);document.body.sty
 /* ----- 診断 ----- */
 const ADV={A:{s:'桜塚レベルの入口',t:'標準問題を確実に。B問題の過去問や応用問題に早めに挑戦しよう。'},B:{s:'標準の力',t:'教科書レベルを完璧にして、ミスの原因をつぶすのが近道。'},C:{s:'基礎からやり直し',t:'中1の内容から、短く毎日。基礎のぬけを埋めるチャンス。'}};
 const lvl=(sc,n)=>sc>=n-1?'A':sc>=Math.ceil(n/2)?'B':'C';
+/* 学校のテストの点数（5教科）：表と、出題の調整の説明と、あたらしい記録の入力。点は「ようすをみる目安」で、人とくらべない */
+function renderScores(){
+ const el=$('#scBox');if(!el)return;
+ const L=scSorted().slice(-8),prof=scoreProfile();
+ const head='<tr><th></th>'+SC_SJ.map(j=>`<th>${SJN[j]}</th>`).join('')+'<th>5教科</th></tr>';
+ const rows=L.map(x=>{const v=SC_SJ.map(j=>x.s&&x.s[j]!=null&&x.s[j]!==''?+x.s[j]:null),t=sum(v.filter(y=>y!==null));
+  return`<tr><td class="mini">${esc(x.label)}</td>`+v.map((y,i)=>{const a=x.a&&x.a[SC_SJ[i]];return`<td>${y===null?'－':'<b>'+y+'</b>'+(a?`<br><span class="mini" style="white-space:nowrap">${y>=a?'+':'−'}${Math.abs(Math.round(y-a))}</span>`:'')}</td>`}).join('')+`<td><b>${t}</b></td></tr>`}).join('');
+ const jn=SC_SJ.filter(j=>prof[j]);
+ const wk=jn.slice().sort((a,b)=>scWeak(b)-scWeak(a));
+ const more=wk.filter(j=>scWeak(j)>.2).map(j=>SJN[j]),lvup=jn.filter(j=>scStartLv(j)>1).map(j=>SJN[j]);
+ const note=jn.length?`<p class="mini">直近3回（新しいほど重く）の点から、出題を調整しています。${more.length?'<b>'+more.join('・')+'</b>の日が早めに回ってきて、新しい問題も少し多めになります。':'いまは、教科のかたよりはありません。'}${lvup.length?'<b>'+lvup.join('・')+'</b>の計算は、Lv.2からはじまります。':''}　点数は、ようすを見るめやすです。</p>`:'<p class="mini">まだ点数がありません。下から入れると、出題に反映されます。</p>';
+ el.innerHTML=`${L.length?`<div style="overflow-x:auto"><table class="sct">${head}${rows}</table></div><p class="mini">小さい数字は、学年の平均点との差です（わかるテストだけ）。</p>`:''}${note}
+  <details style="margin-top:8px"><summary>あたらしいテストの点数を入れる</summary>
+   <div class="row" style="margin-top:8px;gap:8px;align-items:end"><label class="mini" style="flex:1;min-width:150px">名前<input id="scLabel" placeholder="中2 2学期 期末" aria-label="テストの名前"></label><label class="mini">実施の月<input id="scMonth" type="month" aria-label="実施の月"></label></div>
+   <div class="row" style="margin-top:8px;gap:8px">${SC_SJ.map(j=>`<label class="mini" style="flex:1;min-width:64px">${SJN[j]}<input id="scIn${j}" type="number" inputmode="numeric" min="0" max="100" aria-label="${SJN[j]}の点"></label>`).join('')}</div>
+   <div class="row" style="margin-top:8px"><button class="bt pri sm" data-act="scAdd">記録する</button><button class="bt gh sm" data-act="scUndo">いちばん新しい記録を消す</button></div></details>`;
+}
 function renderNai(){
+ renderScores();
  const sel=(g,s)=>`<select data-nai="${g}|${s}" aria-label="${s}の${g==='a'?'中1':'中2'}の評定"><option value="">－</option>${[5,4,3,2,1].map(v=>`<option value="${v}" ${+S.nai[g][s]===v?'selected':''}>${v}</option>`).join('')}</select>`;
  $('#naiBox').innerHTML='<b></b><b>中1（確定）</b><b>中2（最新）</b>'+NAI_SUBJ.map(s=>`<span>${s}</span>${sel('a',s)}${sel('b',s)}`).join('');
  $('#naiT3').value=S.nai.t3;$('#naiGk').value=S.nai.gk;naiOut();renderNaiLog();
@@ -10777,6 +10837,13 @@ const ACT={
  drillGo(){drillGo()},
  mistDrill(){const items=weakItems(20).map(freshen);if(!items.length){toast('いまミスはありません');return}closePage();startSession({title:'ミス退治（自由練習）',subj:'総',items,skipBrief:true})},
  naiLog(){const c=naiCalc(),label=($('#naiLabel')||{}).value||'学校のテスト';needPin('テストの結果を記録します（目標の点ではなく、実際の点を入れてあるか確かめてから）。',()=>{S.tl.push({d:today(),tot:Math.round(c.tot),nn:Math.round(c.nn),gk:c.g,label});S.tl=S.tl.slice(-40);save();renderNaiLog();toast('記録した（めやす）')})},
+ scAdd(){
+  const label=($('#scLabel').value||'').trim()||'学校のテスト',m=$('#scMonth').value||today().slice(0,7),sc={};
+  for(const j of SC_SJ){const v=$('#scIn'+j).value;if(v==='')continue;const n=+v;if(!(n>=0&&n<=100)){toast('点数は0〜100で入れてね');return}sc[j]=Math.round(n)}
+  if(Object.keys(sc).length<3){toast('3教科以上、入れてね');return}
+  needPin('テストの点数を記録します（実際の点を入れてあるか確かめてから）。',()=>{S.sc.push({d:m,label,s:sc,a:{}});S.sc=S.sc.slice(-40);save();renderScores();toast('記録した。出題に反映されます')});
+ },
+ scUndo(){if(!S.sc.length)return;needPin('いちばん新しい点数の記録を消します。',()=>{const L=scSorted(),last=L[L.length-1];S.sc=S.sc.filter(x=>x!==last&&!(x.d===last.d&&x.label===last.label));save();renderScores();toast('消した')})},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();

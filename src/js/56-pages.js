@@ -33,7 +33,25 @@ function closePage(){PG='';$$('.pg').forEach(p=>p.hidden=true);document.body.sty
 /* ----- 診断 ----- */
 const ADV={A:{s:'桜塚レベルの入口',t:'標準問題を確実に。B問題の過去問や応用問題に早めに挑戦しよう。'},B:{s:'標準の力',t:'教科書レベルを完璧にして、ミスの原因をつぶすのが近道。'},C:{s:'基礎からやり直し',t:'中1の内容から、短く毎日。基礎のぬけを埋めるチャンス。'}};
 const lvl=(sc,n)=>sc>=n-1?'A':sc>=Math.ceil(n/2)?'B':'C';
+/* 学校のテストの点数（5教科）：表と、出題の調整の説明と、あたらしい記録の入力。点は「ようすをみる目安」で、人とくらべない */
+function renderScores(){
+ const el=$('#scBox');if(!el)return;
+ const L=scSorted().slice(-8),prof=scoreProfile();
+ const head='<tr><th></th>'+SC_SJ.map(j=>`<th>${SJN[j]}</th>`).join('')+'<th>5教科</th></tr>';
+ const rows=L.map(x=>{const v=SC_SJ.map(j=>x.s&&x.s[j]!=null&&x.s[j]!==''?+x.s[j]:null),t=sum(v.filter(y=>y!==null));
+  return`<tr><td class="mini">${esc(x.label)}</td>`+v.map((y,i)=>{const a=x.a&&x.a[SC_SJ[i]];return`<td>${y===null?'－':'<b>'+y+'</b>'+(a?`<br><span class="mini" style="white-space:nowrap">${y>=a?'+':'−'}${Math.abs(Math.round(y-a))}</span>`:'')}</td>`}).join('')+`<td><b>${t}</b></td></tr>`}).join('');
+ const jn=SC_SJ.filter(j=>prof[j]);
+ const wk=jn.slice().sort((a,b)=>scWeak(b)-scWeak(a));
+ const more=wk.filter(j=>scWeak(j)>.2).map(j=>SJN[j]),lvup=jn.filter(j=>scStartLv(j)>1).map(j=>SJN[j]);
+ const note=jn.length?`<p class="mini">直近3回（新しいほど重く）の点から、出題を調整しています。${more.length?'<b>'+more.join('・')+'</b>の日が早めに回ってきて、新しい問題も少し多めになります。':'いまは、教科のかたよりはありません。'}${lvup.length?'<b>'+lvup.join('・')+'</b>の計算は、Lv.2からはじまります。':''}　点数は、ようすを見るめやすです。</p>`:'<p class="mini">まだ点数がありません。下から入れると、出題に反映されます。</p>';
+ el.innerHTML=`${L.length?`<div style="overflow-x:auto"><table class="sct">${head}${rows}</table></div><p class="mini">小さい数字は、学年の平均点との差です（わかるテストだけ）。</p>`:''}${note}
+  <details style="margin-top:8px"><summary>あたらしいテストの点数を入れる</summary>
+   <div class="row" style="margin-top:8px;gap:8px;align-items:end"><label class="mini" style="flex:1;min-width:150px">名前<input id="scLabel" placeholder="中2 2学期 期末" aria-label="テストの名前"></label><label class="mini">実施の月<input id="scMonth" type="month" aria-label="実施の月"></label></div>
+   <div class="row" style="margin-top:8px;gap:8px">${SC_SJ.map(j=>`<label class="mini" style="flex:1;min-width:64px">${SJN[j]}<input id="scIn${j}" type="number" inputmode="numeric" min="0" max="100" aria-label="${SJN[j]}の点"></label>`).join('')}</div>
+   <div class="row" style="margin-top:8px"><button class="bt pri sm" data-act="scAdd">記録する</button><button class="bt gh sm" data-act="scUndo">いちばん新しい記録を消す</button></div></details>`;
+}
 function renderNai(){
+ renderScores();
  const sel=(g,s)=>`<select data-nai="${g}|${s}" aria-label="${s}の${g==='a'?'中1':'中2'}の評定"><option value="">－</option>${[5,4,3,2,1].map(v=>`<option value="${v}" ${+S.nai[g][s]===v?'selected':''}>${v}</option>`).join('')}</select>`;
  $('#naiBox').innerHTML='<b></b><b>中1（確定）</b><b>中2（最新）</b>'+NAI_SUBJ.map(s=>`<span>${s}</span>${sel('a',s)}${sel('b',s)}`).join('');
  $('#naiT3').value=S.nai.t3;$('#naiGk').value=S.nai.gk;naiOut();renderNaiLog();

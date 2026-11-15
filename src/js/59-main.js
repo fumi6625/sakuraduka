@@ -182,6 +182,13 @@ const ACT={
  drillGo(){drillGo()},
  mistDrill(){const items=weakItems(20).map(freshen);if(!items.length){toast('いまミスはありません');return}closePage();startSession({title:'ミス退治（自由練習）',subj:'総',items,skipBrief:true})},
  naiLog(){const c=naiCalc(),label=($('#naiLabel')||{}).value||'学校のテスト';needPin('テストの結果を記録します（目標の点ではなく、実際の点を入れてあるか確かめてから）。',()=>{S.tl.push({d:today(),tot:Math.round(c.tot),nn:Math.round(c.nn),gk:c.g,label});S.tl=S.tl.slice(-40);save();renderNaiLog();toast('記録した（めやす）')})},
+ scAdd(){
+  const label=($('#scLabel').value||'').trim()||'学校のテスト',m=$('#scMonth').value||today().slice(0,7),sc={};
+  for(const j of SC_SJ){const v=$('#scIn'+j).value;if(v==='')continue;const n=+v;if(!(n>=0&&n<=100)){toast('点数は0〜100で入れてね');return}sc[j]=Math.round(n)}
+  if(Object.keys(sc).length<3){toast('3教科以上、入れてね');return}
+  needPin('テストの点数を記録します（実際の点を入れてあるか確かめてから）。',()=>{S.sc.push({d:m,label,s:sc,a:{}});S.sc=S.sc.slice(-40);save();renderScores();toast('記録した。出題に反映されます')});
+ },
+ scUndo(){if(!S.sc.length)return;needPin('いちばん新しい点数の記録を消します。',()=>{const L=scSorted(),last=L[L.length-1];S.sc=S.sc.filter(x=>x!==last&&!(x.d===last.d&&x.label===last.label));save();renderScores();toast('消した')})},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();

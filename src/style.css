@@ -1060,3 +1060,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 #memo .mmc.sel{box-shadow:0 0 0 4px var(--yellow)}
 #memo .mmb.sel{outline:3px solid var(--yellow)}
 #memo .mmb{min-height:44px;white-space:nowrap;padding:0 12px}
+
+/* 学校のテストの点数の表 */
+.sct{width:100%;border-collapse:collapse;font-size:15px}.sct th,.sct td{padding:6px 4px;text-align:center;border-bottom:2px solid rgba(var(--line-rgb),.15)}.sct td:first-child,.sct th:first-child{text-align:left;white-space:nowrap}.sct td:first-child{font-size:13px}.sct th{font-size:13px;color:var(--mu)}
+#scBox input{width:100%;min-height:44px;box-sizing:border-box}

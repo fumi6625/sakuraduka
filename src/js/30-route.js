@@ -154,7 +154,8 @@ const WDP=[
    （週に数日しかやらない子でも、全教科にふれるように）。教科ごとに「最後にやった日」から数える。曜日どおりの教科には3日ぶんの有利をつける */
 function subTypeFor(date,wd){
  let best=wd,bs=-1;
- for(const t of [1,2,3,4,5,6,0]){const l=S.subLast[t],sc=(l?diff(l,date):99)+(t===wd?3:0);if(sc>bs){bs=sc;best=t}}
+ for(const t of [1,2,3,4,5,6,0]){const l=S.subLast[t],sc=(l?diff(l,date):99)+(t===wd?3:0)+(WDP[t].boss||t===6?0:Math.round(scWeak(WDP[t].subj)*3));   // 学校のテストが低い教科は、日が早く回ってくる（−3〜+3日ぶん）
+ if(sc>bs){bs=sc;best=t}}
  return best;
 }
 /* 内訳（カテゴリごとの問題数と、そのうち新しい問題の数） */
@@ -202,6 +203,7 @@ function bMem(date,tier,cur,ex){
  const newN=Math.max(minNew,Math.round((total-due.length)*th));
  const PAT=tier>=2?['EW','SQ','EW','OQ','JG','EW','OQ','JK','SQ','EW','JI','OQ','EW','JG','SQ','EW','JK','EW','JI','JS']:effD(date)>=7?['EW','JK','EW','SQ','JK','OQ','EW']:['EW','JK','EW','EW','JK'];   // 新しい問題の配分（20回で：英単語7・社会3・理科3・国語の文法2・漢字2・ことわざ2・類義語1）。日ごとに先頭をずらして、まんべんなく回す
  const cnt={EW:0,JK:0,SQ:0,OQ:0,JG:0,JI:0,JS:0};for(let j=0;j<newN;j++)cnt[PAT[(dn(date)*3+j)%PAT.length]]++;
+ {const wj=scWeak('国'),sh=wj>.3?(wj>.7?2:1):0,jb=['JK','JG','JI'];for(let j=0;j<sh&&cnt.EW>2;j++){cnt.EW--;cnt[jb[(dn(date)+j)%3]]++}}   // 国語のテストの点が低いときは、新しい英単語を1〜2問へらして、国語の新しい問題にまわす
  const sx=exSet(ex,due);
  const ews=ewNew(cnt.EW,sx,date),jks=newItems('JK',cnt.JK,{prefs:cur.jk,ex:sx});
  const sqs=cnt.SQ?newItems('SQ',cnt.SQ,{prefs:cur.sc,ex:sx}):[],oqs=cnt.OQ?newItems('OQ',cnt.OQ,{prefs:cur.so,ex:sx}):[];
@@ -259,7 +261,7 @@ function bSub(date,wd0,cur,ex,tier){
  /* 復習がたまっているときだけ、新しい問題をへらす。たまり＝復習される教材の、まだ若い（箱0〜3）期限切れ。
     教科（教材）ごとに数えるので、たまっていない教科は減らさない。その日の主役の教科は、下限まで必ず新しい問題を入れる */
  const th=throttle(date),all=dueCount(true,REVB),gb=all>260?.6:all>160?.8:1;
- const nn=(b,n,min=1)=>{const y=dueCount(true,it=>it.bank===b);return Math.max(min,Math.round(n*(y>60?.4:y>30?.7:1)*gb*th))};
+ const nn=(b,n,min=1)=>{const y=dueCount(true,it=>it.bank===b);return Math.max(min,Math.round(n*(y>60?.4:y>30?.7:1)*gb*th*scFactor(BK[b].subj)))};
  if(wd===1){
   const g=newItems('EG',nn('EG',6,3),{prefs:cur.g,ex}),sx=exSet(ex,g),dg=dueItems(it=>it.bank==='EG'&&!sx.has(it.id),6);
   const ev=[...dueItems(it=>it.bank==='EV'&&!sx.has(it.id),2),...newItems('EV',nn('EV',2),{ex:sx})];

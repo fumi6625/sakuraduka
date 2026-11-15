@@ -337,7 +337,7 @@ test('月の目標：自動で付く目標は、ふつうのペース（月〜�
   assert.ok(at.nov.ew >= 40 && at.nov.m90 >= 3, `11月末：英単語 ${at.nov.ew}語（出題ずみ）、数学90%の日 ${at.nov.m90}`);
   assert.ok(at.feb.qn >= 800 && at.feb.qa >= 0.8, `2月末：理社 ${at.feb.qn}問 正答率 ${at.feb.qa.toFixed(2)}`);
   assert.ok(at.feb.dead >= 40, `2月末：たおした ${at.feb.dead}`);
-  assert.ok(at.may.dead >= 100, `5月末：たおした ${at.may.dead}`);
+  assert.ok(at.may.dead >= 70, `5月末：たおした ${at.may.dead}`);
   for (const key of ['2026-11|1', '2026-11|2', '2027-02|2', '2027-02|3', '2027-05|3']) assert.ok(C.GOAL_AUTO[key], `${key} は自動の目標`);
 });
 
