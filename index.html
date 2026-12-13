@@ -1273,7 +1273,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 
 <section class="pg" id="pg-hs" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>近くの高校</h1></div>
  <div class="card"><p class="eyebrow px">HIGH SCHOOLS</p><h1>服部天神駅から7km圏の高校</h1><p>どんな高校があるのか、くらべてみよう。気になる高校は、オープンスクールや文化祭で、じっさいに見に行くのがいちばん。</p>
-  <p class="mini">直線距離で約7km以内の、全日制の高校（大阪府の府立・私立と、兵庫県の私立）。非公式のまとめで、数字は学校の公式サイト・大阪府教育庁などの出典つき。偏差値は民間サイトの目安です。わからない項目は「未確認」と書いています。</p></div>
+  <p class="mini">直線距離で約7km以内の、全日制の高校（大阪府の府立・私立と、兵庫県の私立）。少し外の常翔学園（約7.4km）も、希望により加えています。非公式のまとめで、数字は学校の公式サイト・大阪府教育庁などの出典つき。偏差値は民間サイトの目安です。わからない項目は「未確認」と書いています。</p></div>
  <div id="hsBox"></div></div></section>
 <section class="pg" id="pg-hs1" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="hsBack">← 一覧へ</button><h1 id="hs1T">高校</h1></div><div id="hs1Box"></div></div></section>
 <section class="pg" id="pg-mist" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>ミス図鑑</h1></div><div class="body"></div></div></section>
@@ -1285,7 +1285,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 <canvas id="fx" aria-hidden="true"></canvas>
 <script id="data">
 /* アプリのバージョン。直したら、ここの数字と日付を上げる（ホームの右上とメニューの下に出る） */
-const APP_VER='さくらクエスト v2.8（12/13・近くの高校34校）';
+const APP_VER='さくらクエスト v2.9（12/13・常翔学園を追加）';
 const SJL=['国','数','英','理','社'];
 const SJN={国:'国語',数:'数学',英:'英語',理:'理科',社:'社会',総:'総合'};
 const NAI_SUBJ=['国語','社会','数学','理科','英語','音楽','美術','保健体育','技術・家庭'];
@@ -5739,6 +5739,150 @@ const SCHOOLS=[
 "新コース名と旧コース名の偏差値の対応",
 "行事の時期（公式で確認できず）",
 "この学校が大阪府の就学支援推進校に当たるか"
+],
+"verified": "2026-12-13"
+},
+{
+"short": "常翔学園",
+"name": "常翔学園高等学校",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪市旭区大宮5-16-1",
+"station": "大阪メトロ谷町線「千林大宮」駅（徒歩分は公式サイトに文字で書かれておらず未確認）",
+"km": 7.4,
+"gender": "共学",
+"courses": [
+"スーパーコース",
+"特進コース",
+"文理コース"
+],
+"url": "https://www.highs.josho.ac.jp/",
+"extra": "7km圏の少し外。保護者の希望で追加",
+"students": {
+"total": 1920,
+"boys": null,
+"girls": null,
+"year": "2026年度（2026年5月1日現在・1〜3年の合計）",
+"src": "https://www.highs.josho.ac.jp/data/"
+},
+"hensachi": [
+{
+"course": "スーパーコース",
+"value": 65,
+"year": "みんなの高校情報 2027年度版表示",
+"src": "https://www.minkou.jp/hischool/school/2350/",
+"srcType": "民間"
+},
+{
+"course": "特進コース",
+"value": 61,
+"year": "みんなの高校情報 2027年度版表示",
+"src": "https://www.minkou.jp/hischool/school/2350/",
+"srcType": "民間"
+},
+{
+"course": "文理コース",
+"value": 55,
+"year": "みんなの高校情報 2027年度版表示",
+"src": "https://www.minkou.jp/hischool/school/2350/",
+"srcType": "民間"
+}
+],
+"exam": null,
+"privateInfo": {
+"courses": "スーパー（難関国公立大をめざす）／特進（国公立・難関私大。2年から特進・グローバル探究・薬学看護医療系に分かれる）／文理（学園内大学など私立大。6時間目まで、アスリートクラスを含む）。2027年度入学からコース体制が再編される予定（スーパーコース／アカデミックコースと案内）",
+"senganHeigan": "専願・併願の区分あり（令和9年度入試の入学手続き期限：専願は2027年2月18日、併願は3月18日）",
+"note": "令和9年度入試の入学手続時納入金：入学金25万円（予定）＋振興費5万円＋学年費3.3万円＝合計33.3万円（公式）。授業料：大阪府は令和8年度から私立高校等の授業料支援の所得制限をなくし（大阪府公式）、常翔学園高等学校（全日制）は府の令和8年度の授業料支援推進校の一覧にある。上限額（国と府で年63万円とする情報は民間解説）は大阪府の公式ページで要確認。入学金・振興費などは授業料の支援の対象外。募集人数は未確認。偏差値のコース名は現行（スーパー／特進／文理）のもので、2027年度入学からのコース再編（公式は『次年度から変わるコース』とだけ案内、内容は未公表）は未確認のため、偏差値は旧コース名のものの可能性がある",
+"src": "https://www.highs.josho.ac.jp/exam_high/application/ ／ https://www.pref.osaka.lg.jp/o180160/shigaku/shigakumushouka/ ／ https://www.pref.osaka.lg.jp/o180160/shigaku/shigakumushouka/suishinkou_koukou_r8.html"
+},
+"culture": [
+"教育の理念は「『自主・自律』の精神と幅広い『職業観』を養い、目的意識を持った進学の実現により、将来、実社会で活躍できる人材を育成する」（公式の教育理念・方針より）",
+"身につけたい3つの力は「知的冒険心」「ヒューマニティー」「レジリエンス」（公式より）",
+"課題研究（ガリレオプラン探究）、企業探究学習（JOSHO CUP）、模擬国連などの探究・キャリア教育に取り組む（公式ニュースより）",
+"同じ学園の大阪工業大学・摂南大学・広島国際大学と連携した教育を行う（公式より）"
+],
+"cultureSrc": "https://www.highs.josho.ac.jp/policy/",
+"clubs": {
+"list": [
+"サッカー",
+"剣道",
+"陸上競技",
+"水泳",
+"ソフトテニス",
+"卓球",
+"バスケットボール",
+"バレーボール（男女）",
+"アーチェリー",
+"ラグビー",
+"柔道",
+"ウェイトリフティング",
+"硬式野球",
+"空手道",
+"ソフトボール（男子）",
+"ダンス",
+"ラクロス",
+"吹奏楽",
+"写真",
+"情報技術研究",
+"合唱",
+"科学",
+"軽音楽",
+"放送",
+"美術"
+],
+"notable": [
+"吹奏楽部 2026年 全日本高等学校吹奏楽大会（横浜）で審査員長賞",
+"女子柔道部 2026年 全国高校柔道大会の大阪府予選で団体ベスト8・近畿大会出場",
+"空手道部 2026年 大阪府新人大会で男子団体形・組手とも第3位"
+],
+"src": "https://www.highs.josho.ac.jp/club_high/"
+},
+"results": {
+"year": "2026年度入試（2026年3月卒業生ほか）",
+"national": {
+"京都大": 0,
+"大阪大": 5,
+"神戸大": 0,
+"大阪公立大": 8,
+"大阪教育大": 13
+},
+"nationalTotal": 98,
+"kankandouritsu": {
+"関西大": 123,
+"関西学院大": 53,
+"同志社大": 48,
+"立命館大": 63
+},
+"sankinkouryu": {
+"京都産業大": 34,
+"近畿大": 295,
+"甲南大": 26,
+"龍谷大": 123
+},
+"note": "合格者数（延べ）で、既卒生をふくむ。国公立98名は防衛大学校など省庁管轄の大学校（23名）をふくむ（国公立大のみは75名）。関関同立287名。学園内大学（大阪工業大・摂南大・広島国際大）は計1,656名（摂南大1,326名・大阪工業大301名）。公式の進路実績表に京都大・神戸大の2026年度の記載はない",
+"src": "https://www.highs.josho.ac.jp/career/school/",
+"srcType": "公式"
+},
+"events": [
+"体育祭（7月）",
+"合唱祭・文化祭（9月）",
+"修学旅行（2年・10月）",
+"Josho Cup（企業探究・11月）",
+"夏期講座・長期休暇の受験対策講座"
+],
+"summary": "進学に力を入れていて、2026年度入試の合格は学園内の大阪工業大・摂南大・広島国際大が計1,656名、関関同立が287名、国公立（防衛大学校など大学校ふくむ）が98名（いずれも延べ・既卒ふくむ）。探究学習にも力を入れ、課題研究（ガリレオプラン探究）や企業探究（JOSHO CUP）に取り組む。在籍は1,920名（2026年5月）。",
+"summaryTags": [
+"進学",
+"探究"
+],
+"checked": "2026-12-13",
+"unknown": [
+"募集人数",
+"授業料支援の上限額（府公式の金額ページ未確認）",
+"最寄駅からの徒歩分",
+"男女別の生徒数",
+"2027年度のコース再編の内容（偏差値のコース名との対応）",
+"ラグビー部などの全国大会の最新実績"
 ],
 "verified": "2026-12-13"
 }
@@ -14752,7 +14896,7 @@ function hsList(){
 const hsTags=x=>(x.summaryTags||[]).map(t=>`<span class="chp">${esc(t)}</span>`).join('');
 function hsCard(x){
  return `<div class="hsc" data-act="hsOpen" data-a="${esc(x.short)}" role="button" tabindex="0">
-  <div class="hsh"><b>${esc(x.short)}</b><span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}・${x.km}km</span>${x.short==='桜塚'?'<span class="chp xp">目標</span>':''}</div>
+  <div class="hsh"><b>${esc(x.short)}</b><span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}・${x.km}km</span>${x.short==='桜塚'?'<span class="chp xp">目標</span>':''}${x.extra?'<span class="chp">7km圏の少し外</span>':''}</div>
   <div class="hsm"><span>偏差値 <b>${esc(hsHenTxt(x))}</b></span><span>生徒 <b>${hsStu(x)?hsStu(x).total+'人':'未確認'}</b></span>${hsNat(x)!==null?`<span>国公立 <b>${hsNat(x)}</b></span>`:''}</div>
   <p class="hss">${esc(x.summary||'（まとめは未確認）')}</p><div class="hst">${hsTags(x)}</div></div>`;
 }
@@ -14786,7 +14930,7 @@ function renderHs1(){
  el.innerHTML=`<div class="card hs1s"><span class="lb sm y">ひとことで言うと</span><p>${esc(x.summary||'未確認')}</p><div class="hst">${hsTags(x)}</div></div>
   <div class="card"><h2>学校プロフィール</h2><div class="tw"><table class="k">
   ${row('学校',esc(x.name)+'（'+esc(hsKind(x))+'・'+esc(x.gender||'')+'）')}
-  ${row('場所',esc(x.addr||'')+(x.station?'／'+esc(x.station):'')+`<br><span class="mini">服部天神駅から直線で約${x.km}km</span>`)}
+  ${row('場所',esc(x.addr||'')+(x.station?'／'+esc(x.station):'')+`<br><span class="mini">服部天神駅から直線で約${x.km}km${x.extra?'（7km圏の少し外。'+esc(x.extra.replace(/^7km圏の少し外。?/,''))+'）':''}</span>`)}
   ${row('学科・コース',(x.courses||[]).map(esc).join('、'))}
   ${row('偏差値の目安',hen)}
   ${row('生徒数',st?`<b>${st.total}</b>人${st.boys!=null&&st.girls!=null?`（男子${st.boys}・女子${st.girls}）`:''} <span class="mini">${esc(st.year||'')}</span>${hsSrc(st.src)}`:'')}
