@@ -49,7 +49,7 @@ function renderHs1(){
  const row=(h,v)=>`<tr><th>${h}</th><td>${v||'<span class="mini">未確認</span>'}</td></tr>`;
  const st=hsStu(x),R=x.results||null,E=x.exam||null,P=x.privateInfo||null,C=x.clubs||null;
  const hen=(x.hensachi||[]).map(h=>`${esc(h.course||'')} <b>${esc(String(h.value))}</b> <span class="mini">（${esc(h.year||'')}・${h.srcType==='民間'?'民間サイトの推定':'出典'}）</span>${hsSrc(h.src)}`).join('<br>');
- const exam=E&&E.problem?`学力検査：国${esc(E.problem.国||'?')}・数${esc(E.problem.数||'?')}・英${esc(E.problem.英||'?')}問題、倍率タイプ${esc(E.ratioType||'?')}（${esc(E.year||'')}）${hsSrc(E.src)}${E.bairitsu&&E.bairitsu.value?`<br>志願倍率 <b>${E.bairitsu.value}</b>倍（${esc(E.bairitsu.year||'')}）${hsSrc(E.bairitsu.src)}`:''}`:'';
+ const exam=E&&E.problem?`学力検査：国${esc(E.problem.国||'?')}・数${esc(E.problem.数||'?')}・英${esc(E.problem.英||'?')}問題、倍率タイプ${esc(E.ratioType||'?')}（${esc(E.year||'')}）${hsSrc(E.src)}${(E.byCourse||[]).length>1?'<br>'+E.byCourse.map(c=>`${esc(c.course)}：国${esc((c.problem||{}).国||'?')}・数${esc((c.problem||{}).数||'?')}・英${esc((c.problem||{}).英||'?')}、タイプ${esc(c.ratioType||'?')}`).join('<br>'):''}${(E.bairitsuByCourse||[]).length?'<br>志願倍率：'+E.bairitsuByCourse.map(c=>`${esc(c.course)} <b>${c.value}</b>倍`).join('、')+`（${esc((E.bairitsu||{}).year||'')}）`+hsSrc((E.bairitsu||{}).src):E.bairitsu&&E.bairitsu.value?`<br>志願倍率 <b>${E.bairitsu.value}</b>倍（${esc(E.bairitsu.year||'')}）${hsSrc(E.bairitsu.src)}`:''}${E.note?`<br><span class="mini">${esc(E.note)}</span>`:''}`:'';
  const pri=P?[P.courses,P.senganHeigan,P.note].filter(Boolean).map(esc).join('<br>')+hsSrc(P.src):'';
  const res=R?`${esc(R.year||'')}<br>${R.nationalTotal!=null?`国公立大 <b>${R.nationalTotal}</b>人 `:''}${hsNum(R.national)}${hsKKDR(x)?`<br>関関同立 <b>${hsKKDR(x)}</b>人（${hsNum(R.kankandouritsu)}）`:''}${hsSum(R.sankinkouryu)?`<br>産近甲龍 <b>${hsSum(R.sankinkouryu)}</b>人（${hsNum(R.sankinkouryu)}）`:''}${R.note?`<br><span class="mini">${esc(R.note)}</span>`:''}${R.srcType==='民間'?'<span class="mini">（民間サイトの集計）</span>':''}${hsSrc(R.src)}`:'';
  el.innerHTML=`<div class="card hs1s"><span class="lb sm y">ひとことで言うと</span><p>${esc(x.summary||'未確認')}</p><div class="hst">${hsTags(x)}</div></div>
@@ -67,7 +67,7 @@ function renderHs1(){
   ${row('行事',(x.events||[]).map(esc).join('・'))}
   </table></div>
   ${(x.unknown||[]).length?`<p class="mini">未確認：${(x.unknown||[]).map(esc).join('、')}</p>`:''}
-  <p class="mini">確認日：${esc(x.checked||'')}。非公式のまとめです。偏差値は民間サイトの目安で、公式の合格ラインではありません。かならず学校の公式サイトでも確かめてください。</p>
+  <p class="mini">確認日：${esc(x.verified||x.checked||'')}（調査のあと、別の係が出典と照らし合わせて確認）。非公式のまとめです。偏差値は民間サイトの目安で、公式の合格ラインではありません。かならず学校の公式サイトでも確かめてください。</p>
   <div class="row">${x.url?`<a class="bt sm" href="${esc(x.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}${x.short==='桜塚'?'<button class="bt sm" data-page="school">桜塚高校のページ（入試のしくみ）</button>':''}<button class="bt sm gh" data-act="hsBack">← 一覧へ</button></div></div>`;
 }
 /* ホームの「きょうの高校」（日がわり）：見に行きたくなるように、ひとことと数字を1つ */
