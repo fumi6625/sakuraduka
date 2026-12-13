@@ -7,10 +7,10 @@ import { loadCore } from '../scripts/headless.mjs';
 const C = loadCore(['SCHOOLS', 'HS_HYOGO_PUB']);
 const L = C.SCHOOLS;
 
-test('7km圏の高校がそろっている（桜塚をふくむ・距離は7.0km以内・近い順）', () => {
+test('7km圏の高校がそろっている（桜塚をふくむ・距離は7.0km以内。少し外は保護者の希望の学校だけ・近い順）', () => {
   assert.ok(L.length >= 30, `${L.length}校`);
   assert.ok(L.some((x) => x.short === '桜塚'));
-  for (const x of L) assert.ok(x.km > 0 && x.km <= 7.0, `${x.short} ${x.km}km`);
+  for (const x of L) assert.ok(x.km > 0 && (x.km <= 7.0 || (x.extra && x.km <= 8)), `${x.short} ${x.km}km`);   // 7km圏の少し外は、保護者の希望で足した学校（extra）だけ
   for (let i = 1; i < L.length; i++) assert.ok(L[i - 1].km <= L[i].km, '近い順');
   assert.equal(new Set(L.map((x) => x.short)).size, L.length, '短い名前が重ならない');
 });

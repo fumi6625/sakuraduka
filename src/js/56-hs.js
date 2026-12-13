@@ -21,7 +21,7 @@ function hsList(){
 const hsTags=x=>(x.summaryTags||[]).map(t=>`<span class="chp">${esc(t)}</span>`).join('');
 function hsCard(x){
  return `<div class="hsc" data-act="hsOpen" data-a="${esc(x.short)}" role="button" tabindex="0">
-  <div class="hsh"><b>${esc(x.short)}</b><span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}・${x.km}km</span>${x.short==='桜塚'?'<span class="chp xp">目標</span>':''}</div>
+  <div class="hsh"><b>${esc(x.short)}</b><span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}・${x.km}km</span>${x.short==='桜塚'?'<span class="chp xp">目標</span>':''}${x.extra?'<span class="chp">7km圏の少し外</span>':''}</div>
   <div class="hsm"><span>偏差値 <b>${esc(hsHenTxt(x))}</b></span><span>生徒 <b>${hsStu(x)?hsStu(x).total+'人':'未確認'}</b></span>${hsNat(x)!==null?`<span>国公立 <b>${hsNat(x)}</b></span>`:''}</div>
   <p class="hss">${esc(x.summary||'（まとめは未確認）')}</p><div class="hst">${hsTags(x)}</div></div>`;
 }
@@ -55,7 +55,7 @@ function renderHs1(){
  el.innerHTML=`<div class="card hs1s"><span class="lb sm y">ひとことで言うと</span><p>${esc(x.summary||'未確認')}</p><div class="hst">${hsTags(x)}</div></div>
   <div class="card"><h2>学校プロフィール</h2><div class="tw"><table class="k">
   ${row('学校',esc(x.name)+'（'+esc(hsKind(x))+'・'+esc(x.gender||'')+'）')}
-  ${row('場所',esc(x.addr||'')+(x.station?'／'+esc(x.station):'')+`<br><span class="mini">服部天神駅から直線で約${x.km}km</span>`)}
+  ${row('場所',esc(x.addr||'')+(x.station?'／'+esc(x.station):'')+`<br><span class="mini">服部天神駅から直線で約${x.km}km${x.extra?'（7km圏の少し外。'+esc(x.extra.replace(/^7km圏の少し外。?/,''))+'）':''}</span>`)}
   ${row('学科・コース',(x.courses||[]).map(esc).join('、'))}
   ${row('偏差値の目安',hen)}
   ${row('生徒数',st?`<b>${st.total}</b>人${st.boys!=null&&st.girls!=null?`（男子${st.boys}・女子${st.girls}）`:''} <span class="mini">${esc(st.year||'')}</span>${hsSrc(st.src)}`:'')}
