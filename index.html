@@ -1081,6 +1081,16 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 /* 学校のテストの点数の表 */
 .sct{width:100%;border-collapse:collapse;font-size:15px}.sct th,.sct td{padding:6px 4px;text-align:center;border-bottom:2px solid rgba(var(--line-rgb),.15)}.sct td:first-child,.sct th:first-child{text-align:left;white-space:nowrap}.sct td:first-child{font-size:13px}.sct th{font-size:13px;color:var(--mu)}
 #scBox input{width:100%;min-height:44px;box-sizing:border-box}
+
+/* 近くの高校 */
+.hsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.hsc{background:var(--pn);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 var(--ghost-sh)}
+.hsc .hsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.hsc .hsh b{font-family:var(--f-d);font-size:20px}
+.hsm{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0;font-size:14px}.hss{margin:6px 0;font-size:15px;line-height:1.55}
+.hst{display:flex;flex-wrap:wrap;gap:6px}.hsctl{gap:6px;align-items:center;margin-bottom:6px}
+.hstab{border-collapse:collapse;font-size:13px;min-width:900px}.hstab th,.hstab td{padding:6px 6px;border-bottom:2px solid rgba(var(--line-rgb),.15);text-align:center;vertical-align:middle}
+.hstab tr[data-act]{cursor:pointer}.hstab tr th:first-child{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--pn)}
+.hs1s p{font-size:17px;line-height:1.7;margin:8px 0}
 </style>
 <div id="bg" aria-hidden="true"></div>
 <div class="app">
@@ -1261,6 +1271,11 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 </div></section>
 
 
+<section class="pg" id="pg-hs" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>近くの高校</h1></div>
+ <div class="card"><p class="eyebrow px">HIGH SCHOOLS</p><h1>服部天神駅から7km圏の高校</h1><p>どんな高校があるのか、くらべてみよう。気になる高校は、オープンスクールや文化祭で、じっさいに見に行くのがいちばん。</p>
+  <p class="mini">直線距離で約7km以内の、全日制の高校（大阪府の府立・私立と、兵庫県の私立）。非公式のまとめで、数字は学校の公式サイト・大阪府教育庁などの出典つき。偏差値は民間サイトの目安です。わからない項目は「未確認」と書いています。</p></div>
+ <div id="hsBox"></div></div></section>
+<section class="pg" id="pg-hs1" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="hsBack">← 一覧へ</button><h1 id="hs1T">高校</h1></div><div id="hs1Box"></div></div></section>
 <section class="pg" id="pg-mist" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>ミス図鑑</h1></div><div class="body"></div></div></section>
 
 <div class="plr" id="plr" hidden></div>
@@ -1385,6 +1400,351 @@ const SCORES=[
  {d:'2026-06',label:'中2 1学期 期末',s:{国:44,社:72,数:88,理:71,英:65},a:{国:49.3,社:61.1,数:47.3,理:50.7,英:43.3}},
  {d:'2026-09',label:'中2 2学期 中間',s:{国:40,社:51,数:92,理:78,英:77},a:{}}
 ];
+/* 近くの高校（服部天神駅から直線7km圏・全日制）。調査係が公式サイト・大阪府教育庁などから集め、確認係が出典と照合したもの。
+   わからない項目は null（画面では「未確認」）。偏差値は民間サイトの目安。scratchpad の gen.py で作る（直すときは、出典を確かめてからデータを直す） */
+const SCHOOLS=[
+{
+"name": "大商学園高等学校",
+"short": "大商学園",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府豊中市利倉東1丁目2-1",
+"km": 0.9,
+"gender": "共学",
+"url": "https://www.daisho.ac.jp/"
+},
+{
+"name": "履正社高等学校",
+"short": "履正社",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府豊中市長興寺南4丁目3-19",
+"km": 1.4,
+"gender": "共学",
+"url": "https://riseisha.ed.jp/"
+},
+{
+"name": "大阪府立桜塚高等学校",
+"short": "桜塚",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府豊中市中桜塚4丁目1-1",
+"km": 2.2,
+"gender": "共学",
+"url": "https://sakurazuka.ed.jp/"
+},
+{
+"name": "梅花高等学校",
+"short": "梅花",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府豊中市上野西1丁目5-30",
+"km": 3.1,
+"gender": "女子",
+"url": "https://www.baika-jh.ed.jp/"
+},
+{
+"name": "関西大学第一高等学校",
+"short": "関西大学第一",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府吹田市山手町3丁目3-24",
+"km": 3.3,
+"gender": "共学",
+"url": "https://www.kansai-u.ac.jp/dai-ichi/high/"
+},
+{
+"name": "大阪府立豊中高等学校",
+"short": "豊中",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府豊中市上野西2丁目5-12",
+"km": 3.6,
+"gender": "共学",
+"url": "https://www2.osaka-c.ed.jp/toyonaka/"
+},
+{
+"name": "大阪府立東淀川高等学校",
+"short": "東淀川",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市淀川区宮原4-4-5",
+"km": 3.7,
+"gender": "共学",
+"url": "https://www.osaka-c.ed.jp/higashiyodogawa/"
+},
+{
+"name": "百合学院高等学校",
+"short": "百合学院",
+"kind": "私立",
+"pref": "兵庫",
+"addr": "兵庫県尼崎市若王寺2-18-2",
+"km": 3.7,
+"gender": "女子",
+"url": "https://yuri-gakuin.ac.jp/"
+},
+{
+"name": "大阪府立東淀工業高等学校",
+"short": "東淀工業",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市淀川区加島1-52-81",
+"km": 4.3,
+"gender": "共学",
+"url": "https://www3.osaka-c.ed.jp/higashiyodo-t"
+},
+{
+"name": "大阪府立刀根山高等学校",
+"short": "刀根山",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府豊中市刀根山6丁目9-1",
+"km": 4.4,
+"gender": "共学",
+"url": "https://toneyama.ed.jp/"
+},
+{
+"name": "英真学園高等学校",
+"short": "英真学園",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府大阪市淀川区十三東5丁目4-38",
+"km": 4.5,
+"gender": "共学",
+"url": "https://eishingakuen.ac.jp/"
+},
+{
+"name": "大阪府立千里青雲高等学校",
+"short": "千里青雲",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府豊中市新千里南町1丁目5-1",
+"km": 4.8,
+"gender": "共学",
+"url": "https://www.osaka-c.ed.jp/senriseiun/"
+},
+{
+"name": "大阪府立柴島高等学校",
+"short": "柴島",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市東淀川区柴島1-7-106",
+"km": 4.9,
+"gender": "共学",
+"url": "https://www.osaka-c.ed.jp/kunijima/"
+},
+{
+"name": "大阪府立吹田高等学校",
+"short": "吹田",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府吹田市原町4丁目24-14",
+"km": 5.0,
+"gender": "共学",
+"url": "https://www.osaka-c.ed.jp/suita/"
+},
+{
+"name": "関西大学北陽高等学校",
+"short": "関西大学北陽",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府大阪市東淀川区上新庄1丁目3-26",
+"km": 5.3,
+"gender": "共学",
+"url": "https://www.kansai-u.ac.jp/hokuyo/"
+},
+{
+"name": "大阪府立北野高等学校",
+"short": "北野",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市淀川区新北野2丁目5-13",
+"km": 5.4,
+"gender": "共学",
+"url": "https://www2.osaka-c.ed.jp/kitano"
+},
+{
+"name": "大阪府立千里高等学校",
+"short": "千里",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府吹田市高野台2-17-1",
+"km": 5.5,
+"gender": "共学",
+"url": "https://osaka-senri-hs.net/"
+},
+{
+"name": "大阪高等学校",
+"short": "大阪",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府大阪市東淀川区相川2丁目18-51",
+"km": 5.5,
+"gender": "共学",
+"url": null
+},
+{
+"name": "箕面自由学園高等学校",
+"short": "箕面自由学園",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府豊中市宮山町4丁目21-1",
+"km": 5.6,
+"gender": "共学",
+"url": null
+},
+{
+"name": "大阪成蹊女子高等学校",
+"short": "大阪成蹊女子",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府大阪市東淀川区相川3丁目10-62",
+"km": 5.7,
+"gender": "女子",
+"url": "https://high.osaka-seikei.jp/"
+},
+{
+"name": "園田学園高等学校",
+"short": "園田学園",
+"kind": "私立",
+"pref": "兵庫",
+"addr": "兵庫県尼崎市南塚口町1-24-16",
+"km": 5.7,
+"gender": "共学",
+"url": "https://www.sonodagakuen.ed.jp/"
+},
+{
+"name": "大阪府立桜宮高等学校",
+"short": "桜宮",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市都島区毛馬町5-22-28",
+"km": 5.9,
+"gender": "共学",
+"url": "https://www3.osaka-c.ed.jp/sakuranomiya"
+},
+{
+"name": "大阪府立豊島高等学校",
+"short": "豊島",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府豊中市北緑丘3丁目2-1",
+"km": 6.0,
+"gender": "共学",
+"url": "https://teshima-hs.ed.jp/"
+},
+{
+"name": "大阪府立淀商業高等学校",
+"short": "淀商業",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市西淀川区野里3-3-15",
+"km": 6.1,
+"gender": "共学",
+"url": "https://www3.osaka-c.ed.jp/yodo-b"
+},
+{
+"name": "大阪府立淀川清流高等学校",
+"short": "淀川清流",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府大阪市東淀川区豊里2丁目11-35",
+"km": 6.2,
+"gender": "共学",
+"url": "https://www.osaka-c.ed.jp/yodogawaseiryu/"
+},
+{
+"name": "宣真高等学校",
+"short": "宣真",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府池田市荘園2丁目3-12",
+"km": 6.2,
+"gender": "女子",
+"url": "https://senshin-gakuen.jp/"
+},
+{
+"name": "大阪学院大学高等学校",
+"short": "大阪学院大学",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府吹田市岸部南2丁目6-1",
+"km": 6.2,
+"gender": "共学",
+"url": null
+},
+{
+"name": "大阪府立園芸高等学校",
+"short": "園芸",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府池田市八王寺2-5-1",
+"km": 6.4,
+"gender": "共学",
+"url": "https://osaka-engei.ed.jp/"
+},
+{
+"name": "好文学園女子高等学校",
+"short": "好文学園女子",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府大阪市西淀川区千舟3丁目8-22",
+"km": 6.4,
+"gender": "女子",
+"url": null
+},
+{
+"name": "大阪府立箕面高等学校",
+"short": "箕面",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府箕面市牧落4丁目8-66",
+"km": 6.5,
+"gender": "共学",
+"url": "https://minoh-high-school.com/"
+},
+{
+"name": "大阪府立山田高等学校",
+"short": "山田",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府吹田市山田東3丁目28-1",
+"km": 6.6,
+"gender": "共学",
+"url": "https://www2.osaka-c.ed.jp/yamada"
+},
+{
+"name": "大阪府立池田高等学校",
+"short": "池田",
+"kind": "府立",
+"pref": "大阪",
+"addr": "大阪府池田市旭丘2丁目2-1",
+"km": 6.8,
+"gender": "共学",
+"url": "https://ikeda-h.ed.jp/"
+},
+{
+"name": "大阪薫英女学院高等学校",
+"short": "大阪薫英女学院",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府摂津市正雀1丁目4-1",
+"km": 6.9,
+"gender": "女子",
+"url": null
+},
+{
+"name": "金蘭会高等学校",
+"short": "金蘭会",
+"kind": "私立",
+"pref": "大阪",
+"addr": "大阪府大阪市北区大淀南3丁目3-7",
+"km": 7.0,
+"gender": "女子",
+"url": "https://www.kinran.ed.jp/"
+}
+];
+const HS_HYOGO_PUB=[{"name": "尼崎市立尼崎双星高等学校", "km": 3.8}, {"name": "兵庫県立尼崎稲園高等学校", "km": 4.9}, {"name": "兵庫県立尼崎工業高等学校", "km": 5.5}, {"name": "兵庫県立尼崎小田高等学校", "km": 5.7}, {"name": "兵庫県立尼崎北高等学校", "km": 6.2}, {"name": "伊丹市立高等学校", "km": 6.2}, {"name": "兵庫県立尼崎高等学校", "km": 6.3}, {"name": "尼崎市立尼崎工業高等学校", "km": 6.6}, {"name": "尼崎市立尼崎高等学校", "km": 6.8}];
 const SJ=[
  {id:'数',c:'#27358a',goal:'大阪府B問題で7割（63点）以上。安全圏は8割。',
   rhythm:['毎日：計算5問（5分）','月・水・金：教科書の例題→類題→章末（各20〜30分）','土：ミス図鑑の再戦と、弱点の単元','日：週ボス（数学2問）'],
@@ -9838,6 +10198,7 @@ function renderHome(){
  </div>
  ${next?nowCard(next===F.redo?Object.assign({},next,{done:false,redo:true,desc:'ゆっくり読んで もう一度。4割以上でOK！'}):next,tier,okDay,rec):goalCard(F)}
  ${routeBar(F,wd,true)}
+ ${hsToday(date)}
  ${todo.length?`<details class="fold later"><summary><span class="lb sm y">このあと</span><span class="lt">${todo.length}つ</span></summary><div class="stages">${todo.map(stageCard).join('')}</div></details>`:''}
  ${done.length?`<details class="fold cleared-list"><summary>クリアしたステージ（${done.length}）</summary><div class="stages">${done.map(stageCard).join('')}</div></details>`:''}
 ${intro}${diagTip}${pinAsk}
@@ -10369,9 +10730,90 @@ function renderReward(){
   <li>前もって決めて、紙かこのページに書く。後から変えない。</li><li>結果（点数）だけでなく、やったこと（行動）にも出す。</li><li>決めたごほうびは、24時間以内に渡す。</li><li>点数が悪くても、もらったごほうびは取りあげない。</li><li>買い物はごほうびにしない。使うのは「時間・権利・いっしょの体験・ことば」だけ。</li></ol></div></div>`;
 }
 function logReward(n,c){S.rlog=S.rlog||[];S.rlog.push({d:today(),n,c});if(S.rlog.length>60)S.rlog.shift()}
+/* ===== 近くの高校（服部天神駅から7km圏）：くらべる表・1校ずつの基本情報・ホームの「きょうの高校」 =====
+   データは src/data/17-schools.js（SCHOOLS）。わからない項目は「未確認」と出す（数字を作らない）。偏差値は民間サイトの目安 */
+const HS={f:'all',s:'km',v:'card',cur:''};
+const hsAll=()=>typeof SCHOOLS!=='undefined'?SCHOOLS:[];
+const hsGet=k=>hsAll().find(x=>x.short===k);
+const hsHen=x=>{const v=(x.hensachi||[]).map(h=>+h.value).filter(n=>n>0);return v.length?{lo:Math.min(...v),hi:Math.max(...v)}:null};
+const hsHenTxt=x=>{const h=hsHen(x);return h?(h.lo===h.hi?String(h.hi):h.lo+'〜'+h.hi):'未確認'};
+const hsNat=x=>x.results&&typeof x.results.nationalTotal==='number'?x.results.nationalTotal:null;
+const hsSum=o=>o?Object.values(o).filter(v=>typeof v==='number').reduce((a,b)=>a+b,0):null;
+const hsKKDR=x=>x.results?hsSum(x.results.kankandouritsu):null;
+const hsStu=x=>x.students&&x.students.total?x.students:null;
+const hsRatio=x=>{const s=hsStu(x);return s&&s.boys!=null&&s.girls!=null&&s.total?`男${Math.round(s.boys/s.total*100)}：女${Math.round(s.girls/s.total*100)}`:x.gender==='女子'?'女子校':x.gender==='男子'?'男子校':'未確認'};
+const hsKind=x=>x.kind==='私立'?(x.pref==='兵庫'?'私立（兵庫）':'私立'):x.kind;
+function hsList(){
+ let L=hsAll().slice();
+ const f=HS.f;
+ if(f==='pub')L=L.filter(x=>x.kind!=='私立');else if(f==='pri')L=L.filter(x=>x.kind==='私立');else if(f==='co')L=L.filter(x=>x.gender==='共学');else if(f==='girl')L=L.filter(x=>x.gender==='女子');
+ const key={km:x=>x.km,hen:x=>-(hsHen(x)||{hi:-1}).hi,stu:x=>-((hsStu(x)||{}).total||-1),nat:x=>-(hsNat(x)??-1)}[HS.s]||(x=>x.km);
+ return L.sort((a,b)=>key(a)-key(b)||a.km-b.km);
+}
+const hsTags=x=>(x.summaryTags||[]).map(t=>`<span class="chp">${esc(t)}</span>`).join('');
+function hsCard(x){
+ return `<div class="hsc" data-act="hsOpen" data-a="${esc(x.short)}" role="button" tabindex="0">
+  <div class="hsh"><b>${esc(x.short)}</b><span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}・${x.km}km</span>${x.short==='桜塚'?'<span class="chp xp">目標</span>':''}</div>
+  <div class="hsm"><span>偏差値 <b>${esc(hsHenTxt(x))}</b></span><span>生徒 <b>${hsStu(x)?hsStu(x).total+'人':'未確認'}</b></span>${hsNat(x)!==null?`<span>国公立 <b>${hsNat(x)}</b></span>`:''}</div>
+  <p class="hss">${esc(x.summary||'（まとめは未確認）')}</p><div class="hst">${hsTags(x)}</div></div>`;
+}
+function hsTable(L){
+ const td=v=>`<td>${v===null||v===undefined||v===''?'<span class="mini">未確認</span>':v}</td>`;
+ const prob=x=>x.exam&&x.exam.problem?['国','数','英'].map(j=>x.exam.problem[j]||'?').join(''):x.kind==='私立'?'<span class="mini">私立</span>':null;
+ return `<div class="tw"><table class="hstab"><tr><th>学校</th><th>km</th><th>種別</th><th>偏差値</th><th>生徒数</th><th>男女比</th><th>問題<br>国数英</th><th>倍率</th><th>国公立</th><th>関関同立</th><th>ひとこと</th></tr>
+  ${L.map(x=>`<tr data-act="hsOpen" data-a="${esc(x.short)}"><th>${esc(x.short)}</th>${td(x.km)}${td(esc(hsKind(x))+'<br><span class="mini">'+esc(x.gender||'')+'</span>')}${td(esc(hsHenTxt(x)))}${td(hsStu(x)?hsStu(x).total:null)}${td(esc(hsRatio(x)))}${td(prob(x))}${td(x.exam&&x.exam.bairitsu&&x.exam.bairitsu.value?x.exam.bairitsu.value:null)}${td(hsNat(x))}${td(hsKKDR(x))}${td('<span class="mini">'+esc((x.summaryTags||[]).join('・'))+'</span>')}</tr>`).join('')}</table></div>`;
+}
+function renderHs(){
+ const el=$('#hsBox');if(!el)return;
+ const L=hsList(),btn=(k,v,t)=>`<button class="bt sm${HS[k]===v?' pri':''}" data-act="hsSet" data-a="${k}|${v}" aria-pressed="${HS[k]===v}">${t}</button>`;
+ el.innerHTML=`<div class="card"><div class="row hsctl">${btn('f','all','すべて')}${btn('f','pub','府立')}${btn('f','pri','私立')}${btn('f','co','共学')}${btn('f','girl','女子校')}</div>
+  <div class="row hsctl"><span class="mini">ならべかえ</span>${btn('s','km','近い順')}${btn('s','hen','偏差値')}${btn('s','stu','生徒数')}${btn('s','nat','国公立大')}</div>
+  <div class="row hsctl"><span class="mini">見かた</span>${btn('v','card','カード')}${btn('v','table','表でくらべる')}</div>
+  <p class="mini">${L.length}校。押すと、くわしい情報が見られます。</p></div>
+  ${HS.v==='table'?`<div class="card">${hsTable(L)}</div>`:`<div class="hsl">${L.map(hsCard).join('')}</div>`}
+  ${typeof HS_HYOGO_PUB!=='undefined'&&HS_HYOGO_PUB.length?`<div class="card"><h2>参考：兵庫県の公立高校（7km圏）</h2><p class="mini">大阪府に住んでいると、兵庫県の公立高校は受験できません（私立は受験できます）。</p><p class="mini">${HS_HYOGO_PUB.map(x=>esc(x.name)+'（'+x.km+'km）').join('、')}</p></div>`:''}`;
+}
+const hsSrc=u=>u?`<a href="${esc(u)}" target="_blank" rel="noopener" class="mini">出典</a>`:'';
+const hsNum=o=>o?Object.entries(o).filter(([,v])=>typeof v==='number').map(([k,v])=>esc(k)+v).join('・'):'';
+function renderHs1(){
+ const x=hsGet(HS.cur),el=$('#hs1Box');if(!el||!x)return;
+ $('#hs1T').textContent=x.short+'高校';
+ const row=(h,v)=>`<tr><th>${h}</th><td>${v||'<span class="mini">未確認</span>'}</td></tr>`;
+ const st=hsStu(x),R=x.results||null,E=x.exam||null,P=x.privateInfo||null,C=x.clubs||null;
+ const hen=(x.hensachi||[]).map(h=>`${esc(h.course||'')} <b>${esc(String(h.value))}</b> <span class="mini">（${esc(h.year||'')}・${h.srcType==='民間'?'民間サイトの推定':'出典'}）</span>${hsSrc(h.src)}`).join('<br>');
+ const exam=E&&E.problem?`学力検査：国${esc(E.problem.国||'?')}・数${esc(E.problem.数||'?')}・英${esc(E.problem.英||'?')}問題、倍率タイプ${esc(E.ratioType||'?')}（${esc(E.year||'')}）${hsSrc(E.src)}${E.bairitsu&&E.bairitsu.value?`<br>志願倍率 <b>${E.bairitsu.value}</b>倍（${esc(E.bairitsu.year||'')}）${hsSrc(E.bairitsu.src)}`:''}`:'';
+ const pri=P?[P.courses,P.senganHeigan,P.note].filter(Boolean).map(esc).join('<br>')+hsSrc(P.src):'';
+ const res=R?`${esc(R.year||'')}<br>${R.nationalTotal!=null?`国公立大 <b>${R.nationalTotal}</b>人 `:''}${hsNum(R.national)}${hsKKDR(x)?`<br>関関同立 <b>${hsKKDR(x)}</b>人（${hsNum(R.kankandouritsu)}）`:''}${hsSum(R.sankinkouryu)?`<br>産近甲龍 <b>${hsSum(R.sankinkouryu)}</b>人（${hsNum(R.sankinkouryu)}）`:''}${R.note?`<br><span class="mini">${esc(R.note)}</span>`:''}${R.srcType==='民間'?'<span class="mini">（民間サイトの集計）</span>':''}${hsSrc(R.src)}`:'';
+ el.innerHTML=`<div class="card hs1s"><span class="lb sm y">ひとことで言うと</span><p>${esc(x.summary||'未確認')}</p><div class="hst">${hsTags(x)}</div></div>
+  <div class="card"><h2>学校プロフィール</h2><div class="tw"><table class="k">
+  ${row('学校',esc(x.name)+'（'+esc(hsKind(x))+'・'+esc(x.gender||'')+'）')}
+  ${row('場所',esc(x.addr||'')+(x.station?'／'+esc(x.station):'')+`<br><span class="mini">服部天神駅から直線で約${x.km}km</span>`)}
+  ${row('学科・コース',(x.courses||[]).map(esc).join('、'))}
+  ${row('偏差値の目安',hen)}
+  ${row('生徒数',st?`<b>${st.total}</b>人${st.boys!=null&&st.girls!=null?`（男子${st.boys}・女子${st.girls}）`:''} <span class="mini">${esc(st.year||'')}</span>${hsSrc(st.src)}`:'')}
+  ${row('男女比',esc(hsRatio(x)))}
+  ${x.kind==='私立'?row('私立の入試・費用',pri):row('入試',exam)}
+  ${row('学風',(x.culture||[]).map(esc).join('<br>')+hsSrc(x.cultureSrc))}
+  ${row('部活',C?esc((C.list||[]).join('・'))+((C.notable||[]).length?'<br><b>実績</b>：'+(C.notable||[]).map(esc).join('／'):'')+hsSrc(C.src):'')}
+  ${row('進学実績',res)}
+  ${row('行事',(x.events||[]).map(esc).join('・'))}
+  </table></div>
+  ${(x.unknown||[]).length?`<p class="mini">未確認：${(x.unknown||[]).map(esc).join('、')}</p>`:''}
+  <p class="mini">確認日：${esc(x.checked||'')}。非公式のまとめです。偏差値は民間サイトの目安で、公式の合格ラインではありません。かならず学校の公式サイトでも確かめてください。</p>
+  <div class="row">${x.url?`<a class="bt sm" href="${esc(x.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}${x.short==='桜塚'?'<button class="bt sm" data-page="school">桜塚高校のページ（入試のしくみ）</button>':''}<button class="bt sm gh" data-act="hsBack">← 一覧へ</button></div></div>`;
+}
+/* ホームの「きょうの高校」（日がわり）：見に行きたくなるように、ひとことと数字を1つ */
+function hsToday(date){
+ const L=hsAll().filter(x=>x.summary);if(!L.length)return'';
+ const x=L[dn(date)%L.length],first=String(x.summary).split('。')[0]+'。';
+ return `<div class="card hstoday"><div class="rowh"><span class="lb sm c">きょうの高校</span><span class="mini">服部天神駅から${x.km}km</span></div>
+  <h2>${esc(x.short)}高校 <span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}</span></h2><p>${esc(first)}</p><div class="hst">${hsTags(x)}</div>
+  <div class="row"><button class="bt sm pri" data-act="hsOpen" data-a="${esc(x.short)}">くわしく見る</button><button class="bt sm" data-page="hs">近くの高校をくらべる（${hsAll().length}校）</button></div></div>`;
+}
 /* ===== メニューとサブページ（桜塚高校・診断・教科ガイド・AI先生・ミス図鑑・おうちの人） ===== */
 const MENU=[
  ['school','桜塚高校','学校の情報・入試のしくみ・目標ライン','school','var(--pink)'],
+ ['hs','近くの高校','服部天神駅から7km圏の高校をくらべる','school','var(--cyan)'],
  ['diag','診断・内申シミュレーター','いまの実力と、目標までのきょり','chart','var(--cyan)'],
  ['subj','教科ガイド','教科ごとの作戦・お手本ドリル','book','var(--yellow)'],
  ['ai','AI先生チーム','相談・練習・作戦会議の相手（9人）','chat','var(--lime)'],
@@ -10392,6 +10834,8 @@ function openPage(id){
  if(!$('#pg-'+id))return;
  PG=id;$$('.pg').forEach(p=>p.hidden=p.id!=='pg-'+id);
  if(id==='diag'){renderNai();renderDg();renderDiagOut()}
+ if(id==='hs')renderHs();
+ if(id==='hs1')renderHs1();
  if(id==='subj')renderSubj();
  if(id==='ai')renderAgents();
  if(id==='family')initInputs();
@@ -10589,7 +11033,8 @@ function goalCard(F){
  return `<div class="nowc cleared goalc"><div class="sp1">${splatSVG(14,'#fff',{drops:9,stroke:'var(--ink)',sw:5})}</div><span class="lb y">ぜんぶクリア！</span>
   <h2>きょうは、もうバッチリ！</h2>${hw}
   <p class="mini oka">まだ元気なら「おかわり」。好きな教材を、好きなだけ。（1日60XPまで）</p>
-  <div class="row">${due?`<button class="bt cy" data-act="drillDue">ふくしゅう ${Math.min(10,due)}問</button>`:''}<button class="bt" data-tab="drill">おかわりドリル</button><button class="bt cy" data-act="tsukkomi">ツッコミバトル</button></div></div>`;
+  <div class="row">${due?`<button class="bt cy" data-act="drillDue">ふくしゅう ${Math.min(10,due)}問</button>`:''}<button class="bt" data-tab="drill">おかわりドリル</button><button class="bt cy" data-act="tsukkomi">ツッコミバトル</button></div>
+  ${typeof SCHOOLS!=='undefined'&&SCHOOLS.length?`<p class="mini oka">ごほうびに、行ってみたい高校をのぞいてみよう。</p><div class="row"><button class="bt" data-page="hs">近くの高校を見る（${SCHOOLS.length}校）</button></div>`:''}</div>`;
 }
 
 /* つぎへ進むブロック。F.target があれば「つぎのステージ」 */
@@ -10846,6 +11291,9 @@ const ACT={
   needPin('テストの点数を記録します（実際の点を入れてあるか確かめてから）。',()=>{S.sc.push({d:m,label,s:sc,a:{}});S.sc=S.sc.slice(-40);save();renderScores();toast('記録した。出題に反映されます')});
  },
  scUndo(){if(!S.sc.length)return;needPin('いちばん新しい点数の記録を消します。',()=>{const L=scSorted(),last=L[L.length-1];S.sc=S.sc.filter(x=>x!==last&&!(x.d===last.d&&x.label===last.label));save();renderScores();toast('消した')})},
+ hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
+ hsBack(){openPage('hs')},
+ hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();

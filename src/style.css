@@ -1064,3 +1064,13 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 /* 学校のテストの点数の表 */
 .sct{width:100%;border-collapse:collapse;font-size:15px}.sct th,.sct td{padding:6px 4px;text-align:center;border-bottom:2px solid rgba(var(--line-rgb),.15)}.sct td:first-child,.sct th:first-child{text-align:left;white-space:nowrap}.sct td:first-child{font-size:13px}.sct th{font-size:13px;color:var(--mu)}
 #scBox input{width:100%;min-height:44px;box-sizing:border-box}
+
+/* 近くの高校 */
+.hsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.hsc{background:var(--pn);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 var(--ghost-sh)}
+.hsc .hsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.hsc .hsh b{font-family:var(--f-d);font-size:20px}
+.hsm{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0;font-size:14px}.hss{margin:6px 0;font-size:15px;line-height:1.55}
+.hst{display:flex;flex-wrap:wrap;gap:6px}.hsctl{gap:6px;align-items:center;margin-bottom:6px}
+.hstab{border-collapse:collapse;font-size:13px;min-width:900px}.hstab th,.hstab td{padding:6px 6px;border-bottom:2px solid rgba(var(--line-rgb),.15);text-align:center;vertical-align:middle}
+.hstab tr[data-act]{cursor:pointer}.hstab tr th:first-child{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--pn)}
+.hs1s p{font-size:17px;line-height:1.7;margin:8px 0}

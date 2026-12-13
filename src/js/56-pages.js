@@ -1,6 +1,7 @@
 /* ===== メニューとサブページ（桜塚高校・診断・教科ガイド・AI先生・ミス図鑑・おうちの人） ===== */
 const MENU=[
  ['school','桜塚高校','学校の情報・入試のしくみ・目標ライン','school','var(--pink)'],
+ ['hs','近くの高校','服部天神駅から7km圏の高校をくらべる','school','var(--cyan)'],
  ['diag','診断・内申シミュレーター','いまの実力と、目標までのきょり','chart','var(--cyan)'],
  ['subj','教科ガイド','教科ごとの作戦・お手本ドリル','book','var(--yellow)'],
  ['ai','AI先生チーム','相談・練習・作戦会議の相手（9人）','chat','var(--lime)'],
@@ -21,6 +22,8 @@ function openPage(id){
  if(!$('#pg-'+id))return;
  PG=id;$$('.pg').forEach(p=>p.hidden=p.id!=='pg-'+id);
  if(id==='diag'){renderNai();renderDg();renderDiagOut()}
+ if(id==='hs')renderHs();
+ if(id==='hs1')renderHs1();
  if(id==='subj')renderSubj();
  if(id==='ai')renderAgents();
  if(id==='family')initInputs();

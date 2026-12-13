@@ -189,6 +189,9 @@ const ACT={
   needPin('テストの点数を記録します（実際の点を入れてあるか確かめてから）。',()=>{S.sc.push({d:m,label,s:sc,a:{}});S.sc=S.sc.slice(-40);save();renderScores();toast('記録した。出題に反映されます')});
  },
  scUndo(){if(!S.sc.length)return;needPin('いちばん新しい点数の記録を消します。',()=>{const L=scSorted(),last=L[L.length-1];S.sc=S.sc.filter(x=>x!==last&&!(x.d===last.d&&x.label===last.label));save();renderScores();toast('消した')})},
+ hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
+ hsBack(){openPage('hs')},
+ hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();

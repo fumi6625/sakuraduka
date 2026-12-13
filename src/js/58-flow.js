@@ -30,7 +30,8 @@ function goalCard(F){
  return `<div class="nowc cleared goalc"><div class="sp1">${splatSVG(14,'#fff',{drops:9,stroke:'var(--ink)',sw:5})}</div><span class="lb y">ぜんぶクリア！</span>
   <h2>きょうは、もうバッチリ！</h2>${hw}
   <p class="mini oka">まだ元気なら「おかわり」。好きな教材を、好きなだけ。（1日60XPまで）</p>
-  <div class="row">${due?`<button class="bt cy" data-act="drillDue">ふくしゅう ${Math.min(10,due)}問</button>`:''}<button class="bt" data-tab="drill">おかわりドリル</button><button class="bt cy" data-act="tsukkomi">ツッコミバトル</button></div></div>`;
+  <div class="row">${due?`<button class="bt cy" data-act="drillDue">ふくしゅう ${Math.min(10,due)}問</button>`:''}<button class="bt" data-tab="drill">おかわりドリル</button><button class="bt cy" data-act="tsukkomi">ツッコミバトル</button></div>
+  ${typeof SCHOOLS!=='undefined'&&SCHOOLS.length?`<p class="mini oka">ごほうびに、行ってみたい高校をのぞいてみよう。</p><div class="row"><button class="bt" data-page="hs">近くの高校を見る（${SCHOOLS.length}校）</button></div>`:''}</div>`;
 }
 
 /* つぎへ進むブロック。F.target があれば「つぎのステージ」 */
