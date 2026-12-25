@@ -55,12 +55,12 @@ function linkHTML(it){
 /* 問題からひらく（it）か、カードだけをひらく（id） */
 function noteSheet(it,id){
  const n=id?NOTE_BY[id]:noteFor(it);if(!n)return;
- let top='';const wy=it&&!id?worldYear(it):null;const dp=it&&!id?deepFor(it):DEEP.find(d=>(d.notes||[]).includes(n.id)),sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
+ let top='';const wy=it&&!id?worldYear(it):null;const dm=it&&!id?deepFor(it):null,dp=[...new Set([dm,...DEEP.filter(d=>(d.notes||[]).includes(n.id)&&(!dm||d.hs)).sort((a,b)=>(a.hs||0)-(b.hs||0))])].filter(Boolean).slice(0,3),sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
  if(it&&!id){
   const V=PL&&PL.V&&PL.cur&&PL.cur.it===it?PL.V:present(it),ct=correctText(V)||V.reveal||'',st=it.k==='gen'?String(it.exp||'').split('\n').filter(Boolean):[];
   top=`<div class="ntq"><span class="mini">この問題</span><p>${esc(V.q)}</p><p><span class="chp ok">こたえ</span> <b>${esc(ct)}</b></p>${st.length?figHTML({k:'flow',steps:st}):V.exp?`<p>${nl(V.exp)}</p>`:''}</div>`;
  }
- openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${dp?deepBtn(dp):''}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}${starBtn('n:'+n.id)}`,'note');nhAdd('n:'+n.id);findTop();
+ openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${dp.map(deepBtn).join('')}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}${starBtn('n:'+n.id)}`,'note');nhAdd('n:'+n.id);findTop();
 }
 function relShow(i){
  const x=NREL[i],el=$('#rel'+i);if(!x||!el)return;const V=present(x);
@@ -76,7 +76,7 @@ function deepSheet(id,i){
  <div class="dpnv"><button class="bt" data-act="deepGo" data-a="${id}|${DP.i-1}"${DP.i?'':' disabled'}>◀ まえ</button>${last?'':`<button class="bt p" data-act="deepGo" data-a="${id}|${DP.i+1}">つぎ ▶</button>`}</div>
  ${last&&nx.length?`<h3>つづきの講座</h3><div class="row">${nx.map(x=>`<button class="bt sm" data-act="deepGo" data-a="${x.id}|0">${esc(x.t)}</button>`).join('')}</div>`:''}${starBtn('d:'+id)}`,'note');if(!DP.i)nhAdd('d:'+id);findTop();
 }
-const deepBtn=d=>`<button class="bt dpb" data-act="deepGo" data-a="${d.id}|0"><b>じっくり講座</b> ${esc(d.t)} <span class="mini">（${d.st.length}コマ）</span></button>`;
+const deepBtn=d=>`<button class="bt dpb" data-act="deepGo" data-a="${d.id}|0"><b>${d.hs?'高校のさきどり':'じっくり講座'}</b> ${esc(d.t)} <span class="mini">（${d.st.length}コマ）</span></button>`;
 /* 図かんから、動かせる図・つながりの糸・できごとのつながりを、じかに開く */
 const SIM_TOP=['hPower','world','jKeigoHyo','jKogoHyo','ePolite','eMulti'];
 function simSheet(id){
