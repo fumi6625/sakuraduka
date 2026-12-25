@@ -36,15 +36,19 @@ function threadsFor(it,max=2){
  if(!isHist(it))return[];const x=txOf(it);
  return HTH.map(t=>{const i=bestBy(t.n,x,4);return{t,at:i,s:i<0?0:kwHit(t.n[i].kw,x)}}).filter(o=>o.at>=0).sort((p,q)=>q.s-p.s).slice(0,max);
 }
-/* 勢力図：国や勢力の丸（大きさ＝力の目安）と、関係の線 */
+/* 勢力図：1つの争い・関係を、場面（st）ごとに ◀▶ で進めて見る。丸＝国や勢力（大きさ＝力の目安）、線＝関係。下に「だれが・何をねらって・力のもと」の表 */
 const HP_C={'同盟':'var(--green)','対立':'var(--red)','支配':'var(--orange)','交流':'var(--cyan)'};
+const HP_L=HPOW.flatMap((p,i)=>p.st.map((q,j)=>({i,j,t:p.t+' '+'①②③④⑤'[j]+q.l})));
+function hpPic(P){
+ const B={};P.box.forEach(b=>B[b.n]=b);let s='',lab='';
+ P.ar.forEach(a=>{const f=B[a.f],t=B[a.t],L=Math.hypot(t.x-f.x,t.y-f.y),u=(t.x-f.x)/L,w=(t.y-f.y)/L,o=a.o||0,x1=f.x+u*(f.r+3)-w*o,y1=f.y+w*(f.r+3)+u*o,x2=t.x-u*(t.r+4)-w*o,y2=t.y-w*(t.r+4)+u*o,c=HP_C[a.k],mx=(x1+x2)/2,my=(y1+y2)/2,d=a.k==='対立'?'6 4':'';
+  s+=a.k==='同盟'?sL(x1,y1,x2,y2,c,5):a.k==='対立'||a.both?sA(mx,my,x2,y2,c,4,d)+sA(mx,my,x1,y1,c,4,d):sA(x1,y1,x2,y2,c,4);
+  if(a.l){const x=mx+(a.lx||0),y=my+(a.ly||0),q=[...a.l].length*12+8;lab+=sR(x-q/2,y-13,q,18,'var(--pn)','',5)+sT(x,y+1,a.l,{s:12,c:'var(--tx)'})}});
+ P.box.forEach(b=>{s+=sC(b.x,b.y,b.r,b.c?'var(--'+b.c+')':'var(--yellow)','var(--ink)');const L=b.n.split('\n');L.forEach((z,i)=>s+=sT(b.x,b.y+5+(i-(L.length-1)/2)*14,z,{s:b.r*2-4>=[...z].length*14?14:12,c:'var(--on)'}));if(b.s)s+=sT(b.x,b.y+b.r+14,b.s,{s:12,c:'var(--tx)'})});
+ s+=lab;[...new Set(P.ar.map(a=>a.k))].forEach((k,i)=>{s+=sL(12+i*82,288,34+i*82,288,HP_C[k],5,k==='対立'?'6 4':'')+sT(38+i*82,293,k,{a:'start',s:13,c:'var(--tx)'})});
+ return sW(300,s);
+}
 SIM.hPower={t:'勢力図（だれと だれが？）',s:'社',q:1,for:['OQ|歴史','OT'],kw:HPOW.flatMap(p=>p.kw),
- c:[{k:'p',t:'時代',sel:HPOW.map(p=>p.t),v:0}],
- at:it=>{const i=bestBy(HPOW,txOf(it),4);return i<0?null:{p:i}},
- draw(v){const P=HPOW[v.p],B={};P.box.forEach(b=>B[b.n]=b);let s='';
-  P.ar.forEach(a=>{const f=B[a.f],t=B[a.t],L=Math.hypot(t.x-f.x,t.y-f.y),u=(t.x-f.x)/L,w=(t.y-f.y)/L,o=a.o||0,x1=f.x+u*(f.r+3)-w*o,y1=f.y+w*(f.r+3)+u*o,x2=t.x-u*(t.r+4)-w*o,y2=t.y-w*(t.r+4)+u*o,c=HP_C[a.k];
-   s+=a.k==='同盟'||a.both?sA((x1+x2)/2,(y1+y2)/2,x2,y2,c,4)+sA((x1+x2)/2,(y1+y2)/2,x1,y1,c,4):a.k==='対立'?sA((x1+x2)/2,(y1+y2)/2,x2,y2,c,4,'6 4')+sA((x1+x2)/2,(y1+y2)/2,x1,y1,c,4,'6 4'):sA(x1,y1,x2,y2,c,4)});
-  P.box.forEach(b=>{s+=sC(b.x,b.y,b.r,b.c?'var(--'+b.c+')':'var(--yellow)','var(--ink)');const L=b.n.split('\n'),fs=Math.min(14,(b.r*2-6)/Math.max(...L.map(z=>z.length)));L.forEach((z,i)=>s+=sT(b.x,b.y+5+(i-(L.length-1)/2)*15,z,{s:Math.max(12,fx0(fs)),c:'var(--on)'}))});
-  P.ar.forEach(a=>{if(!a.l)return;const f=B[a.f],t=B[a.t],x=(f.x+t.x)/2+(a.lx||0),y=(f.y+t.y)/2+(a.ly||0),w=[...a.l].length*12+8;s+=sR(x-w/2,y-13,w,18,'var(--pn)','',5)+sT(x,y,a.l,{s:12})});
-  const ks=[...new Set(P.ar.map(a=>a.k))];ks.forEach((k,i)=>{s+=sL(12+i*80,226,34+i*80,226,HP_C[k],5,k==='対立'?'6 4':'')+sT(38+i*80,231,k,{a:'start',s:13})});
-  return{svg:sW(240,s),html:P.h}}};
+ c:[{k:'p',t:'場面（▶でつぎの場面へ）',sel:HP_L.map(x=>x.t),v:0}],
+ at:it=>{const i=bestBy(HPOW,txOf(it),4);if(i<0)return null;const j=bestBy(HPOW[i].st,txOf(it),4);return{p:HP_L.findIndex(x=>x.i===i&&x.j===Math.max(0,j))}},
+ draw(v){const x=HP_L[v.p],P=HPOW[x.i],Q=P.st[x.j];return{svg:hpPic(Q),html:'**'+'①②③④⑤'[x.j]+Q.l+'**（'+(x.j+1)+'／'+P.st.length+'）\n'+Q.h+'\n**なぜ、そうなった？** '+Q.w,after:[{k:'table',head:['だれ','何をねらった？','力のもと・弱み'],rows:P.who.map(w=>['**'+w[0]+'**',w[1],w[2]])},{k:'steps',rows:[['争いのもと',P.why],['残ったもの',P.end]]}]}}};

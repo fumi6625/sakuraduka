@@ -14,7 +14,7 @@ function figHTML(f){
 }
 /* 動かせる図：つまみを動かすと、図と説明が変わる（書きかえるのは図 .simo と説明 .simx だけ。説明の長さが変わっても、つまみが動かないように、説明はつまみの下） */
 const simPic=r=>(r.svg||'')+(r.figs||[]).map(figHTML).join('');
-const simTxt=r=>`<p class="simt">${nl(r.html||'')}</p>`;
+const simTxt=r=>`<p class="simt">${nl(r.html||'')}</p>${(r.after||[]).map(figHTML).join('')}`;
 const simVal=(c,x)=>c.opt?c.opt[x]:c.sel?c.sel[x]:(c.show?c.show(x):String(x).replace('-','−'))+(c.u||'');
 function simHTML(f){
  const m=SIM[f.id],v=simInit(f.id,f.v),r=m.draw(v);
