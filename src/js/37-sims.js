@@ -63,6 +63,7 @@ function simFor(it,n){
  const keys=it?[noteKey(it)]:n.for,tx=it?noteQ(it)+' '+noteAns(it)+' '+(it.exp||''):'',tn=n.t+' '+n.point+' '+(n.kw||[]).join(' ');let best=null,bs=0;
  for(const id in SIM){const m=SIM[id];if(!m.for.some(f=>keys.some(k=>noteHit(f,k)||(!it&&noteHit(k,f)))))continue;
   let s=0;for(const k of m.kw){if(tx.includes(k))s+=k.length*2;if(tn.includes(k))s+=k.length}
+  if(it&&m.q&&!m.kw.some(k=>tx.includes(k)))continue; /* q:1 の図は、カードの題だけでなく、問題の文に言葉があるときだけ */
   if(s>bs){bs=s;best=id}}
  return best;
 }
