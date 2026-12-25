@@ -13,7 +13,11 @@ const BANKS=[
  ['MQ','数学のきほん','数'],['MS','数学の考え方','数'],['SQ','理科 一問一答','理'],['OQ','社会 一問一答','社'],['OT','社会 年代ならべかえ','社']];
 const BK={};const ITEMS={};
 BANKS.forEach(b=>{BK[b[0]]={id:b[0],name:b[1],subj:b[2],items:[]}});
-const reg=it=>{ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
+/* 問題文の直し：idは元の問題文から作るので、文だけを差しかえる（おぼえ具合の記録が消えないように）。元の文 → 直した文 */
+const QFIX={
+ '708年に発行された、日本で最初の貨幣は？':'708年に発行され、都の周辺で使われた貨幣は？',
+ '関東地方で「下剋上」の代表とされ、小田原を本拠にして勢力を広げた戦国大名は？':'「下剋上」の代表とされ、伊豆や相模に勢力を広げた、のちの小田原の北条氏の初代は？'};
+const reg=it=>{if(QFIX[it.q])it.q=QFIX[it.q];ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
 const each=(raw,fn)=>{let g='';raw.split('\n').forEach(l=>{l=l.trim();if(!l||l.startsWith('//'))return;if(l[0]==='#'){g=l.slice(1).trim();return}fn(l.split('|').map(x=>x.trim()),g)})};
 const mcRow=(bank,subj)=>(f,g)=>{const w=f.slice(2,5).filter(Boolean);if(f.length<5||w.length<3)return;reg({id:bank+':'+hid(f[0]),bank,subj,k:'mc',tag:g,q:f[0],c:f[1],w,exp:f[5]||''})};
 each(RAW.EW,(f,g)=>{if(f.length<2)return;reg({id:'EW:'+f[0],bank:'EW',subj:'英',k:'word',en:f[0],ja:f[1],pos:f[2]||'x',ex:f[3]||'',exj:f[4]||'',grp:g,tag:'語'+g})});
