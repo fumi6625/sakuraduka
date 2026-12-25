@@ -166,16 +166,17 @@ function showFb(ok,V,resp,lvTxt){
  const bossHit=PL.o.boss&&ok?'<span class="chp xp">ダメージ！</span>':'';
  const lvMsg=lvTxt==='up'?'<span class="chp ok">レベルUP！むずかしくなるよ</span>':lvTxt==='down'?'<span class="chp">ちょっとやさしくするよ</span>':'';
  const rev=V.reveal&&V.kind!=='self'?`<div class="fbx"><small>英文</small> ${esc(V.reveal)}</div>`:'';
+ const nb=noteFor(PL.cur.it)?`<button class="bt sm ntbt" data-act="noteItem">${ico('book')}くわしい解説</button>`:'';
  const re=PL.cur.rep<2&&!ok?`<span class="chp w">このあと もう一度</span>`:'';
  if(ok){
-  const short=exp&&exp.length<=70?exp:'';
+  const l1=exp.split('\n')[0],short=exp.length<=70?exp:l1.length<=70?l1:'';
   fb.className='fb ok on';
-  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['ナイスツッコミ！','見ぬいた！','するどい！']):pick(PRAISE)}</b>${bossHit}${lvMsg}</div>${V.kind!=='mc'&&V.kind!=='self'&&V.kind!=='tf'&&ct?`<div class="fbc"><small>こたえ</small> <b>${esc(ct)}</b></div>`:''}${short&&V.kind!=='self'?`<div class="fbx">${esc(short)}</div>`:''}${rev}<button class="bt pri w100" data-act="plNext">つぎへ ▶</button>`;
+  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['ナイスツッコミ！','見ぬいた！','するどい！']):pick(PRAISE)}</b>${bossHit}${lvMsg}</div>${V.kind!=='mc'&&V.kind!=='self'&&V.kind!=='tf'&&ct?`<div class="fbc"><small>こたえ</small> <b>${esc(ct)}</b></div>`:''}${short&&V.kind!=='self'?`<div class="fbx">${esc(short).replace(/\n/g,'<br>')}</div>`:''}${rev}${nb}<button class="bt pri w100" data-act="plNext">つぎへ ▶</button>`;
   PL.hold=false;
   PL.timer=setTimeout(()=>{if(PL&&PL.phase==='fb'&&!PL.hold)plNext()},900+Math.min(2600,(short.length+(V.reveal?V.reveal.length:0))*45));
  }else{
   fb.className='fb ng on';
-  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['だまされた！','ツッコミそこね！','おしい！']):pick(MISS)}</b>${re}${lvMsg}</div>${V.kind==='self'?'':`<div class="fbc"><small>せいかいは</small> <b>${esc(ct)}</b></div>${exp?`<div class="fbx">${esc(exp).replace(/\n/g,'<br>')}</div>`:''}`}${rev}<button class="bt pri xl w100" data-act="plNext">わかった！つぎへ ▶</button>`;
+  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['だまされた！','ツッコミそこね！','おしい！']):pick(MISS)}</b>${re}${lvMsg}</div>${V.kind==='self'?'':`<div class="fbc"><small>せいかいは</small> <b>${esc(ct)}</b></div>${exp?`<div class="fbx">${esc(exp).replace(/\n/g,'<br>')}</div>`:''}`}${rev}${nb}<button class="bt pri xl w100" data-act="plNext">わかった！つぎへ ▶</button>`;
  }
  /* 下から出るパネルが答えのボタンをかくさないよう、パネルの高さぶんだけ問題エリアをちぢめる */
  root.classList.add('fbon');

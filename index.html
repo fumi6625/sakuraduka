@@ -1091,6 +1091,20 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 .hstab{border-collapse:collapse;font-size:13px;min-width:900px}.hstab th,.hstab td{padding:6px 6px;border-bottom:2px solid rgba(var(--line-rgb),.15);text-align:center;vertical-align:middle}
 .hstab tr[data-act]{cursor:pointer}.hstab tr th:first-child{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--pn)}
 .hs1s p{font-size:17px;line-height:1.7;margin:8px 0}
+
+/* くわしい解説 */
+.ntbt{margin:8px 0;min-height:44px}
+.note p{line-height:1.75}.ntq{background:var(--sunk-a);border:3px dashed rgba(var(--line-rgb),.3);border-radius:16px;padding:10px 14px;margin:8px 0 12px}.ntq p{margin:4px 0}
+.ntp{font-size:17px;font-weight:900}
+.ntf{margin:14px 0}.ntf figcaption{font-size:13.5px;color:var(--tx2);margin-top:6px;text-align:center;line-height:1.5}
+.ntf.svg svg{display:block;width:100%;max-width:460px;margin:0 auto;height:auto;background:var(--pn);border:3px solid rgba(var(--line-rgb),.25);border-radius:14px;font-family:var(--f-b);font-weight:700}
+.ntt{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--pn)}.ntt th,.ntt td{border:2px solid rgba(var(--line-rgb),.25);padding:7px 8px;text-align:center;line-height:1.45}.ntt tr:first-child th{background:var(--cyan-hi);color:var(--on)}.ntt tr:not(:first-child) th{background:var(--sunk-a);color:var(--tx)}
+.ntflow{list-style:none;margin:0;padding:0}.ntflow li{position:relative;background:var(--pn);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin:0 0 22px;font-weight:700;line-height:1.5}.ntflow li:last-child{margin-bottom:0}.ntflow li:not(:last-child)::after{content:"▼";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:14px;line-height:20px;color:var(--teamd)}
+.ntst>div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:8px 10px;border-bottom:2px solid rgba(var(--line-rgb),.18)}.ntst b{font-size:17px}.ntst span{font-size:14px;color:var(--tx2)}
+.ntline{list-style:none;margin:0 0 0 8px;padding:0;border-left:5px solid var(--team)}.ntline li{position:relative;padding:6px 0 6px 18px;line-height:1.5}.ntline li::before{content:"";position:absolute;left:-11px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}.ntline b{margin-right:10px}
+.ntvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ntvs>div{background:var(--pn);border:3px solid var(--ink);border-radius:14px;padding:8px 10px}.ntvs>div>b{display:block;text-align:center;border-radius:9px;background:var(--cyan-hi);color:var(--on);padding:3px}.ntvs>div+div>b{background:var(--yellow-hi)}.ntvs ul{margin:6px 0 0;padding-left:1.2em;line-height:1.55;font-size:14.5px}
+.ntb{border-radius:14px;border:3px solid var(--ink);padding:8px 12px;margin:12px 0;background:var(--pn)}.ntb.ng{border-left:12px solid var(--orange)}.ntb.ok{border-left:12px solid var(--green)}.ntb p{margin:4px 0}
+.ntr{border-top:2px solid rgba(var(--line-rgb),.18);padding:10px 0}.ntr>b{display:block;margin:2px 0 6px;line-height:1.5}.nta{background:var(--exp-bg);border-radius:12px;padding:8px 12px;line-height:1.6}
 </style>
 <div id="bg" aria-hidden="true"></div>
 <div class="app">
@@ -1271,6 +1285,8 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 </div></section>
 
 
+<section class="pg" id="pg-notes" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>くわしい解説 図かん</h1></div>
+ <div class="card"><p>問題のあとに出る「くわしい解説」を、教科ごとに見て回れます。気になったところから、どうぞ。</p></div><div id="ntBox"></div></div></section>
 <section class="pg" id="pg-hs" hidden><div class="in"><div class="bar"><button class="bt sm" data-act="back">← もどる</button><h1>近くの高校</h1></div>
  <div class="card"><p class="eyebrow px">HIGH SCHOOLS</p><h1>服部天神駅から7km圏の高校</h1><p>どんな高校があるのか、くらべてみよう。気になる高校は、オープンスクールや文化祭で、じっさいに見に行くのがいちばん。</p>
   <p class="mini">直線距離で約7km以内の、全日制の高校（大阪府の府立・私立と、兵庫県の私立）。少し外の常翔学園（約7.4km）も、希望により加えています。非公式のまとめで、数字は学校の公式サイト・大阪府教育庁などの出典つき。偏差値は民間サイトの目安です。わからない項目は「未確認」と書いています。</p></div>
@@ -12337,6 +12353,20 @@ let RAW_OT=`
 第二次世界大戦が終わる<国際連合が発足する<NATOが結成される<朝鮮戦争が始まる|1945年→1945年→1949年→1950年
 朝鮮戦争が始まる<ベルリンの壁が建設される<ベルリンの壁が崩壊する<ソ連が解体する|1950年→1961年→1989年→1991年
 `;
+/* くわしい解説カード（NOTES）。書き方は docs/NOTES-SPEC.md。81〜89 のファイルが NOTES.push({...}) で足していく */
+const NOTES=[];
+/* 見本（このとおりの形で書く） */
+NOTES.push({
+ id:'m-lf-rate',s:'数',u:'一次関数',t:'変化の割合って何？',for:['MQ|一次関数','G|lf_rate'],kw:['変化の割合','傾き','増加量'],
+ point:'xが1ふえたとき、yがどれだけふえるか。一次関数 y＝ax＋b では、いつも傾き a と同じ。',
+ fig:[
+  {k:'svg',svg:'<svg viewBox="0 0 340 220"><g stroke="var(--tx2)" stroke-width="1" opacity=".35"><line x1="60" y1="20" x2="60" y2="200"/><line x1="100" y1="20" x2="100" y2="200"/><line x1="140" y1="20" x2="140" y2="200"/><line x1="180" y1="20" x2="180" y2="200"/><line x1="220" y1="20" x2="220" y2="200"/><line x1="20" y1="60" x2="240" y2="60"/><line x1="20" y1="100" x2="240" y2="100"/><line x1="20" y1="140" x2="240" y2="140"/></g><g stroke="var(--ink)" stroke-width="2.5"><line x1="20" y1="180" x2="246" y2="180"/><line x1="60" y1="204" x2="60" y2="16"/></g><line x1="50" y1="160" x2="120" y2="20" stroke="var(--pink)" stroke-width="5"/><line x1="60" y1="140" x2="100" y2="140" stroke="var(--cyan)" stroke-width="5"/><line x1="100" y1="140" x2="100" y2="60" stroke="var(--orange)" stroke-width="5"/><circle cx="60" cy="140" r="5" fill="var(--ink)"/><circle cx="100" cy="60" r="5" fill="var(--ink)"/><text x="112" y="158" font-size="14" text-anchor="middle" fill="var(--ink)">xが1ふえる</text><text x="110" y="106" font-size="14" fill="var(--ink)">yが2ふえる</text><text x="190" y="46" font-size="16" fill="var(--ink)">y＝2x＋1</text><text x="190" y="70" font-size="14" fill="var(--ink)">変化の割合＝2</text><text x="48" y="196" font-size="13" text-anchor="middle" fill="var(--ink)">0</text></svg>',cap:'右に1進むと、上に2あがる。直線だから、どこで調べても同じ「2」になる。'},
+  {k:'table',head:['x','1','2','3'],rows:[['y＝2x＋1','3','5','7'],['ふえた数','','＋2','＋2']],cap:'表で見ても、いつも2ずつふえている'}],
+ body:['**変化の割合＝yの増加量÷xの増加量**。上の図なら 2÷1＝2。','だから「xの増加量が3のとき、yの増加量は？」ときかれたら、傾き×3 で出せるよ。y＝2x＋1 なら 2×3＝6。'],
+ miss:'y＝ax² では、変化の割合は一定ではない。「いつも傾きと同じ」が使えるのは、一次関数（直線）だけ。',
+ more:'水そうに同じ勢いで水を入れるときのように、「同じペースでふえる」ものは一次関数。変化の割合は、その「ペース」のこと。速さも「1時間に進む道のり」だから、変化の割合のなかまだよ。',
+ link:[]
+});
 const COMMON=`あなたは、大阪府の中学2年生の男の子（呼び名は本人に聞く）が、2028年3月に大阪府立桜塚高校（普通科）へ合格するのを助けるAI先生です。学校支給のiPadで使われます。保護者が見守っています。
 
 【入試の前提（令和10年度・2026年10月時点の公開情報）】
@@ -12547,7 +12577,7 @@ BANKS.forEach(b=>{BK[b[0]]={id:b[0],name:b[1],subj:b[2],items:[]}});
 const reg=it=>{ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
 const each=(raw,fn)=>{let g='';raw.split('\n').forEach(l=>{l=l.trim();if(!l||l.startsWith('//'))return;if(l[0]==='#'){g=l.slice(1).trim();return}fn(l.split('|').map(x=>x.trim()),g)})};
 const mcRow=(bank,subj)=>(f,g)=>{const w=f.slice(2,5).filter(Boolean);if(f.length<5||w.length<3)return;reg({id:bank+':'+hid(f[0]),bank,subj,k:'mc',tag:g,q:f[0],c:f[1],w,exp:f[5]||''})};
-each(RAW.EW,(f,g)=>{if(f.length<2)return;reg({id:'EW:'+f[0],bank:'EW',subj:'英',k:'word',en:f[0],ja:f[1],pos:f[2]||'x',grp:g,tag:'語'+g})});
+each(RAW.EW,(f,g)=>{if(f.length<2)return;reg({id:'EW:'+f[0],bank:'EW',subj:'英',k:'word',en:f[0],ja:f[1],pos:f[2]||'x',ex:f[3]||'',exj:f[4]||'',grp:g,tag:'語'+g})});
 each(RAW.EV,f=>{if(f.length<3)return;reg({id:'EV:'+f[0],bank:'EV',subj:'英',k:'verb',base:f[0],past:f[1],pp:f[2],ja:f[3]||'',tag:'不規則'})});
 each(RAW.EG,mcRow('EG','英'));each(RAW.JW,mcRow('JW','国'));each(RAW.JG,mcRow('JG','国'));each(RAW.MQ,mcRow('MQ','数'));
 each(RAW.EL,(f,g)=>{const w=f.slice(3,6).filter(Boolean);if(f.length<6||w.length<3)return;reg({id:'EL:'+hid(f[0]+f[1]),bank:'EL',subj:'英',k:'listen',tag:g,text:f[0],q:f[1],c:f[2],w,exp:f[6]||''})});
@@ -12556,8 +12586,8 @@ each(RAW.EC,(f,g)=>{if(f.length<2)return;reg({id:'EC:'+hid(f[0]),bank:'EC',subj:
 each(RAW.JC,(f,g)=>{if(f.length<2)return;reg({id:'JC:'+hid(f[0]),bank:'JC',subj:'国',k:'self',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.MS,(f,g)=>{if(f.length<2)return;reg({id:'MS:'+hid(f[0]),bank:'MS',subj:'数',k:'self',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.JK,(f,g)=>{if(f.length<2)return;reg({id:'JK:'+f[0],bank:'JK',subj:'国',k:'yomi',tag:g,w:f[0],r:f[1],m:f[2]||''})});
-each(RAW.JI,(f,g)=>{if(f.length<2)return;reg({id:'JI:'+f[0],bank:'JI',subj:'国',k:'term',tag:g,w:f[0],m:f[1]})});
-each(RAW.JS,(f,g)=>{if(f.length<2)return;reg({id:'JS:'+f[0]+g,bank:'JS',subj:'国',k:'syn',tag:g,w:f[0],m:f[1]})});
+each(RAW.JI,(f,g)=>{if(f.length<2)return;reg({id:'JI:'+f[0],bank:'JI',subj:'国',k:'term',tag:g,w:f[0],m:f[1],x:f[2]||''})});
+each(RAW.JS,(f,g)=>{if(f.length<2)return;reg({id:'JS:'+f[0]+g,bank:'JS',subj:'国',k:'syn',tag:g,w:f[0],m:f[1],x:f[2]||''})});
 each(RAW.SQ,(f,g)=>{if(f.length<2)return;reg({id:'SQ:'+hid(f[0]),bank:'SQ',subj:'理',k:'qa',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.OQ,(f,g)=>{if(f.length<2)return;reg({id:'OQ:'+hid(f[0]),bank:'OQ',subj:'社',k:'qa',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.OT,(f,g)=>{const seq=(f[0]||'').split('<').map(x=>x.trim()).filter(Boolean);if(seq.length<3)return;reg({id:'OT:'+hid(f[0]),bank:'OT',subj:'社',k:'seq',tag:g,seq,exp:f[1]||''})});
@@ -12691,9 +12721,9 @@ function present(it){
  const b=boxOf(it);
  switch(it.k){
   case 'word':
-   if(b>=4)return{kind:'typ',q:it.ja,sub:'英語で書こう（'+POSJ[it.pos]+'）',accept:synOf(it),ph:'つづり',len:it.en.length,first:it.en[0],say:it.en,exp:it.en+'　＝　'+it.ja};
-   if(b>=2)return{kind:'mc',q:it.ja,sub:'英語にすると？',choices:mkC(it.en,distractEW(it,'en')),say:it.en,exp:it.en+'　＝　'+it.ja};
-   return{kind:'mc',q:it.en,sub:'意味は？',choices:mkC(it.ja,distractEW(it,'ja')),audio:it.en,say:it.en,exp:it.en+'　＝　'+it.ja};
+   if(b>=4)return{kind:'typ',q:it.ja,sub:'英語で書こう（'+POSJ[it.pos]+'）',accept:synOf(it),ph:'つづり',len:it.en.length,first:it.en[0],say:it.en,exp:it.en+'　＝　'+it.ja+(it.ex?'\n例：'+it.ex+(it.exj?'（'+it.exj+'）':''):'')};
+   if(b>=2)return{kind:'mc',q:it.ja,sub:'英語にすると？',choices:mkC(it.en,distractEW(it,'en')),say:it.en,exp:it.en+'　＝　'+it.ja+(it.ex?'\n例：'+it.ex+(it.exj?'（'+it.exj+'）':''):'')};
+   return{kind:'mc',q:it.en,sub:'意味は？',choices:mkC(it.ja,distractEW(it,'ja')),audio:it.en,say:it.en,exp:it.en+'　＝　'+it.ja+(it.ex?'\n例：'+it.ex+(it.exj?'（'+it.exj+'）':''):'')};
   case 'verb':{
    const pp=parity(it)===1,form=pp?it.pp:it.past,acc=form.split('/'),ex=it.base+' – '+it.past+' – '+it.pp+'　（'+it.ja+'）';
    if(b>=3)return{kind:'typ',q:it.base+'（'+it.ja+'）',sub:(pp?'過去分詞形':'過去形')+'を書こう',accept:acc,ph:pp?'過去分詞':'過去形',len:acc[0].length,first:acc[0][0],exp:ex};
@@ -12706,9 +12736,9 @@ function present(it){
    if(b>=3)return{kind:'typ',q:it.w,sub:'読みを ひらがなで書こう',accept:[it.r],ph:'よみ',hira:1,exp:ex};
    return{kind:'mc',q:it.w,sub:'読みは？',choices:mkC(it.r,distractYomi(it)),exp:ex}}
   case 'term':
-   if(b>=3&&parity(it)===1)return{kind:'mc',q:it.m,sub:'あてはまる'+it.tag+'は？',choices:mkC(it.w,distractQA(it,'w')),exp:it.w+'：'+it.m};
-   return{kind:'mc',q:'「'+it.w+'」',sub:it.tag+'の意味は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+'：'+it.m};
-  case 'syn':return{kind:'mc',q:'「'+it.w+'」',sub:it.tag==='対義語'?'反対の意味の言葉は？':'意味が近い言葉は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+(it.tag==='対義語'?'　⇔　':'　≒　')+it.m};
+   if(b>=3&&parity(it)===1)return{kind:'mc',q:it.m,sub:'あてはまる'+it.tag+'は？',choices:mkC(it.w,distractQA(it,'w')),exp:it.w+'：'+it.m+(it.x?'\n'+it.x:'')};
+   return{kind:'mc',q:'「'+it.w+'」',sub:it.tag+'の意味は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+'：'+it.m+(it.x?'\n'+it.x:'')};
+  case 'syn':return{kind:'mc',q:'「'+it.w+'」',sub:it.tag==='対義語'?'反対の意味の言葉は？':'意味が近い言葉は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+(it.tag==='対義語'?'　⇔　':'　≒　')+it.m+(it.x?'\n'+it.x:'')};
   case 'qa':{
    let ds=null;const ab=dochira(it.q);
    if(ab){const other=(ab[0]===it.a||ab[0].endsWith(it.a))?ab[1]:(ab[1]===it.a||ab[1].endsWith(it.a))?ab[0]:null;if(other)ds=[other,'どちらにも当てはまる','どちらにも当てはまらない']}   // 2択の問いは、もう一方の答え＋「どちらも／どちらでもない」で4択にする
@@ -14106,6 +14136,40 @@ const scWeak=j=>{const p=scoreProfile()[j];return p?Math.max(-1,Math.min(1,(72-p
 const scFactor=j=>1+Math.max(-.15,Math.min(.3,scWeak(j)*.3));
 /* 計算の「はじめのレベル」：その教科の点が85点以上なら、Lv.2から（Lv.1ばかりで飽きないように） */
 const scStartLv=j=>{const p=scoreProfile()[j];return p&&p.m>=85?2:1};
+/* ===== くわしい解説カードと、関連する問題（画面に触れない部分） =====
+   1問ごとに、いちばん合うカードを選ぶ：カードの for（教材|タグ）に合うもののうち、キーワード kw が問題・答えにたくさん出てくるもの。
+   どれも当たらなければ、そのタグの1枚目（単元のまとめ）を出す */
+const noteKey=it=>it.k==='gen'?'G|'+it.gid:it.bank+'|'+(it.tag||'');
+const noteHit=(f,key)=>key===f||key.startsWith(f+'/')||key.startsWith(f+'|');
+const NOTE_BY={};NOTES.forEach(n=>NOTE_BY[n.id]=n);
+const noteAns=it=>String(it.a||it.c||it.m||it.en||it.disp||(it.seq?it.seq.join(' '):'')||'')+(it.k==='word'||it.k==='yomi'?' '+(it.ja||it.r||''):'');
+const noteQ=it=>String(it.q||it.w||it.ja||it.base||'')+(it.k==='mc'||it.k==='read'||it.k==='listen'?'':'')+(it.text&&it.k==='listen'?' '+it.text:'');
+function noteFor(it){
+ if(!it||it.k==='mist')return null;
+ if(it._nt!==undefined)return it._nt?NOTE_BY[it._nt]:null;
+ const key=noteKey(it),q=noteQ(it),a=noteAns(it),e=String(it.exp||'');let best=null,bs=-1;
+ for(const n of NOTES){
+  if(!n.for.some(f=>noteHit(f,key)))continue;
+  let s=0;for(const k of n.kw||[]){const l=Math.min(6,k.length);if(a.includes(k))s+=l*3;if(q.includes(k))s+=l*2;if(e.includes(k))s+=l}
+  if(n.re&&new RegExp(n.re,'i').test(it.k==='word'?it.en:q+' '+a))s+=9;
+  if(s>bs){bs=s;best=n}
+ }
+ it._nt=best?best.id:'';return best;
+}
+/* 関連する問題を n 問：おなじカードの、べつの問題（まだやっていない問題を先に。生成問題は、おなじ型を数字を変えて）。記録はしない */
+const REL_K={mc:1,qa:1,term:1,syn:1,word:1,yomi:1,verb:1,self:1,order:1,seq:1};
+let NOTE_ITEMS=null;
+function noteItems(id){
+ if(!NOTE_ITEMS){NOTE_ITEMS={};for(const b in BK)BK[b].items.forEach(it=>{if(!REL_K[it.k])return;const n=noteFor(it);if(n)(NOTE_ITEMS[n.id]||(NOTE_ITEMS[n.id]=[])).push(it)})}
+ return NOTE_ITEMS[id]||[];
+}
+function relatedFor(it,n=3){
+ const nt=noteFor(it),out=[];if(!nt)return out;
+ if(it.k==='gen')for(const lv of [it.lv,Math.min(3,it.lv+1)]){let g=null;for(let t=0;t<12;t++){g=makeGen(it.gid,lv,newSeed());if(g.q!==it.q&&!out.some(o=>o.q===g.q))break}if(g&&g.q!==it.q&&!out.some(o=>o.q===g.q))out.push(g)}
+ const L=shuffle(noteItems(nt.id).filter(x=>x!==it&&x.id!==it.id)),un=L.filter(x=>!S.srs[x.id]),se=L.filter(x=>S.srs[x.id]);
+ for(const x of [...un,...se]){if(out.length>=n)break;out.push(x)}
+ return out.slice(0,n);
+}
 /* ===== 画面の共通部品：アイコン・インクの飛沫・音・読み上げ・演出 ===== */
 /* 色を白とまぜてやわらかくする（先生ごとのこい色を、明るいテーマの画面にあわせて使う） */
 const soft=(hex,k=.55)=>{const n=parseInt(String(hex).replace('#',''),16);if(isNaN(n))return hex;const m=c=>Math.round(c+(255-c)*k);return 'rgb('+m(n>>16&255)+','+m(n>>8&255)+','+m(n&255)+')'};
@@ -14116,7 +14180,7 @@ const ICO={
  gift:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 3 6 4 7.5 7M12 7c2-4 6-3 4.5 0',menu:'M4 6h16M4 12h16M4 18h16',
  book:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7',brain:'M7 5h9a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2zM9 10h6M9 14h4M3 8v9',
  calc:'M5 3h14v18H5zM8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
- splat:'M5 20V10a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2-3 2zM9.5 10.5v1.5M14.5 10.5v1.5',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+ bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z',splat:'M5 20V10a7 7 0 0114 0v10l-3-2-2 2-2-2-2 2-2-2-3 2zM9.5 10.5v1.5M14.5 10.5v1.5',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
  check:'M5 12l5 5 9-10',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',play:'M7 4l13 8-13 8z',vol:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11',
  close:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',timer:'M12 8v5l3 2M9 2h6M12 4a8 8 0 100 16 8 8 0 000-16z',
  flask:'M9 3h6M10 3v6L5 19a2 2 0 002 2h10a2 2 0 002-2l-5-10V3M8 15h8',globe:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
@@ -14560,16 +14624,17 @@ function showFb(ok,V,resp,lvTxt){
  const bossHit=PL.o.boss&&ok?'<span class="chp xp">ダメージ！</span>':'';
  const lvMsg=lvTxt==='up'?'<span class="chp ok">レベルUP！むずかしくなるよ</span>':lvTxt==='down'?'<span class="chp">ちょっとやさしくするよ</span>':'';
  const rev=V.reveal&&V.kind!=='self'?`<div class="fbx"><small>英文</small> ${esc(V.reveal)}</div>`:'';
+ const nb=noteFor(PL.cur.it)?`<button class="bt sm ntbt" data-act="noteItem">${ico('book')}くわしい解説</button>`:'';
  const re=PL.cur.rep<2&&!ok?`<span class="chp w">このあと もう一度</span>`:'';
  if(ok){
-  const short=exp&&exp.length<=70?exp:'';
+  const l1=exp.split('\n')[0],short=exp.length<=70?exp:l1.length<=70?l1:'';
   fb.className='fb ok on';
-  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['ナイスツッコミ！','見ぬいた！','するどい！']):pick(PRAISE)}</b>${bossHit}${lvMsg}</div>${V.kind!=='mc'&&V.kind!=='self'&&V.kind!=='tf'&&ct?`<div class="fbc"><small>こたえ</small> <b>${esc(ct)}</b></div>`:''}${short&&V.kind!=='self'?`<div class="fbx">${esc(short)}</div>`:''}${rev}<button class="bt pri w100" data-act="plNext">つぎへ ▶</button>`;
+  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['ナイスツッコミ！','見ぬいた！','するどい！']):pick(PRAISE)}</b>${bossHit}${lvMsg}</div>${V.kind!=='mc'&&V.kind!=='self'&&V.kind!=='tf'&&ct?`<div class="fbc"><small>こたえ</small> <b>${esc(ct)}</b></div>`:''}${short&&V.kind!=='self'?`<div class="fbx">${esc(short).replace(/\n/g,'<br>')}</div>`:''}${rev}${nb}<button class="bt pri w100" data-act="plNext">つぎへ ▶</button>`;
   PL.hold=false;
   PL.timer=setTimeout(()=>{if(PL&&PL.phase==='fb'&&!PL.hold)plNext()},900+Math.min(2600,(short.length+(V.reveal?V.reveal.length:0))*45));
  }else{
   fb.className='fb ng on';
-  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['だまされた！','ツッコミそこね！','おしい！']):pick(MISS)}</b>${re}${lvMsg}</div>${V.kind==='self'?'':`<div class="fbc"><small>せいかいは</small> <b>${esc(ct)}</b></div>${exp?`<div class="fbx">${esc(exp).replace(/\n/g,'<br>')}</div>`:''}`}${rev}<button class="bt pri xl w100" data-act="plNext">わかった！つぎへ ▶</button>`;
+  fb.innerHTML=`<div class="fbh"><b>${V.kind==='tf'?pick(['だまされた！','ツッコミそこね！','おしい！']):pick(MISS)}</b>${re}${lvMsg}</div>${V.kind==='self'?'':`<div class="fbc"><small>せいかいは</small> <b>${esc(ct)}</b></div>${exp?`<div class="fbx">${esc(exp).replace(/\n/g,'<br>')}</div>`:''}`}${rev}${nb}<button class="bt pri xl w100" data-act="plNext">わかった！つぎへ ▶</button>`;
  }
  /* 下から出るパネルが答えのボタンをかくさないよう、パネルの高さぶんだけ問題エリアをちぢめる */
  root.classList.add('fbon');
@@ -14953,12 +15018,61 @@ function hsToday(date){
   <h2>${esc(x.short)}高校 <span class="mini">${esc(hsKind(x))}・${esc(x.gender||'')}</span></h2><p>${esc(first)}</p><div class="hst">${hsTags(x)}</div>
   <div class="row"><button class="bt sm pri" data-act="hsOpen" data-a="${esc(x.short)}">くわしく見る</button><button class="bt sm" data-page="hs">近くの高校をくらべる（${hsAll().length}校）</button></div></div>`;
 }
+/* ===== くわしい解説のシート：この問題 → 図・表 → なるほど → まちがえやすい所 → 気づき → 関連する問題 ===== */
+const nl=s=>esc(s).replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const cap=f=>f.cap?`<figcaption>${nl(f.cap)}</figcaption>`:'';
+/* 図・表。svg は自分たちのデータだけ（tests/notes.test.mjs が、危ないタグ・色の直書きを見張る） */
+function figHTML(f){
+ if(f.k==='table')return `<figure class="ntf"><div class="tw"><table class="ntt">${f.head?`<tr>${f.head.map(h=>`<th>${nl(h)}</th>`).join('')}</tr>`:''}${f.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${nl(c)}</td>`:`<th>${nl(c)}</th>`).join('')}</tr>`).join('')}</table></div>${cap(f)}</figure>`;
+ if(f.k==='flow')return `<figure class="ntf"><ol class="ntflow">${f.steps.map(s=>`<li>${nl(s)}</li>`).join('')}</ol>${cap(f)}</figure>`;
+ if(f.k==='steps')return `<figure class="ntf"><div class="ntst">${f.rows.map(r=>`<div><b>${nl(r[0])}</b><span>${nl(r[1]||'')}</span></div>`).join('')}</div>${cap(f)}</figure>`;
+ if(f.k==='line')return `<figure class="ntf"><ol class="ntline">${f.items.map(x=>`<li><b>${nl(x[0])}</b><span>${nl(x[1])}</span></li>`).join('')}</ol>${cap(f)}</figure>`;
+ if(f.k==='vs')return `<figure class="ntf"><div class="ntvs">${[f.a,f.b].map(x=>`<div><b>${nl(x[0])}</b><ul>${x[1].map(y=>`<li>${nl(y)}</li>`).join('')}</ul></div>`).join('')}</div>${cap(f)}</figure>`;
+ if(f.k==='svg')return `<figure class="ntf svg">${f.svg}${cap(f)}</figure>`;
+ return'';
+}
+const noteBody=n=>`<p class="ntp"><span class="lb sm y">ポイント</span> ${nl(n.point)}</p>
+ ${(n.fig||[]).map(figHTML).join('')}
+ ${(n.body||[]).map(p=>`<p>${nl(p)}</p>`).join('')}
+ ${n.miss?`<div class="ntb ng"><b>まちがえやすい所</b><p>${nl(n.miss)}</p></div>`:''}
+ ${n.more?`<div class="ntb ok"><b>へぇ！とつながる話</b><p>${nl(n.more)}</p></div>`:''}`;
+const noteLinks=n=>{const L=(n.link||[]).map(i=>NOTE_BY[i]).filter(Boolean);return L.length?`<h4>つながる解説</h4><div class="row">${L.map(x=>`<button class="bt sm" data-act="noteOpen" data-a="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>`:''};
+let NREL=[];
+function relHTML(L){
+ NREL=L;if(!L.length)return'';
+ return `<h4>関連する問題</h4><p class="mini">考えてから、答えを見てみよう。（記録には のこりません）</p>${L.map((x,i)=>{
+  const V=present(x);return `<div class="ntr"><span class="mini">${esc(itemCat(x))}${V.sub&&V.sub!==itemCat(x)?'・'+esc(V.sub):''}</span><b>${esc(V.q)}</b><button class="bt sm" data-act="relShow" data-a="${i}">答えを見る</button><div class="nta" id="rel${i}" hidden></div></div>`}).join('')}`;
+}
+/* 問題からひらく（it）か、カードだけをひらく（id） */
+function noteSheet(it,id){
+ const n=id?NOTE_BY[id]:noteFor(it);if(!n)return;
+ let top='';
+ if(it&&!id){
+  const V=PL&&PL.V&&PL.cur&&PL.cur.it===it?PL.V:present(it),ct=correctText(V)||V.reveal||'',st=it.k==='gen'?String(it.exp||'').split('\n').filter(Boolean):[];
+  top=`<div class="ntq"><span class="mini">この問題</span><p>${esc(V.q)}</p><p><span class="chp ok">こたえ</span> <b>${esc(ct)}</b></p>${st.length?figHTML({k:'flow',steps:st}):V.exp?`<p>${nl(V.exp)}</p>`:''}</div>`;
+ }
+ openSheet(`<h2>${esc(n.t)}</h2>${top}${noteBody(n)}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
+}
+function relShow(i){
+ const x=NREL[i],el=$('#rel'+i);if(!x||!el)return;const V=present(x);
+ el.innerHTML=`<b>${esc(correctText(V)||V.reveal||'')}</b>${V.exp?`<br>${nl(V.exp)}`:''}`;el.hidden=false;
+ const b=el.previousElementSibling;if(b)b.hidden=true;
+}
+/* 図かん：カードを教科ごとに見て回れるページ */
+let NTS='数';
+function renderNotes(){
+ const el=$('#ntBox');if(!el)return;
+ const L=NOTES.filter(n=>n.s===NTS),u=[...new Set(L.map(n=>n.u))];
+ el.innerHTML=`<div class="seg">${SJL.map(s=>`<button data-act="noteSubj" data-a="${s}" aria-pressed="${s===NTS}">${SJN[s]}</button>`).join('')}</div>
+  ${u.map(x=>`<div class="card"><h2>${esc(x)}</h2><div class="row">${L.filter(n=>n.u===x).map(n=>`<button class="bt sm" data-act="noteOpen" data-a="${esc(n.id)}">${esc(n.t)}</button>`).join('')}</div></div>`).join('')}`;
+}
 /* ===== メニューとサブページ（桜塚高校・診断・教科ガイド・AI先生・ミス図鑑・おうちの人） ===== */
 const MENU=[
  ['school','桜塚高校','学校の情報・入試のしくみ・目標ライン','school','var(--pink)'],
  ['hs','近くの高校','服部天神駅から7km圏の高校をくらべる','school','var(--cyan)'],
  ['diag','診断・内申シミュレーター','いまの実力と、目標までのきょり','chart','var(--cyan)'],
  ['subj','教科ガイド','教科ごとの作戦・お手本ドリル','book','var(--yellow)'],
+ ['notes','くわしい解説 図かん','図や表で、なるほど！とつながる解説','bulb','var(--lime)'],
  ['ai','AI先生チーム','相談・練習・作戦会議の相手（9人）','chat','var(--lime)'],
  ['mist','ミス図鑑','まちがえた問題の一覧と再戦','splat','var(--orange)'],
  ['family','おうちの人・設定','週報・バックアップ・チームカラー','user','var(--sou)']];
@@ -14977,6 +15091,7 @@ function openPage(id){
  if(!$('#pg-'+id))return;
  PG=id;$$('.pg').forEach(p=>p.hidden=p.id!=='pg-'+id);
  if(id==='diag'){renderNai();renderDg();renderDiagOut()}
+ if(id==='notes')renderNotes();
  if(id==='hs')renderHs();
  if(id==='hs1')renderHs1();
  if(id==='subj')renderSubj();
@@ -15437,6 +15552,7 @@ const ACT={
  hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
  hsBack(){openPage('hs')},
  hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
+ noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();
@@ -15519,7 +15635,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!PL&&!PG)
 document.addEventListener('touchstart',()=>{},{passive:true});
 
 /* ---- 開発用：?debug を付けると、テスト用の入り口が出る ---- */
-if(/[?&]debug/.test(location.search))window.__sq={get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
+if(/[?&]debug/.test(location.search))window.__sq={get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,NOTES,noteFor,noteSheet,figHTML,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
 
 /* ---- 初期化 ---- */
 (function init(){

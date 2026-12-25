@@ -4,6 +4,7 @@ const MENU=[
  ['hs','近くの高校','服部天神駅から7km圏の高校をくらべる','school','var(--cyan)'],
  ['diag','診断・内申シミュレーター','いまの実力と、目標までのきょり','chart','var(--cyan)'],
  ['subj','教科ガイド','教科ごとの作戦・お手本ドリル','book','var(--yellow)'],
+ ['notes','くわしい解説 図かん','図や表で、なるほど！とつながる解説','bulb','var(--lime)'],
  ['ai','AI先生チーム','相談・練習・作戦会議の相手（9人）','chat','var(--lime)'],
  ['mist','ミス図鑑','まちがえた問題の一覧と再戦','splat','var(--orange)'],
  ['family','おうちの人・設定','週報・バックアップ・チームカラー','user','var(--sou)']];
@@ -22,6 +23,7 @@ function openPage(id){
  if(!$('#pg-'+id))return;
  PG=id;$$('.pg').forEach(p=>p.hidden=p.id!=='pg-'+id);
  if(id==='diag'){renderNai();renderDg();renderDiagOut()}
+ if(id==='notes')renderNotes();
  if(id==='hs')renderHs();
  if(id==='hs1')renderHs1();
  if(id==='subj')renderSubj();

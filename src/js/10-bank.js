@@ -16,7 +16,7 @@ BANKS.forEach(b=>{BK[b[0]]={id:b[0],name:b[1],subj:b[2],items:[]}});
 const reg=it=>{ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
 const each=(raw,fn)=>{let g='';raw.split('\n').forEach(l=>{l=l.trim();if(!l||l.startsWith('//'))return;if(l[0]==='#'){g=l.slice(1).trim();return}fn(l.split('|').map(x=>x.trim()),g)})};
 const mcRow=(bank,subj)=>(f,g)=>{const w=f.slice(2,5).filter(Boolean);if(f.length<5||w.length<3)return;reg({id:bank+':'+hid(f[0]),bank,subj,k:'mc',tag:g,q:f[0],c:f[1],w,exp:f[5]||''})};
-each(RAW.EW,(f,g)=>{if(f.length<2)return;reg({id:'EW:'+f[0],bank:'EW',subj:'英',k:'word',en:f[0],ja:f[1],pos:f[2]||'x',grp:g,tag:'語'+g})});
+each(RAW.EW,(f,g)=>{if(f.length<2)return;reg({id:'EW:'+f[0],bank:'EW',subj:'英',k:'word',en:f[0],ja:f[1],pos:f[2]||'x',ex:f[3]||'',exj:f[4]||'',grp:g,tag:'語'+g})});
 each(RAW.EV,f=>{if(f.length<3)return;reg({id:'EV:'+f[0],bank:'EV',subj:'英',k:'verb',base:f[0],past:f[1],pp:f[2],ja:f[3]||'',tag:'不規則'})});
 each(RAW.EG,mcRow('EG','英'));each(RAW.JW,mcRow('JW','国'));each(RAW.JG,mcRow('JG','国'));each(RAW.MQ,mcRow('MQ','数'));
 each(RAW.EL,(f,g)=>{const w=f.slice(3,6).filter(Boolean);if(f.length<6||w.length<3)return;reg({id:'EL:'+hid(f[0]+f[1]),bank:'EL',subj:'英',k:'listen',tag:g,text:f[0],q:f[1],c:f[2],w,exp:f[6]||''})});
@@ -25,8 +25,8 @@ each(RAW.EC,(f,g)=>{if(f.length<2)return;reg({id:'EC:'+hid(f[0]),bank:'EC',subj:
 each(RAW.JC,(f,g)=>{if(f.length<2)return;reg({id:'JC:'+hid(f[0]),bank:'JC',subj:'国',k:'self',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.MS,(f,g)=>{if(f.length<2)return;reg({id:'MS:'+hid(f[0]),bank:'MS',subj:'数',k:'self',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.JK,(f,g)=>{if(f.length<2)return;reg({id:'JK:'+f[0],bank:'JK',subj:'国',k:'yomi',tag:g,w:f[0],r:f[1],m:f[2]||''})});
-each(RAW.JI,(f,g)=>{if(f.length<2)return;reg({id:'JI:'+f[0],bank:'JI',subj:'国',k:'term',tag:g,w:f[0],m:f[1]})});
-each(RAW.JS,(f,g)=>{if(f.length<2)return;reg({id:'JS:'+f[0]+g,bank:'JS',subj:'国',k:'syn',tag:g,w:f[0],m:f[1]})});
+each(RAW.JI,(f,g)=>{if(f.length<2)return;reg({id:'JI:'+f[0],bank:'JI',subj:'国',k:'term',tag:g,w:f[0],m:f[1],x:f[2]||''})});
+each(RAW.JS,(f,g)=>{if(f.length<2)return;reg({id:'JS:'+f[0]+g,bank:'JS',subj:'国',k:'syn',tag:g,w:f[0],m:f[1],x:f[2]||''})});
 each(RAW.SQ,(f,g)=>{if(f.length<2)return;reg({id:'SQ:'+hid(f[0]),bank:'SQ',subj:'理',k:'qa',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.OQ,(f,g)=>{if(f.length<2)return;reg({id:'OQ:'+hid(f[0]),bank:'OQ',subj:'社',k:'qa',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.OT,(f,g)=>{const seq=(f[0]||'').split('<').map(x=>x.trim()).filter(Boolean);if(seq.length<3)return;reg({id:'OT:'+hid(f[0]),bank:'OT',subj:'社',k:'seq',tag:g,seq,exp:f[1]||''})});
@@ -160,9 +160,9 @@ function present(it){
  const b=boxOf(it);
  switch(it.k){
   case 'word':
-   if(b>=4)return{kind:'typ',q:it.ja,sub:'英語で書こう（'+POSJ[it.pos]+'）',accept:synOf(it),ph:'つづり',len:it.en.length,first:it.en[0],say:it.en,exp:it.en+'　＝　'+it.ja};
-   if(b>=2)return{kind:'mc',q:it.ja,sub:'英語にすると？',choices:mkC(it.en,distractEW(it,'en')),say:it.en,exp:it.en+'　＝　'+it.ja};
-   return{kind:'mc',q:it.en,sub:'意味は？',choices:mkC(it.ja,distractEW(it,'ja')),audio:it.en,say:it.en,exp:it.en+'　＝　'+it.ja};
+   if(b>=4)return{kind:'typ',q:it.ja,sub:'英語で書こう（'+POSJ[it.pos]+'）',accept:synOf(it),ph:'つづり',len:it.en.length,first:it.en[0],say:it.en,exp:it.en+'　＝　'+it.ja+(it.ex?'\n例：'+it.ex+(it.exj?'（'+it.exj+'）':''):'')};
+   if(b>=2)return{kind:'mc',q:it.ja,sub:'英語にすると？',choices:mkC(it.en,distractEW(it,'en')),say:it.en,exp:it.en+'　＝　'+it.ja+(it.ex?'\n例：'+it.ex+(it.exj?'（'+it.exj+'）':''):'')};
+   return{kind:'mc',q:it.en,sub:'意味は？',choices:mkC(it.ja,distractEW(it,'ja')),audio:it.en,say:it.en,exp:it.en+'　＝　'+it.ja+(it.ex?'\n例：'+it.ex+(it.exj?'（'+it.exj+'）':''):'')};
   case 'verb':{
    const pp=parity(it)===1,form=pp?it.pp:it.past,acc=form.split('/'),ex=it.base+' – '+it.past+' – '+it.pp+'　（'+it.ja+'）';
    if(b>=3)return{kind:'typ',q:it.base+'（'+it.ja+'）',sub:(pp?'過去分詞形':'過去形')+'を書こう',accept:acc,ph:pp?'過去分詞':'過去形',len:acc[0].length,first:acc[0][0],exp:ex};
@@ -175,9 +175,9 @@ function present(it){
    if(b>=3)return{kind:'typ',q:it.w,sub:'読みを ひらがなで書こう',accept:[it.r],ph:'よみ',hira:1,exp:ex};
    return{kind:'mc',q:it.w,sub:'読みは？',choices:mkC(it.r,distractYomi(it)),exp:ex}}
   case 'term':
-   if(b>=3&&parity(it)===1)return{kind:'mc',q:it.m,sub:'あてはまる'+it.tag+'は？',choices:mkC(it.w,distractQA(it,'w')),exp:it.w+'：'+it.m};
-   return{kind:'mc',q:'「'+it.w+'」',sub:it.tag+'の意味は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+'：'+it.m};
-  case 'syn':return{kind:'mc',q:'「'+it.w+'」',sub:it.tag==='対義語'?'反対の意味の言葉は？':'意味が近い言葉は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+(it.tag==='対義語'?'　⇔　':'　≒　')+it.m};
+   if(b>=3&&parity(it)===1)return{kind:'mc',q:it.m,sub:'あてはまる'+it.tag+'は？',choices:mkC(it.w,distractQA(it,'w')),exp:it.w+'：'+it.m+(it.x?'\n'+it.x:'')};
+   return{kind:'mc',q:'「'+it.w+'」',sub:it.tag+'の意味は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+'：'+it.m+(it.x?'\n'+it.x:'')};
+  case 'syn':return{kind:'mc',q:'「'+it.w+'」',sub:it.tag==='対義語'?'反対の意味の言葉は？':'意味が近い言葉は？',choices:mkC(it.m,distractQA(it,'m')),exp:it.w+(it.tag==='対義語'?'　⇔　':'　≒　')+it.m+(it.x?'\n'+it.x:'')};
   case 'qa':{
    let ds=null;const ab=dochira(it.q);
    if(ab){const other=(ab[0]===it.a||ab[0].endsWith(it.a))?ab[1]:(ab[1]===it.a||ab[1].endsWith(it.a))?ab[0]:null;if(other)ds=[other,'どちらにも当てはまる','どちらにも当てはまらない']}   // 2択の問いは、もう一方の答え＋「どちらも／どちらでもない」で4択にする
