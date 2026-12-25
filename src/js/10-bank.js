@@ -21,7 +21,8 @@ const QFIX={
  '関東地方で「下剋上」の代表とされ、小田原を本拠にして勢力を広げた戦国大名は？':'「下剋上」の代表とされ、伊豆や相模に勢力を広げた、のちの小田原の北条氏の初代は？'};
 /* 並べかえの直し：過去完了（高校の範囲）を、中学の文に */
 const EOFIX={'The train had already left when I arrived.':{ja:'私が着く前に、電車は出発しました。',en:'The train left before I arrived.',alts:['The train left before I arrived.','Before I arrived the train left.']}};
-const reg=it=>{if(QFIX[it.q])it.q=QFIX[it.q];if(it.k==='order'&&EOFIX[it.en])Object.assign(it,EOFIX[it.en]);ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
+const reg=it=>{if(QFIX[it.q])it.q=QFIX[it.q];if(it.bank==='SQ')it.q=it.q.replace('を表すイオン式は？','を表す化学式（イオン式）は？');   // いまの教科書の言い方に
+ if(it.k==='order'&&EOFIX[it.en])Object.assign(it,EOFIX[it.en]);ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
 const each=(raw,fn)=>{let g='';raw.split('\n').forEach(l=>{l=l.trim();if(!l||l.startsWith('//'))return;if(l[0]==='#'){g=l.slice(1).trim();return}fn(l.split('|').map(x=>x.trim()),g)})};
 const mcRow=(bank,subj)=>(f,g)=>{const w=f.slice(2,5).filter(Boolean);if(f.length<5||w.length<3)return;reg({id:bank+':'+hid(f[0]),bank,subj,k:'mc',tag:g,q:f[0],c:f[1],w,exp:f[5]||''})};
 each(RAW.EW,(f,g)=>{if(f.length<2)return;reg({id:'EW:'+f[0],bank:'EW',subj:'英',k:'word',en:f[0],ja:f[1],pos:f[2]||'x',ex:f[3]||'',exj:f[4]||'',grp:g,tag:'語'+g})});
