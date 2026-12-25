@@ -74,3 +74,14 @@ test('問題文の直し（QFIX・SEQFIX）や解説の追加で、学習の記�
   const C = loadCore(NAMES), ids = fs.readFileSync(new URL('./ids.txt', import.meta.url), 'utf8').trim().split('\n');
   assert.deepEqual(ids.filter((x) => !C.ITEMS[x]).slice(0, 5), []);
 });
+
+test('解説をさがす：言葉・ひらがな・英単語から見つかる。キーは重ならず、記録に残る', () => {
+  const F = loadCore(['findNotes', 'fdIndex', 'fdBy', 'nhAdd', 'nfTgl', 'S', 'SIM', 'FD_SUB']), L = F.fdIndex().L;
+  assert.equal(new Set(L.map((e) => e.key)).size, L.length, '同じキーがある');
+  const top = (q) => F.findNotes(q, 6).L.map((e) => e.t).join('／');
+  for (const [q, w] of [['光合成', '光合成'], ['こうごうせい', '光合成'], ['たいかのかいしん', '大化の改新'], ['関ヶ原', '関ヶ原'], ['ＢＯＲＲＯＷ', 'borrow'], ['見る', '見る'], ['関係代名詞の使い方', '2つの文']]) assert.ok(top(q).includes(w), q + ' → ' + top(q));
+  assert.equal(F.findNotes('', 5).L.length, 0);
+  L.slice(0, 40).forEach((e) => F.nhAdd(e.key)); F.nhAdd(L[39].key); assert.equal(F.S.nh.length, 30); assert.equal(F.S.nh[0], L[39].key);
+  F.nfTgl(L[0].key); assert.equal(F.S.nf.length, 1); F.nfTgl(L[0].key); assert.equal(F.S.nf.length, 0);
+  L.filter((e) => e.sim).forEach((e) => assert.ok(F.SIM[e.sim].draw && (!e.v || Object.values(e.v).every((x) => x >= 0)), e.key));
+});

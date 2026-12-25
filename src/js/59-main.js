@@ -192,7 +192,7 @@ const ACT={
  hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
  hsBack(){openPage('hs')},
  hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
- simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},deepGo(a){const [d,i]=a.split('|');deepSheet(d,+i)},deepAns(a,t){t.hidden=true;t.nextElementSibling.hidden=false},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
+ simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},deepGo(a){const [d,i]=a.split('|');deepSheet(d,+i)},deepAns(a,t){t.hidden=true;t.nextElementSibling.hidden=false},simOpen(a){simSheet(a)},findOpen(a){findOpen(a)},star(a,t){nfTgl(a);t.outerHTML=starBtn(a);findTop()},find(){NTQ='';openPage('notes');const q=$('#ntQ');if(q)q.focus()},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();
@@ -252,7 +252,8 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
  const el=e.target;
  if(el.dataset.sk){simPaint(el.closest('.sim'));return}
- if(el.id==='naiT3'){S.nai.t3=+el.value;S.nai.set=1;save();naiOut()}
+ if(el.id==='ntQ'){NTQ=el.value;clearTimeout(findShow.t);findShow.t=setTimeout(findShow,180)}
+ else if(el.id==='naiT3'){S.nai.t3=+el.value;S.nai.set=1;save();naiOut()}
  else if(el.id==='naiGk'){S.nai.gk=+el.value;S.nai.set=1;save();naiOut()}
  else if(el.id==='setNick'){S.nick=el.value.slice(0,12);saveSoon();renderHud()}
  else if(el.id==='setPin'){el.value=el.value.replace(/\D/g,'').slice(0,4)}
