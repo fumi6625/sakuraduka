@@ -12,17 +12,17 @@ function figHTML(f){
  if(f.k==='svg')return `<figure class="ntf svg">${f.svg}${cap(f)}</figure>`;
  return'';
 }
-/* 動かせる図：つまみを動かすと、図と説明が変わる（書きかえるのは .simo の中だけ。つまみは、指でさわったまま） */
-const simOut=(id,v)=>{const r=SIM[id].draw(v);return `${r.svg||''}<p class="simt">${nl(r.html||'')}</p>`};
+/* 動かせる図：つまみを動かすと、図と説明が変わる（書きかえるのは図 .simo と説明 .simx だけ。説明の長さが変わっても、つまみが動かないように、説明はつまみの下） */
+const simTxt=r=>`<p class="simt">${nl(r.html||'')}</p>`;
 const simVal=(c,x)=>c.opt?c.opt[x]:(c.show?c.show(x):String(x).replace('-','−'))+(c.u||'');
 function simHTML(f){
- const m=SIM[f.id],v=simInit(f.id,f.v);
+ const m=SIM[f.id],v=simInit(f.id,f.v),r=m.draw(v);
  return `<figure class="ntf svg sim" data-sim="${esc(f.id)}"><span class="lb sm c">動かしてみよう</span> <b>${esc(m.t)}</b>
-  <div class="simo">${simOut(f.id,v)}</div>${m.c.map(c=>c.opt?`<div class="simc"><span>${esc(c.t)}</span><div class="seg">${c.opt.map((o,i)=>`<button data-act="simOpt" data-a="${esc(c.k)}|${i}" aria-pressed="${i===v[c.k]}">${esc(o)}</button>`).join('')}</div></div>`
-   :`<label class="simc"><span>${esc(c.t)}：<b data-sv="${esc(c.k)}">${esc(simVal(c,v[c.k]))}</b></span><span class="simr"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|-1" aria-label="へらす">−</button><input type="range" data-sk="${esc(c.k)}" min="${c.min}" max="${c.max}" step="${c.step}" value="${v[c.k]}" aria-label="${esc(c.t)}"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|1" aria-label="ふやす">＋</button></span></label>`).join('')}${cap(f)}</figure>`;
+  <div class="simo">${r.svg||''}</div>${m.c.map(c=>c.opt?`<div class="simc"><span>${esc(c.t)}</span><div class="seg">${c.opt.map((o,i)=>`<button data-act="simOpt" data-a="${esc(c.k)}|${i}" aria-pressed="${i===v[c.k]}">${esc(o)}</button>`).join('')}</div></div>`
+   :`<label class="simc"><span>${esc(c.t)}：<b data-sv="${esc(c.k)}">${esc(simVal(c,v[c.k]))}</b></span><span class="simr"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|-1" aria-label="へらす">−</button><input type="range" data-sk="${esc(c.k)}" min="${c.min}" max="${c.max}" step="${c.step}" value="${v[c.k]}" aria-label="${esc(c.t)}"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|1" aria-label="ふやす">＋</button></span></label>`).join('')}<div class="simx">${simTxt(r)}</div>${cap(f)}</figure>`;
 }
 function simRead(fig){const v={};SIM[fig.dataset.sim].c.forEach(c=>{if(c.opt){const b=[...fig.querySelectorAll('[data-act=simOpt]')].filter(x=>x.dataset.a.startsWith(c.k+'|'));v[c.k]=Math.max(0,b.findIndex(x=>x.getAttribute('aria-pressed')==='true'))}else v[c.k]=+fig.querySelector(`[data-sk="${c.k}"]`).value});return v}
-function simPaint(fig){const id=fig.dataset.sim,v=simRead(fig);fig.querySelector('.simo').innerHTML=simOut(id,v);SIM[id].c.forEach(c=>{const b=fig.querySelector(`[data-sv="${c.k}"]`);if(b)b.textContent=simVal(c,v[c.k])})}
+function simPaint(fig){const id=fig.dataset.sim,v=simRead(fig),r=SIM[id].draw(v);fig.querySelector('.simo').innerHTML=r.svg||'';fig.querySelector('.simx').innerHTML=simTxt(r);SIM[id].c.forEach(c=>{const b=fig.querySelector(`[data-sv="${c.k}"]`);if(b)b.textContent=simVal(c,v[c.k])})}
 function simTap(el,a,step){
  const fig=el.closest('.sim'),[k,n]=String(a).split('|');if(!fig)return;
  if(step){const r=fig.querySelector(`[data-sk="${k}"]`);if(+n>0)r.stepUp();else r.stepDown()}

@@ -39,22 +39,24 @@ SIM.lens={t:'凸レンズと像',s:'理',for:['SQ|物理/光と音'],kw:['凸レ
 /* 世界の時間軸：えらんだ年に、日本と世界で何が起きていたか。データは 89-world.js（WORLD_ERA・WORLD_EV） */
 const WR=['日本','中国','朝鮮','欧州','米州'];
 const yTxt=y=>y<0?'紀元前'+(-y)+'年':y+'年';
-SIM.world={t:'世界の時間軸',s:'社',for:[],kw:[],c:[{k:'y',t:'年',min:-300,max:2020,step:1,v:1600,u:'年'}],draw(v){
+SIM.world={t:'世界の時間軸',s:'社',for:[],kw:[],c:[{k:'y',t:'年',min:-300,max:2020,step:1,v:1600,show:y=>yTxt(y)}],draw(v){
  const y0=v.y,span=y0>=1840?60:y0>=1500?120:250,a=y0-span,b=y0+span,x=y=>52+(y-a)/(b-a)*284,C=['var(--pink)','var(--yellow)','var(--lime)','var(--cyan)','var(--orange)'];let s='';
- WR.forEach((r,i)=>{const t=16+i*32;s+=sT(4,t+18,r,{a:'start',s:13});
-  (WORLD_ERA[r]||[]).filter(e=>e[1]>a&&e[0]<b).forEach((e,j)=>{const x1=x(Math.max(a,e[0])),x2=x(Math.min(b,e[1])),w=x2-x1,fs=Math.min(13,(w-4)/e[2].length);s+=`<rect x="${fx0(x1)}" y="${t}" width="${fx0(w)}" height="26" fill="${C[i]}" opacity="${(WORLD_ERA[r].indexOf(e)%2)?.55:.9}" stroke="var(--ink)" stroke-width="1.5"/>`;if(fs>=12)s+=sT((x1+x2)/2,t+18,e[2],{s:fx0(fs),c:'var(--on)'})})});
- const st=span>=250?100:span>=120?50:20;for(let y=Math.ceil(a/st)*st;y<=b;y+=st)if(y&&Math.abs(x(y)-x(y0))>30)s+=sL(x(y),178,x(y),184,'var(--ink)',2)+sT(Math.min(320,Math.max(66,x(y))),197,y<0?'前'+(-y):y,{s:12});
- s+=sL(x(y0),8,x(y0),184,'var(--red)',3)+sT(x(y0),199,yTxt(y0),{s:14});
+ WR.forEach((r,i)=>{const t=16+i*32;s+=sT(4,t+18,r,{a:'start',s:13,c:'var(--tx)'});
+  (WORLD_ERA[r]||[]).filter(e=>e[1]>a&&e[0]<b).forEach((e,j)=>{const x1=x(Math.max(a,e[0])),x2=x(Math.min(b,e[1])),w=x2-x1,fs=Math.min(13,(w-4)/e[2].length);s+=`<rect x="${fx0(x1)}" y="${t}" width="${fx0(w)}" height="26" fill="${C[i]}" opacity="${(WORLD_ERA[r].indexOf(e)%2)?.7:.95}" stroke="var(--ink)" stroke-width="1.5"/>`;if(fs>=12)s+=sT((x1+x2)/2,t+18,e[2],{s:fx0(fs),c:'var(--on)'})})});
+ const st=span>=250?100:span>=120?50:20;for(let y=Math.ceil(a/st)*st;y<=b;y+=st)if(y&&y<=2026&&Math.abs(x(y)-x(y0))>(y0<0?56:36))s+=sL(x(y),178,x(y),184,'var(--tx2)',2)+sT(Math.min(320,Math.max(66,x(y))),197,y<0?'前'+(-y):y,{s:12,c:'var(--tx2)'});
+ s+=sL(x(y0),8,x(y0),184,'var(--red)',3)+sT(x(y0),199,yTxt(y0),{s:14,c:'var(--tx)'});
  const near=WORLD_EV.filter(e=>e[0]>=y0-span*.6&&e[0]<=y0+span*.6).sort((p,q)=>Math.abs(p[0]-y0)-Math.abs(q[0]-y0)),pick=[];
  for(const jp of [true,false]){let n=0;for(const e of near)if((e[1]==='日本')===jp&&n<(jp?3:5)){pick.push(e);n++}}
  pick.sort((p,q)=>p[0]-q[0]);
- return{svg:sW(206,s),html:'**そのころ、日本と世界では**\n'+(pick.length?pick.map(e=>`${yTxt(e[0])}【${e[1]}】${e[1]==='日本'?'**'+e[2]+'**':e[2]}`).join('\n'):'（この前後の大きなできごとは、データにありません）')};
+ const eras=WR.map(r=>{const e=(WORLD_ERA[r]||[]).filter(e=>e[0]<=y0&&y0<e[1])[0];return e?r+'：'+(r==='日本'?'**'+e[2]+'**':e[2]):''}).filter(Boolean).join('／');
+ return{svg:sW(206,s),html:eras+'\n**そのころ、日本と世界では**\n'+(pick.length?pick.map(e=>`${yTxt(e[0])}【${e[1]}】${e[1]==='日本'?'**'+e[2]+'**':e[2]}`).join('\n'):'（この前後の大きなできごとは、データにありません）')};
 }};
-/* 歴史の問題に合う年（問題・答え・解説に出てくる年。なければ時代のまん中） */
+/* 歴史の問題に合う年（問題・答え・解説に出てくる年。なければ WORLD_KW の言葉から。それもなければ時代のまん中） */
 const ERA_MID={'古代':700,'中世':1300,'近世':1700,'近代':1900,'現代':1960,'世界史':1780};
 function worldYear(it){
  if(!it||!(it.bank==='OT'||it.bank==='OQ'&&String(it.tag).startsWith('歴史/')))return null;
  for(const t of [it.a,it.q,it.exp,(it.seq||[]).join(' ')]){const m=String(t||'').match(/(紀元前)?(\d{2,4})年(?!間|以上|以内|ほど|後|前|ごと|分)/);if(m){const y=(m[1]?-1:1)*+m[2];if(y>=-300&&y<=2020&&(y>=57||y<0))return y}}
+ if(it.bank==='OQ')for(const [y,w] of WORLD_KW)if(new RegExp(w).test(it.a+'|'+it.q))return y||null;
  const k=String(it.tag).split('/');return ERA_MID[k[1]||k[0]]||null;
 }
 
