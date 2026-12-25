@@ -18,7 +18,7 @@ SIM.jKogoHyo={t:'古語くらべ（昔の意味・今の意味）',s:'国',q:1,f
  draw(v){const k=KOGO[v.w];return{svg:'',figs:[{k:'table',head:['「'+k.w+'」',k.t||'言葉'],rows:[['昔の意味','**'+k.old+'**'],['今の言葉では',k.now],['古文の例',k.ex+(k.src?'\n（'+k.src+'）':'')],['現代語にすると',k.tr]]}],html:k.n||''}}};
 
 /* 英語：ていねいさのちがい（同じ内容でも、言い方でひびきが変わる。lv 1=友だち・強い 〜 5=とてもていねい） */
-const enHit=(L,it)=>{const x=it.k==='word'?it.en:noteQ(it)+' / '+noteAns(it);return L.findIndex(e=>new RegExp(e.re,it.k==='word'?'i':'').test(x))};
+const enHit=(L,it)=>{const x=it.k==='word'?it.en:noteQ(it)+' / '+noteAns(it);return L.findIndex(e=>new RegExp(e.re,it.k==='word'?'i':'').test(x)||e.tag===it.tag)};
 SIM.ePolite={t:'ていねいさくらべ',s:'英',for:['EG','EO','EC','EL','EW'],kw:['ていねい','丁寧'],
  c:[{k:'p',t:'場面',sel:EPOL.map(p=>p.t),v:0}],
  at:it=>{const i=enHit(EPOL,it);return i<0?null:{p:i}},
