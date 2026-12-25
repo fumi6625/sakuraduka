@@ -18,7 +18,7 @@ const simInit=(id,v)=>{const o={};SIM[id].c.forEach(c=>o[c.k]=v&&v[c.k]!==undefi
 
 /* 凸レンズ：物体の位置を動かすと、像の位置・大きさ・向きがどう変わるか */
 SIM.lens={t:'凸レンズと像',s:'理',for:['SQ|物理/光と音'],kw:['凸レンズ','焦点','実像','虚像','像'],c:[{k:'a',t:'物体とレンズの距離',min:5,max:35,step:1,v:30,u:'cm'}],draw(v){
- const f=10,a=v.a,k=4.4,X=172,Y=112,h=8,px=c=>X+c*k,ho=h*4.4,b=a===f?Infinity:a*f/(a-f),real=a>f;let s='';
+ const f=10,a=v.a,k=4.4,X=172,Y=112,h=7,px=c=>X+c*k,ho=h*4.4,b=a===f?Infinity:a*f/(a-f),real=a>f,N1=n=>(Math.abs(n*10-Math.round(n*10))>1e-9?'約':'')+fx1(n);let s='';
  s+=sL(6,Y,334,Y,'var(--tx2)',1.5);
  s+=`<ellipse cx="${X}" cy="${Y}" rx="9" ry="78" fill="var(--cyan)" opacity=".45" stroke="var(--ink)" stroke-width="2"/>`;
  for(const [d,n] of [[-20,'2F'],[-10,'F'],[10,'F'],[20,'2F']])s+=sC(px(d),Y,3.2)+(d<0?sT(px(d),Y+18,n,{s:12}):sT(px(d)+13,Y-7,n,{s:12}));
@@ -28,11 +28,12 @@ SIM.lens={t:'凸レンズと像',s:'理',for:['SQ|物理/光と音'],kw:['凸レ
   const y1e=ext(X,oy,px(f),Y,340),y2e=ext(ox,oy,X,Y,340);
   s+=sP([[ox,oy],[X,oy],[340,y1e]],'var(--orange)',2.5)+sP([[ox,oy],[X,Y],[340,y2e]],'var(--green)',2.5);
   if(!real)s+=sP([[X,oy],[ix,iy]],'var(--orange)',2,'5 4')+sP([[ox,oy],[ix,iy]],'var(--green)',2,'5 4');
-  if(real&&ix<332||!real&&ix>4)s+=sA(ix,Y,ix,iy,real?'var(--pink)':'var(--purple)',5)+sT(Math.min(306,Math.max(34,ix)),real?Math.min(222,iy+15):Math.max(14,iy-7),real?'実像':'虚像',{s:13});
+  if(real&&ix<332||!real&&ix>4)s+=sA(ix,Y,ix,iy,real?'var(--pink)':'var(--purple)',5)+sT(!real&&iy<22?ix-24:Math.min(306,Math.max(34,ix)),real?Math.min(222,iy+15):iy<22?iy+12:iy-7,real?'実像':'虚像',{s:13});
+  else s+=real?sT(334,20,'実像は、図の右の外',{a:'end'}):sT(6,216,'虚像は、図の左の外',{a:'start'});
  }else s+=sP([[ox,oy],[X,oy],[340,oy+(Y-oy)*(340-X)/(px(f)-X)]],'var(--orange)',2.5)+sP([[ox,oy],[X,Y],[340,Y+(Y-oy)*(340-X)/(X-ox)]],'var(--green)',2.5);
  s+=sA(ox,Y,ox,oy,'var(--ink)',5)+sT(Math.max(22,ox),oy-7,'物体');
  const T=a>20?['2Fより外','**上下左右が逆の実像**。物体より**小さい**。像は F と 2F の間。','カメラ・目']:a===20?['ちょうど2F','**上下左右が逆の実像**。物体と**同じ大きさ**。像も 2F の位置。','コピー機（同じ大きさ）']:a>f?['F と 2F の間','**上下左右が逆の実像**。物体より**大きい**。像は 2F より外。','プロジェクター']:a===f?['ちょうどF','光が平行に進むので、**像はできない**。','サーチライト']:['Fより内側','スクリーンにうつらない**虚像**。同じ向きで、物体より**大きい**。','虫めがね'];
- return{svg:sW(228,s),html:`物体は **${T[0]}**（レンズから${a}cm。焦点距離は10cm）\n${T[1]}${a===f?'':`\n像までの距離：約${fx1(Math.abs(b))}cm、大きさ：物体の約${fx1(Math.abs(b/a))}倍`}\n使われているもの：${T[2]}`};
+ return{svg:sW(228,s.replaceAll('var(--ink)','var(--tx)')),html:`物体は **${T[0]}**（レンズから${a}cm。焦点距離は10cm）\n${T[1]}${a===f?'':`\n像までの距離：${N1(Math.abs(b))}cm、大きさ：物体の${N1(Math.abs(b/a))}倍`}\n使われているもの：${T[2]}`};
 }};
 
 /* 世界の時間軸：えらんだ年に、日本と世界で何が起きていたか。データは 89-world.js（WORLD_ERA・WORLD_EV） */
