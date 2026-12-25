@@ -1115,6 +1115,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 .ntthr{list-style:none;margin:6px 0 0 8px;padding:0;border-left:5px solid var(--cyan)}.ntthr li{position:relative;padding:4px 0 12px 18px}.ntthr li::before{content:"";position:absolute;left:-11px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--pn);border:3px solid var(--ink)}.ntthr li.now::before{background:var(--orange)}.ntthr li.now{background:var(--exp-bg);border-radius:0 12px 12px 0}.ntthr p{margin:2px 0;font-size:15px}.ntthr .why{color:var(--tx2);font-size:14px}.ntthr .why::before{content:"▼ ";color:var(--pink)}
 .sim .ntt{font-size:13.5px;min-width:0}.sim .ntt th,.sim .ntt td{padding:6px 5px;white-space:normal;min-width:0}
 .ntflow li:not(:last-child)::after{color:var(--pink)}
+.dphd h2{margin:6px 0}.dpbar{display:flex;gap:4px;margin:6px 0 10px}.dpbar i{flex:1;height:8px;border-radius:5px;background:rgba(var(--line-rgb),.2)}.dpbar i.on{background:var(--lime)}.dph{font-size:16.5px;line-height:1.85}.dpnv{display:flex;gap:10px;margin:16px 0}.dpnv .bt{flex:1;min-height:54px}.dpb{width:100%;margin:8px 0;text-align:left;justify-content:flex-start;min-height:52px}
 </style>
 <div id="bg" aria-hidden="true"></div>
 <div class="app">
@@ -21579,6 +21580,8 @@ NOTES.push({
  more:'日本史と世界史を組にすると、おぼえやすい。文永の役（1274）は元の時代、ペリー来航（1853）はアヘン戦争（1840）の13年後。',
  link:['h-kn-ww1','h-gn-cold']
 });
+/* じっくり講座（書き方：docs/DEEP-SPEC.md） */
+const DEEP=[];
 /* くわしい解説カード（社会 地理・公民）。書き方は docs/NOTES-SPEC.md。scratchpadの生成スクリプトで作成 */
 NOTES.push({"id":"g-w-sum","s":"社","u":"地理/世界","t":"世界の地理 まとめ","for":["OQ|地理/世界"],"kw":[],"point":"世界の地理は「位置→気候→産業・くらし」とつなげて覚えると、わすれにくい。","fig":[{"k":"svg","svg":"<svg viewBox=\"0 0 340 232\"><rect x=\"40\" y=\"22\" width=\"120\" height=\"62\" fill=\"var(--yellow)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"100\" y=\"58\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--on)\">ユーラシア</text><rect x=\"14\" y=\"94\" width=\"60\" height=\"74\" fill=\"var(--orange)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"44\" y=\"136\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--on)\">アフリカ</text><text x=\"105\" y=\"132\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink)\">インド洋</text><rect x=\"134\" y=\"132\" width=\"44\" height=\"34\" fill=\"var(--pink)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"156\" y=\"184\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink)\">オーストラリア</text><text x=\"183\" y=\"106\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink)\">太平洋</text><rect x=\"206\" y=\"28\" width=\"76\" height=\"58\" fill=\"var(--cyan)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"244\" y=\"62\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--on)\">北アメリカ</text><rect x=\"218\" y=\"96\" width=\"74\" height=\"72\" fill=\"var(--lime)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"255\" y=\"137\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--on)\">南アメリカ</text><text x=\"316\" y=\"106\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink)\">大西洋</text><rect x=\"50\" y=\"196\" width=\"240\" height=\"28\" fill=\"var(--purple)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"170\" y=\"215\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--on)\">南極大陸</text></svg>","cap":"六大陸と三大洋。太平洋をまん中にした模式図（形や大きさは正確ではない）。右はしの大西洋は、左はしのアフリカへつながる。"},{"k":"table","head":["分野","見るポイント","つながり"],"rows":[["緯度・経度","赤道と本初子午線が基準","時差・気候"],["気候","緯度・海・標高","農業・くらし"],["地形","プレートの境目","火山・地震"],["国・都市","歴史・言語・宗教","産業・貿易"]],"cap":""}],"body":["気候は**緯度（赤道からの遠さ）・海からの距離・標高**などで決まる。気候がちがうと、育つ作物や人のくらしも変わる。","世界は**6つの州**にも分けられる。アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニア。オーストラリアやニュージーランドは**オセアニア州**。"],"miss":"「六大陸」には南極大陸が入るけれど、「6つの州」には入らない。陸と海の面積の比は、およそ3：7で、海のほうが広い。","more":"六大陸を大きい順にならべると、ユーラシア・アフリカ・北アメリカ・南アメリカ・南極・オーストラリア。「ユーラシア」は、ヨーロッパとアジアを合わせた名前。","link":["g-w-latlon","g-w-zones","g-j-sum"]});
 NOTES.push({"id":"g-w-latlon","s":"社","u":"地理/世界","t":"緯度・経度と時差の計算","for":["OQ|地理/世界/地球"],"kw":["緯度","経度","赤道","本初子午線","時差","東経135度","午後9時","全周","約4万"],"point":"緯度は赤道から南北へ、経度は本初子午線から東西へ数える。経度15度で1時間ずれる。","fig":[{"k":"svg","svg":"<svg viewBox=\"0 0 340 222\"><circle cx=\"120\" cy=\"108\" r=\"88\" fill=\"var(--pn)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"43.8\" y1=\"64.0\" x2=\"196.2\" y2=\"64.0\" stroke=\"var(--tx2)\" stroke-width=\"1.5\"/><line x1=\"76.0\" y1=\"31.8\" x2=\"164.0\" y2=\"31.8\" stroke=\"var(--tx2)\" stroke-width=\"1.5\"/><line x1=\"43.8\" y1=\"152.0\" x2=\"196.2\" y2=\"152.0\" stroke=\"var(--tx2)\" stroke-width=\"1.5\"/><line x1=\"76.0\" y1=\"184.2\" x2=\"164.0\" y2=\"184.2\" stroke=\"var(--tx2)\" stroke-width=\"1.5\"/><ellipse cx=\"120\" cy=\"108\" rx=\"40\" ry=\"88\" fill=\"none\" stroke=\"var(--tx2)\" stroke-width=\"1.5\"/><ellipse cx=\"120\" cy=\"108\" rx=\"70\" ry=\"88\" fill=\"none\" stroke=\"var(--tx2)\" stroke-width=\"1.5\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"196\" stroke=\"var(--purple)\" stroke-width=\"4\"/><line x1=\"32\" y1=\"108\" x2=\"208\" y2=\"108\" stroke=\"var(--orange)\" stroke-width=\"4\"/><text x=\"120\" y=\"14\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink)\">本初子午線</text><text x=\"120\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--ink)\">経度0°（東が東経、西が西経）</text><line x1=\"208\" y1=\"108\" x2=\"218\" y2=\"108\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"222\" y=\"113\" font-size=\"13\" text-anchor=\"start\" fill=\"var(--ink)\">赤道（緯度0°）</text><line x1=\"196.2\" y1=\"64.0\" x2=\"218\" y2=\"64.0\" stroke=\"var(--tx2)\" stroke-width=\"1\"/><text x=\"222\" y=\"69.0\" font-size=\"13\" text-anchor=\"start\" fill=\"var(--ink)\">北緯30°</text><line x1=\"164.0\" y1=\"31.8\" x2=\"218\" y2=\"31.8\" stroke=\"var(--tx2)\" stroke-width=\"1\"/><text x=\"222\" y=\"36.8\" font-size=\"13\" text-anchor=\"start\" fill=\"var(--ink)\">北緯60°</text><line x1=\"196.2\" y1=\"152.0\" x2=\"218\" y2=\"152.0\" stroke=\"var(--tx2)\" stroke-width=\"1\"/><text x=\"222\" y=\"157.0\" font-size=\"13\" text-anchor=\"start\" fill=\"var(--ink)\">南緯30°</text><line x1=\"164.0\" y1=\"184.2\" x2=\"218\" y2=\"184.2\" stroke=\"var(--tx2)\" stroke-width=\"1\"/><text x=\"222\" y=\"189.2\" font-size=\"13\" text-anchor=\"start\" fill=\"var(--ink)\">南緯60°</text></svg>","cap":"横の線は、緯度が同じ所を結んだ緯線。たての線は、経度が同じ所を結んだ経線。赤道と本初子午線が0度の基準。"},{"k":"steps","rows":[["東経135度 − 0度 ＝ 135度","日本とロンドンの経度の差"],["135 ÷ 15 ＝ 9","時差は9時間"],["日本のほうが東にある","→ 日本の時刻が進んでいる"],["ロンドンが正午","→ 日本は午後9時"]],"cap":"日本（東経135度）とロンドン（経度0度）の時差"}],"body":["地球は24時間で1回転（360度）する。360÷24＝15だから、**経度15度で1時間**のずれになる。","東の国ほど先に朝がくるので、**東は時刻が進み、西はおくれる**。日本の標準時は、東経135度の経線（兵庫県の明石市を通る）の時刻だよ。"],"miss":"経度差は、東経どうし（または西経どうし）なら引き算。東経と西経なら足し算。たとえば東経135度と西経75度の差は210度（14時間）。","more":"地球を1周すると約4万km。日付変更線は、ほぼ経度180度の線。西から東へこえると日付を1日もどし、東から西へこえると1日進める。ロシアやアメリカのように東西に長い国には、標準時がいくつもある。","link":["g-w-sum","g-w-zones"]});
@@ -25181,6 +25184,14 @@ SIM.hPower={t:'勢力図（だれと だれが？）',s:'社',q:1,for:['OQ|歴�
  c:[{k:'p',t:'場面（▶でつぎの場面へ）',sel:HP_L.map(x=>x.t),v:0}],
  at:it=>{const i=bestBy(HPOW,txOf(it),4);if(i<0)return null;const j=bestBy(HPOW[i].st,txOf(it),4);return{p:HP_L.findIndex(x=>x.i===i&&x.j===Math.max(0,j))}},
  draw(v){const x=HP_L[v.p],P=HPOW[x.i],Q=P.st[x.j];return{svg:hpPic(Q),html:'**'+'①②③④⑤'[x.j]+Q.l+'**（'+(x.j+1)+'／'+P.st.length+'）\n'+Q.h+'\n**なぜ、そうなった？** '+Q.w,after:[{k:'table',head:['だれ','何をねらった？','力のもと・弱み'],rows:P.who.map(w=>['**'+w[0]+'**',w[1],w[2]])},{k:'steps',rows:[['争いのもと',P.why],['残ったもの',P.end]]}]}}};
+
+/* じっくり講座：むずかしい所を、絵を見ながら1コマずつ進む（DEEP：88-deep-*.js）。問題に合う講座を1つえらぶ */
+const DEEP_BY={};DEEP.forEach(d=>DEEP_BY[d.id]=d);
+function deepFor(it){
+ const key=noteKey(it),x=txOf(it),n=noteFor(it);let b=null,bs=0;
+ for(const d of DEEP){if(!d.for.some(f=>noteHit(f,key)))continue;const s=kwHit(d.kw,x)+(n&&(d.notes||[]).includes(n.id)?12:0)+(d.all?1:0);if(s>bs){bs=s;b=d}}
+ return b;
+}
 /* ===== 画面の共通部品：アイコン・インクの飛沫・音・読み上げ・演出 ===== */
 /* 色を白とまぜてやわらかくする（先生ごとのこい色を、明るいテーマの画面にあわせて使う） */
 const soft=(hex,k=.55)=>{const n=parseInt(String(hex).replace('#',''),16);if(isNaN(n))return hex;const m=c=>Math.round(c+(255-c)*k);return 'rgb('+m(n>>16&255)+','+m(n>>8&255)+','+m(n&255)+')'};
@@ -26086,18 +26097,28 @@ function linkHTML(it){
 /* 問題からひらく（it）か、カードだけをひらく（id） */
 function noteSheet(it,id){
  const n=id?NOTE_BY[id]:noteFor(it);if(!n)return;
- let top='';const wy=it&&!id?worldYear(it):null;const sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
+ let top='';const wy=it&&!id?worldYear(it):null;const dp=it&&!id?deepFor(it):DEEP.find(d=>(d.notes||[]).includes(n.id)),sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
  if(it&&!id){
   const V=PL&&PL.V&&PL.cur&&PL.cur.it===it?PL.V:present(it),ct=correctText(V)||V.reveal||'',st=it.k==='gen'?String(it.exp||'').split('\n').filter(Boolean):[];
   top=`<div class="ntq"><span class="mini">この問題</span><p>${esc(V.q)}</p><p><span class="chp ok">こたえ</span> <b>${esc(ct)}</b></p>${st.length?figHTML({k:'flow',steps:st}):V.exp?`<p>${nl(V.exp)}</p>`:''}</div>`;
  }
- openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
+ openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${dp?deepBtn(dp):''}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
 }
 function relShow(i){
  const x=NREL[i],el=$('#rel'+i);if(!x||!el)return;const V=present(x);
  el.innerHTML=`<b>${esc(correctText(V)||V.reveal||'')}</b>${V.exp?`<br>${nl(V.exp)}`:''}`;el.hidden=false;
  const b=el.previousElementSibling;if(b)b.hidden=true;
 }
+/* じっくり講座：1コマずつ。コマの図は fig（カードと同じ形。動かせる図も使える）。もどっても見なおせる */
+let DP={id:'',i:0};
+function deepSheet(id,i){
+ const d=DEEP_BY[id];if(!d)return;DP={id,i:Math.max(0,Math.min(d.st.length-1,i||0))};const c=d.st[DP.i],N=d.st.length,last=DP.i===N-1,nx=(d.next||[]).map(x=>DEEP_BY[x]).filter(Boolean);
+ openSheet(`<div class="dphd"><span class="chp w">じっくり講座${d.hs?'・高校のさきどり':''}</span><h2>${esc(d.t)}</h2><div class="dpbar" role="img" aria-label="${DP.i+1}／${N}コマ">${d.st.map((_,k)=>`<i${k<=DP.i?' class="on"':''}></i>`).join('')}</div></div>
+ <h3>${DP.i+1}．${esc(c.t)}</h3>${(c.fig||[]).map(figHTML).join('')}<p class="dph">${nl(c.h)}</p>${c.q?`<div class="ntrel"><p><b>考えてみよう</b> ${nl(c.q)}</p><button class="bt sm" data-act="deepAns">答えを見る</button><p class="ntb ok" hidden>${nl(c.a)}</p></div>`:''}
+ <div class="dpnv"><button class="bt" data-act="deepGo" data-a="${id}|${DP.i-1}"${DP.i?'':' disabled'}>◀ まえ</button>${last?'':`<button class="bt p" data-act="deepGo" data-a="${id}|${DP.i+1}">つぎ ▶</button>`}</div>
+ ${last&&nx.length?`<h3>つづきの講座</h3><div class="row">${nx.map(x=>`<button class="bt sm" data-act="deepGo" data-a="${x.id}|0">${esc(x.t)}</button>`).join('')}</div>`:''}`,'note');
+}
+const deepBtn=d=>`<button class="bt dpb" data-act="deepGo" data-a="${d.id}|0"><b>じっくり講座</b> ${esc(d.t)} <span class="mini">（${d.st.length}コマ）</span></button>`;
 /* 図かんから、動かせる図・つながりの糸・できごとのつながりを、じかに開く */
 const SIM_TOP=['hPower','world','jKeigoHyo','jKogoHyo','ePolite','eMulti'];
 function simSheet(id){
@@ -26112,6 +26133,7 @@ function renderNotes(){
  const el=$('#ntBox');if(!el)return;
  const L=NOTES.filter(n=>n.s===NTS),u=[...new Set(L.map(n=>n.u))];
  el.innerHTML=`<div class="seg">${SJL.map(s=>`<button data-act="noteSubj" data-a="${s}" aria-pressed="${s===NTS}">${SJN[s]}</button>`).join('')}</div>
+  ${DEEP.some(d=>d.s===NTS)?`<div class="card"><h2>じっくり講座（むずかしい所を、絵で1コマずつ）</h2>${[...new Set(DEEP.filter(d=>d.s===NTS).map(d=>d.u))].map(k=>`<h3>${esc(k)}</h3>${DEEP.filter(d=>d.s===NTS&&d.u===k).map(deepBtn).join('')}`).join('')}</div>`:''}
   <div class="card"><h2>くらべる・動かす・つなげる</h2><div class="row">${NTS==='社'?'<button class="bt sm" data-act="simOpen" data-a="*th">つながりの糸（時代をこえて）</button><button class="bt sm" data-act="simOpen" data-a="*hev">なぜ起きた？どうなった？</button>':''}${Object.keys(SIM).filter(id=>SIM[id].s===NTS).sort((a,b)=>SIM_TOP.includes(b)-SIM_TOP.includes(a)).map(id=>`<button class="bt sm" data-act="simOpen" data-a="${id}">${esc(SIM[id].t)}</button>`).join('')}</div></div>
   ${u.map(x=>`<div class="card"><h2>${esc(x)}</h2><div class="row">${L.filter(n=>n.u===x).map(n=>`<button class="bt sm" data-act="noteOpen" data-a="${esc(n.id)}">${esc(n.t)}</button>`).join('')}</div></div>`).join('')}`;
 }
@@ -26601,7 +26623,7 @@ const ACT={
  hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
  hsBack(){openPage('hs')},
  hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
- simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
+ simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},deepGo(a){const [d,i]=a.split('|');deepSheet(d,+i)},deepAns(a,t){t.hidden=true;t.nextElementSibling.hidden=false},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();
@@ -26685,7 +26707,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!PL&&!PG)
 document.addEventListener('touchstart',()=>{},{passive:true});
 
 /* ---- 開発用：?debug を付けると、テスト用の入り口が出る ---- */
-if(/[?&]debug/.test(location.search))window.__sq={get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,NOTES,noteFor,noteSheet,figHTML,SIM,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
+if(/[?&]debug/.test(location.search))window.__sq={DEEP,deepSheet,get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,NOTES,noteFor,noteSheet,figHTML,SIM,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
 
 /* ---- 初期化 ---- */
 (function init(){

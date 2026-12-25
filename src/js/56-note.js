@@ -55,18 +55,28 @@ function linkHTML(it){
 /* 問題からひらく（it）か、カードだけをひらく（id） */
 function noteSheet(it,id){
  const n=id?NOTE_BY[id]:noteFor(it);if(!n)return;
- let top='';const wy=it&&!id?worldYear(it):null;const sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
+ let top='';const wy=it&&!id?worldYear(it):null;const dp=it&&!id?deepFor(it):DEEP.find(d=>(d.notes||[]).includes(n.id)),sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
  if(it&&!id){
   const V=PL&&PL.V&&PL.cur&&PL.cur.it===it?PL.V:present(it),ct=correctText(V)||V.reveal||'',st=it.k==='gen'?String(it.exp||'').split('\n').filter(Boolean):[];
   top=`<div class="ntq"><span class="mini">この問題</span><p>${esc(V.q)}</p><p><span class="chp ok">こたえ</span> <b>${esc(ct)}</b></p>${st.length?figHTML({k:'flow',steps:st}):V.exp?`<p>${nl(V.exp)}</p>`:''}</div>`;
  }
- openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
+ openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${dp?deepBtn(dp):''}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
 }
 function relShow(i){
  const x=NREL[i],el=$('#rel'+i);if(!x||!el)return;const V=present(x);
  el.innerHTML=`<b>${esc(correctText(V)||V.reveal||'')}</b>${V.exp?`<br>${nl(V.exp)}`:''}`;el.hidden=false;
  const b=el.previousElementSibling;if(b)b.hidden=true;
 }
+/* じっくり講座：1コマずつ。コマの図は fig（カードと同じ形。動かせる図も使える）。もどっても見なおせる */
+let DP={id:'',i:0};
+function deepSheet(id,i){
+ const d=DEEP_BY[id];if(!d)return;DP={id,i:Math.max(0,Math.min(d.st.length-1,i||0))};const c=d.st[DP.i],N=d.st.length,last=DP.i===N-1,nx=(d.next||[]).map(x=>DEEP_BY[x]).filter(Boolean);
+ openSheet(`<div class="dphd"><span class="chp w">じっくり講座${d.hs?'・高校のさきどり':''}</span><h2>${esc(d.t)}</h2><div class="dpbar" role="img" aria-label="${DP.i+1}／${N}コマ">${d.st.map((_,k)=>`<i${k<=DP.i?' class="on"':''}></i>`).join('')}</div></div>
+ <h3>${DP.i+1}．${esc(c.t)}</h3>${(c.fig||[]).map(figHTML).join('')}<p class="dph">${nl(c.h)}</p>${c.q?`<div class="ntrel"><p><b>考えてみよう</b> ${nl(c.q)}</p><button class="bt sm" data-act="deepAns">答えを見る</button><p class="ntb ok" hidden>${nl(c.a)}</p></div>`:''}
+ <div class="dpnv"><button class="bt" data-act="deepGo" data-a="${id}|${DP.i-1}"${DP.i?'':' disabled'}>◀ まえ</button>${last?'':`<button class="bt p" data-act="deepGo" data-a="${id}|${DP.i+1}">つぎ ▶</button>`}</div>
+ ${last&&nx.length?`<h3>つづきの講座</h3><div class="row">${nx.map(x=>`<button class="bt sm" data-act="deepGo" data-a="${x.id}|0">${esc(x.t)}</button>`).join('')}</div>`:''}`,'note');
+}
+const deepBtn=d=>`<button class="bt dpb" data-act="deepGo" data-a="${d.id}|0"><b>じっくり講座</b> ${esc(d.t)} <span class="mini">（${d.st.length}コマ）</span></button>`;
 /* 図かんから、動かせる図・つながりの糸・できごとのつながりを、じかに開く */
 const SIM_TOP=['hPower','world','jKeigoHyo','jKogoHyo','ePolite','eMulti'];
 function simSheet(id){
@@ -81,6 +91,7 @@ function renderNotes(){
  const el=$('#ntBox');if(!el)return;
  const L=NOTES.filter(n=>n.s===NTS),u=[...new Set(L.map(n=>n.u))];
  el.innerHTML=`<div class="seg">${SJL.map(s=>`<button data-act="noteSubj" data-a="${s}" aria-pressed="${s===NTS}">${SJN[s]}</button>`).join('')}</div>
+  ${DEEP.some(d=>d.s===NTS)?`<div class="card"><h2>じっくり講座（むずかしい所を、絵で1コマずつ）</h2>${[...new Set(DEEP.filter(d=>d.s===NTS).map(d=>d.u))].map(k=>`<h3>${esc(k)}</h3>${DEEP.filter(d=>d.s===NTS&&d.u===k).map(deepBtn).join('')}`).join('')}</div>`:''}
   <div class="card"><h2>くらべる・動かす・つなげる</h2><div class="row">${NTS==='社'?'<button class="bt sm" data-act="simOpen" data-a="*th">つながりの糸（時代をこえて）</button><button class="bt sm" data-act="simOpen" data-a="*hev">なぜ起きた？どうなった？</button>':''}${Object.keys(SIM).filter(id=>SIM[id].s===NTS).sort((a,b)=>SIM_TOP.includes(b)-SIM_TOP.includes(a)).map(id=>`<button class="bt sm" data-act="simOpen" data-a="${id}">${esc(SIM[id].t)}</button>`).join('')}</div></div>
   ${u.map(x=>`<div class="card"><h2>${esc(x)}</h2><div class="row">${L.filter(n=>n.u===x).map(n=>`<button class="bt sm" data-act="noteOpen" data-a="${esc(n.id)}">${esc(n.t)}</button>`).join('')}</div></div>`).join('')}`;
 }

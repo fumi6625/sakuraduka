@@ -52,3 +52,11 @@ SIM.hPower={t:'勢力図（だれと だれが？）',s:'社',q:1,for:['OQ|歴�
  c:[{k:'p',t:'場面（▶でつぎの場面へ）',sel:HP_L.map(x=>x.t),v:0}],
  at:it=>{const i=bestBy(HPOW,txOf(it),4);if(i<0)return null;const j=bestBy(HPOW[i].st,txOf(it),4);return{p:HP_L.findIndex(x=>x.i===i&&x.j===Math.max(0,j))}},
  draw(v){const x=HP_L[v.p],P=HPOW[x.i],Q=P.st[x.j];return{svg:hpPic(Q),html:'**'+'①②③④⑤'[x.j]+Q.l+'**（'+(x.j+1)+'／'+P.st.length+'）\n'+Q.h+'\n**なぜ、そうなった？** '+Q.w,after:[{k:'table',head:['だれ','何をねらった？','力のもと・弱み'],rows:P.who.map(w=>['**'+w[0]+'**',w[1],w[2]])},{k:'steps',rows:[['争いのもと',P.why],['残ったもの',P.end]]}]}}};
+
+/* じっくり講座：むずかしい所を、絵を見ながら1コマずつ進む（DEEP：88-deep-*.js）。問題に合う講座を1つえらぶ */
+const DEEP_BY={};DEEP.forEach(d=>DEEP_BY[d.id]=d);
+function deepFor(it){
+ const key=noteKey(it),x=txOf(it),n=noteFor(it);let b=null,bs=0;
+ for(const d of DEEP){if(!d.for.some(f=>noteHit(f,key)))continue;const s=kwHit(d.kw,x)+(n&&(d.notes||[]).includes(n.id)?12:0)+(d.all?1:0);if(s>bs){bs=s;b=d}}
+ return b;
+}

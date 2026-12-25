@@ -1,7 +1,8 @@
 // くらべる表・歴史のつながりの検査：node scripts/links-check.mjs ／ 当たる問題の一覧：node scripts/links-check.mjs hits HEV [題の一部]
 import { loadCore } from './headless.mjs';
 import { pathToFileURL } from 'node:url';
-export const LINK_NAMES = ['KEIGO', 'KOGO', 'EPOL', 'EMUL', 'HEV', 'HTH', 'HPOW', 'SIM', 'BK', 'hevFor', 'threadsFor', 'isHist', 'HP_L', 'noteQ', 'noteAns'];
+import { checkSvg } from './notes-check.mjs';
+export const LINK_NAMES = ['KEIGO', 'KOGO', 'EPOL', 'EMUL', 'HEV', 'HTH', 'HPOW', 'SIM', 'BK', 'hevFor', 'threadsFor', 'DEEP', 'deepFor', 'NOTE_BY', 'GEN', 'makeGen', 'isHist', 'HP_L', 'noteQ', 'noteAns'];
 export function checkLinks(C) {
   const bad = [], b = (n, m) => bad.push(n + '：' + m), L = (s) => [...String(s || '').replace(/\*\*/g, '')].length, dup = (nm, A) => A.forEach((x, i) => A.indexOf(x) < i && b(nm, '同じ題 ' + x));
   const len = (n, k, s, lo, hi) => { const l = L(s); if (l < lo || l > hi) b(n, `${k} が${l}字（${lo}〜${hi}）`) };
@@ -20,7 +21,10 @@ export function checkLinks(C) {
           if (a.l && Math.abs((f.x + t.x) / 2 + (a.lx || 0) - z.x) < w + L(a.l) * 6 + 4 && Math.abs((f.y + t.y) / 2 + (a.ly || 0) - 4 - sy) < 15) b(nm, `字と字が重なる ${a.l}・${z.s}`) });
         p.ar.forEach((c, ci) => { if (!a.l || !c.l || c === a || ci > p.ar.indexOf(a)) return; const F = p.box[N.indexOf(c.f)], T = p.box[N.indexOf(c.t)]; if (F && T && Math.abs((f.x + t.x) / 2 + (a.lx || 0) - (F.x + T.x) / 2 - (c.lx || 0)) < (L(a.l) + L(c.l)) * 6 + 6 && Math.abs((f.y + t.y) / 2 + (a.ly || 0) - (F.y + T.y) / 2 - (c.ly || 0)) < 17) b(nm, `説明どうしが重なる ${a.l}・${c.l}`) });
         p.box.forEach((z) => { if (z === f || z === t) return; const dx = t.x - f.x, dy = t.y - f.y, u = Math.max(0, Math.min(1, ((z.x - f.x) * dx + (z.y - f.y) * dy) / (dx * dx + dy * dy))); if (Math.hypot(f.x + u * dx - z.x, f.y + u * dy - z.y) < z.r) b(nm, `線が丸を通る ${a.f}→${a.t}・${z.n}`) }) }) }) }
-  dup('KEIGO', C.KEIGO.map((x) => x.w)); dup('KOGO', C.KOGO.map((x) => x.w)); dup('EPOL', C.EPOL.map((x) => x.t)); dup('EMUL', C.EMUL.map((x) => x.w)); dup('HEV', C.HEV.map((x) => x.t)); dup('HTH', C.HTH.map((x) => x.t)); dup('HPOW', C.HPOW.map((x) => x.t));
+  for (const d of C.DEEP) { if (!d.id || !'国数英理社'.includes(d.s) || !d.u || !Array.isArray(d.for)) b(d.t, 'id・s・u・for'); len(d.t, 't', d.t, 3, 24); if (!(d.st?.length >= 4 && d.st.length <= 10)) b(d.t, 'コマは4〜10');
+    (d.notes || []).forEach((x) => C.NOTE_BY[x] || b(d.t, 'ないカード ' + x)); (d.next || []).forEach((x) => C.DEEP.some((y) => y.id === x) || b(d.t, 'ない講座 ' + x)); if (d.st.filter((c) => c.q).length < 2) b(d.t, '考えてみよう が2つより少ない');
+    d.st.forEach((c, i) => { const nm = d.t + ' ' + (i + 1); len(nm, 't', c.t, 2, 24); len(nm, 'h', c.h, 20, 170); if (c.q) { len(nm, 'q', c.q, 5, 90); len(nm, 'a', c.a, 2, 140) } if (!c.fig?.length) b(nm, '図がない'); (c.fig || []).forEach((f) => { if (f.k === 'svg') checkSvg(f.svg).forEach((x) => b(nm, x)); else if (f.k === 'sim' && !C.SIM[f.id]) b(nm, 'ない図 ' + f.id); else if (!['table', 'flow', 'steps', 'line', 'vs', 'svg', 'sim'].includes(f.k)) b(nm, 'fig.k'); if (/undefined|NaN/.test(JSON.stringify(f))) b(nm, 'NaN') }) }) }
+  dup('DEEP', C.DEEP.map((x) => x.id)); dup('KEIGO', C.KEIGO.map((x) => x.w)); dup('KOGO', C.KOGO.map((x) => x.w)); dup('EPOL', C.EPOL.map((x) => x.t)); dup('EMUL', C.EMUL.map((x) => x.w)); dup('HEV', C.HEV.map((x) => x.t)); dup('HTH', C.HTH.map((x) => x.t)); dup('HPOW', C.HPOW.map((x) => x.t));
   return bad.map((x) => x.replace(/\n/g, ''));
 }
 const SM = { KEIGO: ['jKeigoHyo', 'w', ['JG|敬語', 'JC|敬語']], KOGO: ['jKogoHyo', 'w', ['JG|古語の意味', 'JG|古文のきまり', 'JG|古典の作品', 'JG|歴史的仮名遣い']], EPOL: ['ePolite', 'p', ['EG|', 'EO|', 'EC|', 'EL|', 'EW|']], EMUL: ['eMulti', 'w', ['EG|', 'EO|', 'EC|', 'EW|', 'EV|']], HPOW: ['hPower', 'p', null] };
@@ -28,11 +32,12 @@ export function linkHits(C, nm) {
   const all = Object.values(C.BK).flatMap((x) => x.items), hist = all.filter(C.isHist), H = {}, none = [], put = (i, it) => (H[i] = H[i] || []).push(it);
   if (nm === 'HEV') hist.forEach((it) => { const e = C.hevFor(it); e ? put(C.HEV.indexOf(e), it) : none.push(it) });
   else if (nm === 'HTH') hist.forEach((it) => { const T = C.threadsFor(it); T.length ? T.forEach((o) => put(C.HTH.indexOf(o.t), it)) : none.push(it) });
+  else if (nm === 'DEEP') [...all, ...Object.keys(C.GEN).flatMap((g) => [1, 2, 3].map((l) => C.makeGen(g, l, 7)))].forEach((it) => { const d = C.deepFor(it); d ? put(C.DEEP.indexOf(d), it) : none.push(it) });
   else { const [id, k, F] = SM[nm]; (F ? all.filter((it) => F.some((f) => (it.bank + '|' + it.tag).startsWith(f))) : hist).forEach((it) => { const v = C.SIM[id].at(it); v ? put(nm === 'HPOW' ? C.HP_L[v.p].i : v[k], it) : none.push(it) }) }
   return { H, none };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const C = loadCore(LINK_NAMES), [, , cmd, nm, q] = process.argv, name = (x) => x.t && x.w ? x.w : x.t || x.w, sh = (it) => '   ・' + (C.noteQ(it) + ' → ' + C.noteAns(it)).slice(0, 90);
-  if (cmd === 'hits') { const { H, none } = linkHits(C, nm); C[nm].forEach((x, i) => (!q || name(x).includes(q)) && console.log(`【${name(x)}】${(H[i] || []).length}問\n` + (H[i] || []).slice(0, q ? 99 : 8).map(sh).join('\n'))); console.log(`出ない問題 ${none.length}\n` + (q ? '' : none.slice(0, 400).map(sh).join('\n'))) }
-  else { const b = checkLinks(C); console.log(['KEIGO', 'KOGO', 'EPOL', 'EMUL', 'HEV', 'HTH', 'HPOW'].map((n) => { const { H, none } = linkHits(C, n); return `${n} ${C[n].length}件（当たらない件 ${C[n].filter((_, i) => !H[i]).length}・出ない問題 ${none.length}）` }).join('\n')); console.log(b.length ? `直すもの ${b.length}\n` + b.slice(0, 60).join('\n') : '直すもの 0') }
+  if (cmd === 'hits') { const { H, none } = linkHits(C, nm); C[nm].forEach((x, i) => (!q || name(x).includes(q)) && console.log(`【${name(x)}】${(H[i] || []).length}問\n` + (H[i] || []).slice(0, q ? 99 : 8).map(sh).join('\n'))); console.log(`出ない問題 ${none.length}\n` + (q ? '' : none.slice(0, nm === 'DEEP' ? 0 : 400).map(sh).join('\n'))) }
+  else { const b = checkLinks(C); console.log(['KEIGO', 'KOGO', 'EPOL', 'EMUL', 'HEV', 'HTH', 'HPOW', 'DEEP'].map((n) => { const { H, none } = linkHits(C, n); return `${n} ${C[n].length}件（当たらない件 ${C[n].filter((_, i) => !H[i]).length}・出ない問題 ${none.length}）` }).join('\n')); console.log(b.length ? `直すもの ${b.length}\n` + b.slice(0, 60).join('\n') : '直すもの 0') }
 }

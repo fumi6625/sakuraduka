@@ -192,7 +192,7 @@ const ACT={
  hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
  hsBack(){openPage('hs')},
  hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
- simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
+ simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},deepGo(a){const [d,i]=a.split('|');deepSheet(d,+i)},deepAns(a,t){t.hidden=true;t.nextElementSibling.hidden=false},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();
@@ -276,7 +276,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!PL&&!PG)
 document.addEventListener('touchstart',()=>{},{passive:true});
 
 /* ---- 開発用：?debug を付けると、テスト用の入り口が出る ---- */
-if(/[?&]debug/.test(location.search))window.__sq={get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,NOTES,noteFor,noteSheet,figHTML,SIM,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
+if(/[?&]debug/.test(location.search))window.__sq={DEEP,deepSheet,get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,NOTES,noteFor,noteSheet,figHTML,SIM,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
 
 /* ---- 初期化 ---- */
 (function init(){
