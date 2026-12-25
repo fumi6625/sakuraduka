@@ -1,0 +1,54 @@
+// くわしい解説カード（NOTES）と関連する問題：どの問題にもカードがある・形・図・学習の記録（問題のid）が変わっていないこと。
+//   node --test tests/notes.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadCore } from '../scripts/headless.mjs';
+import { checkNote } from '../scripts/notes-check.mjs';
+
+const NAMES = ['NOTES', 'BK', 'ITEMS', 'GEN', 'makeGen', 'noteFor', 'relatedFor', 'noteKey', 'present', 'S'];
+
+test('どのカードも、形がそろい、図か表があり、つながる先がある（図の色はテーマの変数だけ）', () => {
+  const C = loadCore(NAMES), ids = new Set(C.NOTES.map((n) => n.id));
+  assert.equal(ids.size, C.NOTES.length, 'idが重なっている');
+  assert.ok(C.NOTES.length >= 250, `${C.NOTES.length}枚`);
+  const bad = C.NOTES.map((n) => [n.id, checkNote(n, ids)]).filter((x) => x[1].length).map((x) => x[0] + '：' + x[1].join('／'));
+  assert.deepEqual(bad.slice(0, 10), [], `直すカード ${bad.length}枚`);
+});
+
+test('どの問題にも（生成問題もふくめて）、くわしい解説のカードがある', () => {
+  const C = loadCore(NAMES), none = [];
+  for (const b of Object.values(C.BK)) for (const it of b.items) if (!C.noteFor(it)) none.push(C.noteKey(it) + ' ' + it.id);
+  for (const g of Object.keys(C.GEN)) for (let lv = 1; lv <= 3; lv++) if (!C.noteFor(C.makeGen(g, lv, 9))) none.push('G|' + g);
+  assert.deepEqual(none.slice(0, 8), [], `カードのない問題 ${none.length}問`);
+});
+
+test('カードは、使われないものがほとんどない／教科が合っている', () => {
+  const C = loadCore(NAMES), used = new Set(), wrong = [];
+  const see = (it) => { const n = C.noteFor(it); used.add(n.id); if (n.s !== it.subj && !it.gid) wrong.push(it.id + '→' + n.id) };
+  for (const b of Object.values(C.BK)) b.items.forEach(see);
+  for (const g of Object.keys(C.GEN)) for (let s = 1; s < 20; s++) see(C.makeGen(g, 1 + (s % 3), s * 31));
+  assert.deepEqual(wrong.slice(0, 5), []);
+  const un = C.NOTES.filter((n) => !used.has(n.id)).map((n) => n.id);
+  assert.ok(un.length <= C.NOTES.length * 0.08, `どの問題からも開かないカード ${un.length}枚：${un.slice(0, 20).join(' ')}`);
+});
+
+test('関連する問題：3問・自分自身は出ない・同じ問題がならばない・答えが出せる', () => {
+  const C = loadCore(NAMES), all = Object.values(C.BK).flatMap((b) => b.items), few = [];
+  for (let i = 0; i < all.length; i += 23) {
+    const it = all[i], L = C.relatedFor(it);
+    assert.ok(!L.some((x) => x.id === it.id), it.id); assert.equal(new Set(L.map((x) => x.id)).size, L.length);
+    if (L.length < 2 && !['ER', 'JR', 'EL'].includes(it.bank)) few.push(it.id);
+    for (const x of L) assert.ok(C.present(x).q);
+  }
+  assert.ok(few.length <= 5, `関連する問題が少ない：${few.slice(0, 8).join(' ')}`);
+  for (const g of Object.keys(C.GEN)) { const L = C.relatedFor(C.makeGen(g, 1, 3)); assert.ok(L.length >= 2, g); }
+});
+
+test('1問ごとの解説・例文：理科・社会・英単語・慣用句は、どの問題にもある（答えと同じだけの解説はない）', () => {
+  const C = loadCore(NAMES), none = [], same = [];
+  for (const b of ['SQ', 'OQ']) for (const it of C.BK[b].items) { if (!it.exp) none.push(it.id); else if (it.exp === it.a || it.exp.length < 6) same.push(it.q); }
+  for (const it of C.BK.EW.items) if (!it.ex || !it.exj) none.push(it.id);
+  for (const b of ['JI', 'JS']) for (const it of C.BK[b].items) if (!it.x) none.push(it.id);
+  assert.deepEqual(none.slice(0, 5), [], `解説のない問題 ${none.length}問`);
+  assert.deepEqual(same.slice(0, 5), []);
+});
