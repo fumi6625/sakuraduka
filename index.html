@@ -1110,9 +1110,11 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 .simc{display:block;margin:8px 0}.simc>span:first-child{font-size:14.5px}.simr{display:flex;align-items:center;gap:10px}.simr .bt{flex:none;min-width:48px}.simr input{flex:1;min-width:0;height:44px;accent-color:var(--team)}.simc .seg{margin:4px 0}.simc .seg button{min-width:0;padding:0 12px;font-size:14.5px;min-height:44px}
 /* 図の線と文字：暗いテーマ（よる・ネオン）では --ink が地にとけるので、図の中だけ、本文の文字色にする */
 .ntf.svg svg{--ink:var(--tx)}
-.ntfold{border:3px solid var(--ink);border-radius:14px;margin:12px 0;padding:0 12px;background:var(--pn)}.ntfold summary{min-height:48px;display:flex;align-items:center;font-weight:900;cursor:pointer}.ntfold summary::before{content:"▶";margin-right:8px;color:var(--teamd)}.ntfold[open] summary::before{content:"▼"}.ntfold[open]{padding-bottom:12px}
+.ntfold{border:3px solid var(--ink);border-radius:14px;margin:12px 0;padding:0 12px;background:var(--pn)}.ntfold summary{min-height:48px;display:flex;align-items:center;font-weight:900;cursor:pointer}.ntfold summary::before{content:"▶";margin-right:8px;color:var(--pink)}.ntfold[open] summary::before{content:"▼"}.ntfold[open]{padding-bottom:12px}
 .simr select{flex:1;min-width:0;min-height:46px;font-size:17px;font-weight:800;padding:0 10px;border:3px solid var(--ink);border-radius:12px;background:var(--pn);color:var(--tx)}
-.ntthr{list-style:none;margin:6px 0 0 8px;padding:0;border-left:5px solid var(--cyan)}.ntthr li{position:relative;padding:4px 0 12px 18px}.ntthr li::before{content:"";position:absolute;left:-11px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--pn);border:3px solid var(--ink)}.ntthr li.now::before{background:var(--orange)}.ntthr li.now{background:var(--exp-bg);border-radius:0 12px 12px 0}.ntthr p{margin:2px 0;font-size:15px}.ntthr .why{color:var(--tx2);font-size:14px}.ntthr .why::before{content:"▼ ";color:var(--teamd)}
+.ntthr{list-style:none;margin:6px 0 0 8px;padding:0;border-left:5px solid var(--cyan)}.ntthr li{position:relative;padding:4px 0 12px 18px}.ntthr li::before{content:"";position:absolute;left:-11px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--pn);border:3px solid var(--ink)}.ntthr li.now::before{background:var(--orange)}.ntthr li.now{background:var(--exp-bg);border-radius:0 12px 12px 0}.ntthr p{margin:2px 0;font-size:15px}.ntthr .why{color:var(--tx2);font-size:14px}.ntthr .why::before{content:"▼ ";color:var(--pink)}
+.sim .ntt{font-size:13.5px;min-width:0}.sim .ntt th,.sim .ntt td{padding:6px 5px;white-space:normal;min-width:0}
+.ntflow li:not(:last-child)::after{color:var(--pink)}
 </style>
 <div id="bg" aria-hidden="true"></div>
 <div class="app">
@@ -25418,12 +25420,21 @@ function relShow(i){
  el.innerHTML=`<b>${esc(correctText(V)||V.reveal||'')}</b>${V.exp?`<br>${nl(V.exp)}`:''}`;el.hidden=false;
  const b=el.previousElementSibling;if(b)b.hidden=true;
 }
+/* 図かんから、動かせる図・つながりの糸・できごとのつながりを、じかに開く */
+const SIM_TOP=['hPower','world','jKeigoHyo','jKogoHyo','ePolite','eMulti'];
+function simSheet(id){
+ openSheet(id==='*th'?`<h2>つながりの糸</h2><p class="mini">時代をこえて、1つのことがどう変わってきたか。糸をえらぶと開くよ。</p>${HTH.map(t=>fold(t.t,threadHTML({t,at:-1}))).join('')}`
+  :id==='*hev'?`<h2>なぜ起きた？ どうなった？</h2><p class="mini">できごとをえらぶと、前と後のつながりが開くよ。</p>${hevYear().map(e=>fold(e.y+' '+e.t,hevHTML(e))).join('')}`
+  :figHTML({k:'sim',id}),'note');
+}
+const hevYear=()=>{const y=e=>{const m=String(e.y).match(/(前)?(\d+)(世紀)?/);return m?(m[1]?-1:1)*(m[3]?m[2]*100-50:+m[2]):/明治/.test(e.y)?1890:/大正/.test(e.y)?1919:/江戸/.test(e.y)?1700:/現代|戦後/.test(e.y)?1960:0};return[...HEV].sort((a,b)=>y(a)-y(b))};
 /* 図かん：カードを教科ごとに見て回れるページ */
 let NTS='数';
 function renderNotes(){
  const el=$('#ntBox');if(!el)return;
  const L=NOTES.filter(n=>n.s===NTS),u=[...new Set(L.map(n=>n.u))];
  el.innerHTML=`<div class="seg">${SJL.map(s=>`<button data-act="noteSubj" data-a="${s}" aria-pressed="${s===NTS}">${SJN[s]}</button>`).join('')}</div>
+  <div class="card"><h2>くらべる・動かす・つなげる</h2><div class="row">${NTS==='社'?'<button class="bt sm" data-act="simOpen" data-a="*th">つながりの糸（時代をこえて）</button><button class="bt sm" data-act="simOpen" data-a="*hev">なぜ起きた？どうなった？</button>':''}${Object.keys(SIM).filter(id=>SIM[id].s===NTS).sort((a,b)=>SIM_TOP.includes(b)-SIM_TOP.includes(a)).map(id=>`<button class="bt sm" data-act="simOpen" data-a="${id}">${esc(SIM[id].t)}</button>`).join('')}</div></div>
   ${u.map(x=>`<div class="card"><h2>${esc(x)}</h2><div class="row">${L.filter(n=>n.u===x).map(n=>`<button class="bt sm" data-act="noteOpen" data-a="${esc(n.id)}">${esc(n.t)}</button>`).join('')}</div></div>`).join('')}`;
 }
 /* ===== メニューとサブページ（桜塚高校・診断・教科ガイド・AI先生・ミス図鑑・おうちの人） ===== */
@@ -25912,7 +25923,7 @@ const ACT={
  hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
  hsBack(){openPage('hs')},
  hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
- simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},noteSubj(a){NTS=a;renderNotes()},
+ simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();

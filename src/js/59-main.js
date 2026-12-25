@@ -192,7 +192,7 @@ const ACT={
  hsOpen(a){HS.cur=a;openPage('hs1');const p=$('#pg-hs1');if(p)p.scrollTop=0},
  hsBack(){openPage('hs')},
  hsSet(a){const [k,v]=String(a).split('|');HS[k]=v;renderHs()},
- simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},noteSubj(a){NTS=a;renderNotes()},
+ simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},simOpen(a){simSheet(a)},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();

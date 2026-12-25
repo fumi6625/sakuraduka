@@ -67,11 +67,20 @@ function relShow(i){
  el.innerHTML=`<b>${esc(correctText(V)||V.reveal||'')}</b>${V.exp?`<br>${nl(V.exp)}`:''}`;el.hidden=false;
  const b=el.previousElementSibling;if(b)b.hidden=true;
 }
+/* 図かんから、動かせる図・つながりの糸・できごとのつながりを、じかに開く */
+const SIM_TOP=['hPower','world','jKeigoHyo','jKogoHyo','ePolite','eMulti'];
+function simSheet(id){
+ openSheet(id==='*th'?`<h2>つながりの糸</h2><p class="mini">時代をこえて、1つのことがどう変わってきたか。糸をえらぶと開くよ。</p>${HTH.map(t=>fold(t.t,threadHTML({t,at:-1}))).join('')}`
+  :id==='*hev'?`<h2>なぜ起きた？ どうなった？</h2><p class="mini">できごとをえらぶと、前と後のつながりが開くよ。</p>${hevYear().map(e=>fold(e.y+' '+e.t,hevHTML(e))).join('')}`
+  :figHTML({k:'sim',id}),'note');
+}
+const hevYear=()=>{const y=e=>{const m=String(e.y).match(/(前)?(\d+)(世紀)?/);return m?(m[1]?-1:1)*(m[3]?m[2]*100-50:+m[2]):/明治/.test(e.y)?1890:/大正/.test(e.y)?1919:/江戸/.test(e.y)?1700:/現代|戦後/.test(e.y)?1960:0};return[...HEV].sort((a,b)=>y(a)-y(b))};
 /* 図かん：カードを教科ごとに見て回れるページ */
 let NTS='数';
 function renderNotes(){
  const el=$('#ntBox');if(!el)return;
  const L=NOTES.filter(n=>n.s===NTS),u=[...new Set(L.map(n=>n.u))];
  el.innerHTML=`<div class="seg">${SJL.map(s=>`<button data-act="noteSubj" data-a="${s}" aria-pressed="${s===NTS}">${SJN[s]}</button>`).join('')}</div>
+  <div class="card"><h2>くらべる・動かす・つなげる</h2><div class="row">${NTS==='社'?'<button class="bt sm" data-act="simOpen" data-a="*th">つながりの糸（時代をこえて）</button><button class="bt sm" data-act="simOpen" data-a="*hev">なぜ起きた？どうなった？</button>':''}${Object.keys(SIM).filter(id=>SIM[id].s===NTS).sort((a,b)=>SIM_TOP.includes(b)-SIM_TOP.includes(a)).map(id=>`<button class="bt sm" data-act="simOpen" data-a="${id}">${esc(SIM[id].t)}</button>`).join('')}</div></div>
   ${u.map(x=>`<div class="card"><h2>${esc(x)}</h2><div class="row">${L.filter(n=>n.u===x).map(n=>`<button class="bt sm" data-act="noteOpen" data-a="${esc(n.id)}">${esc(n.t)}</button>`).join('')}</div></div>`).join('')}`;
 }
