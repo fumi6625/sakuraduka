@@ -15,7 +15,7 @@ function fdIndex(){
  if(FD)return FD;const L=[],B={};
  const add=(key,s,t,kw,x,o)=>{const e=Object.assign({key,s,t,kw:(kw||[]).filter(k=>typeof k==='string'),x:fdPlain(x)},o);e.nt=fdN(t);e.nk=e.kw.map(fdN);e.nx=fdN(e.x);L.push(e);B[key]=e};
  NOTES.forEach(n=>add('n:'+n.id,n.s,n.t,n.kw,[n.point,...(n.body||[]),n.miss,n.more,...(n.fig||[]).map(f=>f.k==='svg'?(String(f.svg).match(/>[^<]+</g)||[]).join(' ').replace(/[<>]/g,''):f.k==='sim'?'':JSON.stringify(f))].join(' ')));
- DEEP.forEach(d=>add('d:'+d.id,d.s,d.t,d.kw,d.st.map(c=>c.t+' '+c.h).join(' ')));
+ DEEP.forEach(d=>add('d:'+d.id,d.s,d.t,d.kw,d.st.map(c=>c.t+' '+c.h).join(' '),{hs:d.hs}));
  Object.keys(SIM).forEach(id=>{const m=SIM[id];if(!m.s)return;if(FD_SUB[id])FD_SUB[id]().forEach(([t,x,v,p])=>add('s:'+id+':'+t,m.s,p+'：'+t,[t],x,{sim:id,v}));else add('s:'+id,m.s,m.t,m.kw,m.kwx||'',{sim:id})});
  HEV.forEach(e=>add('h:'+e.t,'社',e.t,e.kw,[e.y,e.long,e.cause,e.res,e.aft].join(' ')));
  HTH.forEach(t=>add('t:'+t.t,'社',t.t,t.kw,t.n.map(x=>x.y+x.l+x.d).join(' ')));
@@ -41,7 +41,7 @@ function fdTerm(q){
   const A=fdAns(w),en=/^[a-z']+$/.test(w),re=en?new RegExp('(^|[^a-z])'+w+'($|[^a-z])'):null,has=(s)=>s.includes(w);
   fdIndex().L.forEach(e=>{
    const word=en?re.test(e.t.toLowerCase()):has(e.nt);let s=0;
-   if(e.nt===w||(e.sim&&e.nk[0]===w))s=100;else if(word)s=60+Math.max(0,20-e.nt.length);else if(e.nk.includes(w))s=40;else if(!en&&w.length>1&&e.nk.some(has))s=26;
+   if(e.nt===w||(e.sim&&e.nk[0]===w))s=100;else if(word)s=60+(e.hs?20:Math.max(0,20-e.nt.length));else if(e.nk.includes(w))s=40;else if(!en&&w.length>1&&e.nk.some(has))s=26;
    if(A[e.key])s=Math.max(s,20)+A[e.key];
    if(!s&&w.length>1){if(en?re.test(e.x.toLowerCase()):has(e.nx))s=8+Math.min(6,(e.nx.split(w).length-1)*2)}
    if(s)o[e.key]=Math.max(o[e.key]||0,s*m);
@@ -51,7 +51,7 @@ function fdTerm(q){
 /* さがす。言葉は空白で区切ると「どちらも入っているもの」。見つからなければ、後ろをけずって近いものを出す（near） */
 function findNotes(text,max){
  const run=q=>{const T=String(q).normalize('NFKC').split(/\s+/).map(fdN).filter(Boolean).slice(0,4);if(!T.length)return[];const R=T.map(fdTerm);
-  return Object.keys(R[0]).filter(k=>R.every(r=>r[k])).map(k=>({e:fdBy(k),p:R.reduce((a,r)=>a+r[k],0)})).sort((a,b)=>b.p-a.p||a.e.t.length-b.e.t.length)};
+  return Object.keys(R[0]).filter(k=>R.every(r=>r[k])).map(k=>({e:fdBy(k),p:R.reduce((a,r)=>a+r[k],0)})).sort((a,b)=>b.p-a.p||(a.e.hs&&b.e.hs?0:a.e.t.length-b.e.t.length))};
  let r=run(text),near='';const s=String(text).trim();
  if(!r.length){   // 漢字・カタカナ・英字のまとまりを長い順に → その頭をけずる → ひらがなは頭から
   const U=[...s.matchAll(/[一-龠々ヶ]+|[ァ-ヶー]+|[A-Za-z']+|[0-9]+/g)].map(m=>m[0]).filter(x=>x.length>1).sort((a,b)=>b.length-a.length),C=[...U];
