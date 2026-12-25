@@ -14749,6 +14749,7 @@ function noteFor(it){
   if(!n.for.some(f=>noteHit(f,key)))continue;
   let s=0;for(const k of n.kw||[]){const l=Math.min(6,k.length);if(a.includes(k))s+=l*3;if(q.includes(k))s+=l*2;if(e.includes(k))s+=l}
   if(n.re&&new RegExp(n.re,'i').test(it.k==='word'?it.en:q+' '+a))s+=9;
+  if(it.k==='read'&&n.for.includes(key))s+=99;   // 長文は、その文章のカード（段落のつくり）を先に出す
   if(s>bs){bs=s;best=n}
  }
  it._nt=best?best.id:'';return best;
