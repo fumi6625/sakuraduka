@@ -33,7 +33,9 @@ each(RAW.JI,(f,g)=>{if(f.length<2)return;reg({id:'JI:'+f[0],bank:'JI',subj:'国'
 each(RAW.JS,(f,g)=>{if(f.length<2)return;reg({id:'JS:'+f[0]+g,bank:'JS',subj:'国',k:'syn',tag:g,w:f[0],m:f[1],x:f[2]||''})});
 each(RAW.SQ,(f,g)=>{if(f.length<2)return;reg({id:'SQ:'+hid(f[0]),bank:'SQ',subj:'理',k:'qa',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
 each(RAW.OQ,(f,g)=>{if(f.length<2)return;reg({id:'OQ:'+hid(f[0]),bank:'OQ',subj:'社',k:'qa',tag:g,q:f[0],a:f[1],exp:f[2]||''})});
-each(RAW.OT,(f,g)=>{const seq=(f[0]||'').split('<').map(x=>x.trim()).filter(Boolean);if(seq.length<3)return;reg({id:'OT:'+hid(f[0]),bank:'OT',subj:'社',k:'seq',tag:g,seq,exp:f[1]||''})});
+/* ならべかえの直し（idは元の文から作るので、記録はそのまま）：産業革命（18世紀後半〜）と1776年は、順番が決められないため */
+const SEQFIX={'産業革命がイギリスで始まる<アメリカ独立宣言が出される<フランス革命が起こる<アヘン戦争が起こる':['イギリスで名誉革命が起こる<アメリカ独立宣言が出される<フランス革命が起こる<アヘン戦争が起こる','1688年→1776年→1789年→1840年']};
+each(RAW.OT,(f,g)=>{const x=SEQFIX[f[0]],seq=(x?x[0]:f[0]||'').split('<').map(x=>x.trim()).filter(Boolean);if(seq.length<3)return;reg({id:'OT:'+hid(f[0]),bank:'OT',subj:'社',k:'seq',tag:g,seq,exp:x?x[1]:f[1]||''})});
 const regPass=(bank,subj,arr)=>arr.forEach(p=>p.qs.forEach((x,i)=>reg({id:bank+':'+p.id+':'+i,bank,subj,k:'read',tag:p.title,pid:p.id,title:p.title,text:p.text,q:x[0],c:x[1],w:[x[2],x[3],x[4]],exp:x[5]||''})));
 regPass('ER','英',PASS.E);regPass('JR','国',PASS.J);
 
