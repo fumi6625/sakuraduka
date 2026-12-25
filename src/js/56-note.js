@@ -13,19 +13,21 @@ function figHTML(f){
  return'';
 }
 /* 動かせる図：つまみを動かすと、図と説明が変わる（書きかえるのは図 .simo と説明 .simx だけ。説明の長さが変わっても、つまみが動かないように、説明はつまみの下） */
+const simPic=r=>(r.svg||'')+(r.figs||[]).map(figHTML).join('');
 const simTxt=r=>`<p class="simt">${nl(r.html||'')}</p>`;
-const simVal=(c,x)=>c.opt?c.opt[x]:(c.show?c.show(x):String(x).replace('-','−'))+(c.u||'');
+const simVal=(c,x)=>c.opt?c.opt[x]:c.sel?c.sel[x]:(c.show?c.show(x):String(x).replace('-','−'))+(c.u||'');
 function simHTML(f){
  const m=SIM[f.id],v=simInit(f.id,f.v),r=m.draw(v);
  return `<figure class="ntf svg sim" data-sim="${esc(f.id)}"><span class="lb sm c">動かしてみよう</span> <b>${esc(m.t)}</b>
-  <div class="simo">${r.svg||''}</div>${m.c.map(c=>c.opt?`<div class="simc"><span>${esc(c.t)}</span><div class="seg">${c.opt.map((o,i)=>`<button data-act="simOpt" data-a="${esc(c.k)}|${i}" aria-pressed="${i===v[c.k]}">${esc(o)}</button>`).join('')}</div></div>`
+  <div class="simo">${simPic(r)}</div>${m.c.map(c=>c.opt?`<div class="simc"><span>${esc(c.t)}</span><div class="seg">${c.opt.map((o,i)=>`<button data-act="simOpt" data-a="${esc(c.k)}|${i}" aria-pressed="${i===v[c.k]}">${esc(o)}</button>`).join('')}</div></div>`
+   :c.sel?`<label class="simc"><span>${esc(c.t)}</span><span class="simr"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|-1" aria-label="前">◀</button><select data-sk="${esc(c.k)}" aria-label="${esc(c.t)}">${c.sel.map((o,i)=>`<option value="${i}"${i===v[c.k]?' selected':''}>${esc(o)}</option>`).join('')}</select><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|1" aria-label="次">▶</button></span></label>`
    :`<label class="simc"><span>${esc(c.t)}：<b data-sv="${esc(c.k)}">${esc(simVal(c,v[c.k]))}</b></span><span class="simr"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|-1" aria-label="へらす">−</button><input type="range" data-sk="${esc(c.k)}" min="${c.min}" max="${c.max}" step="${c.step}" value="${v[c.k]}" aria-label="${esc(c.t)}"><button class="bt sm" data-act="simStep" data-a="${esc(c.k)}|1" aria-label="ふやす">＋</button></span></label>`).join('')}<div class="simx">${simTxt(r)}</div>${cap(f)}</figure>`;
 }
 function simRead(fig){const v={};SIM[fig.dataset.sim].c.forEach(c=>{if(c.opt){const b=[...fig.querySelectorAll('[data-act=simOpt]')].filter(x=>x.dataset.a.startsWith(c.k+'|'));v[c.k]=Math.max(0,b.findIndex(x=>x.getAttribute('aria-pressed')==='true'))}else v[c.k]=+fig.querySelector(`[data-sk="${c.k}"]`).value});return v}
-function simPaint(fig){const id=fig.dataset.sim,v=simRead(fig),r=SIM[id].draw(v);fig.querySelector('.simo').innerHTML=r.svg||'';fig.querySelector('.simx').innerHTML=simTxt(r);SIM[id].c.forEach(c=>{const b=fig.querySelector(`[data-sv="${c.k}"]`);if(b)b.textContent=simVal(c,v[c.k])})}
+function simPaint(fig){const id=fig.dataset.sim,v=simRead(fig),r=SIM[id].draw(v);fig.querySelector('.simo').innerHTML=simPic(r);fig.querySelector('.simx').innerHTML=simTxt(r);SIM[id].c.forEach(c=>{const b=fig.querySelector(`[data-sv="${c.k}"]`);if(b)b.textContent=simVal(c,v[c.k])})}
 function simTap(el,a,step){
  const fig=el.closest('.sim'),[k,n]=String(a).split('|');if(!fig)return;
- if(step){const r=fig.querySelector(`[data-sk="${k}"]`);if(+n>0)r.stepUp();else r.stepDown()}
+ if(step){const r=fig.querySelector(`[data-sk="${k}"]`);if(r.tagName==='SELECT')r.selectedIndex=Math.min(r.options.length-1,Math.max(0,r.selectedIndex+ +n));else if(+n>0)r.stepUp();else r.stepDown()}
  else fig.querySelectorAll('[data-act=simOpt]').forEach(b=>{const p=b.dataset.a.split('|');if(p[0]===k)b.setAttribute('aria-pressed',String(p[1]===n))});
  simPaint(fig);
 }
@@ -41,15 +43,24 @@ function relHTML(L){
  return `<h4>関連する問題</h4><p class="mini">考えてから、答えを見てみよう。（記録には のこりません）</p>${L.map((x,i)=>{
   const V=present(x);return `<div class="ntr"><span class="mini">${esc(itemCat(x))}${V.sub&&V.sub!==itemCat(x)?'・'+esc(V.sub):''}</span><b>${esc(V.q)}</b><button class="bt sm" data-act="relShow" data-a="${i}">答えを見る</button><div class="nta" id="rel${i}" hidden></div></div>`}).join('')}`;
 }
+/* たたんでおく部分（長くならないように。さわると開く） */
+const fold=(t,h,open)=>`<details class="ntfold"${open?' open':''}><summary>${esc(t)}</summary>${h}</details>`;
+/* 歴史：なぜ起きて、何が変わったか */
+const hevHTML=e=>`<div class="ntfold2"><h4>「${esc(e.t)}」のつながり <span class="mini">${esc(e.y||'')}</span></h4>${figHTML({k:'flow',steps:['**むかしから**：'+e.long,'**きっかけ**：'+e.cause,'**その結果**：'+e.res,'**のちの時代へ**：'+e.aft]})}${(e.eyes||[]).length?figHTML({k:'table',head:['だれの目で？','どう見えた？'],rows:e.eyes}):''}${e.q?`<div class="ntb ok"><b>考えてみよう</b><p>${nl(e.q)}</p></div>`:''}</div>`;
+const threadHTML=o=>`<ol class="ntthr">${o.t.n.map((x,i)=>`<li${i===o.at?' class="now"':''}><b>${esc(x.y)} ${esc(x.l)}</b>${i===o.at?'<span class="chp w">いま ここ</span>':''}<p>${nl(x.d)}</p>${x.w&&i<o.t.n.length-1?`<p class="why">なぜ つぎへ？ ${nl(x.w)}</p>`:''}</li>`).join('')}</ol>`;
+function linkHTML(it){
+ if(!isHist(it))return'';const e=hevFor(it);
+ return (e?hevHTML(e):'')+threadsFor(it).map((o,i)=>fold('つながりの糸：'+o.t.t,threadHTML(o),!e&&!i)).join('');
+}
 /* 問題からひらく（it）か、カードだけをひらく（id） */
 function noteSheet(it,id){
  const n=id?NOTE_BY[id]:noteFor(it);if(!n)return;
- let top='';const wy=it&&!id?worldYear(it):null;const sm=simFor(id?null:it,n);
+ let top='';const wy=it&&!id?worldYear(it):null;const sm=simsFor(id?null:it,n),w0=wy!==null&&!(n.fig||[]).some(f=>f.id==='world');
  if(it&&!id){
   const V=PL&&PL.V&&PL.cur&&PL.cur.it===it?PL.V:present(it),ct=correctText(V)||V.reveal||'',st=it.k==='gen'?String(it.exp||'').split('\n').filter(Boolean):[];
   top=`<div class="ntq"><span class="mini">この問題</span><p>${esc(V.q)}</p><p><span class="chp ok">こたえ</span> <b>${esc(ct)}</b></p>${st.length?figHTML({k:'flow',steps:st}):V.exp?`<p>${nl(V.exp)}</p>`:''}</div>`;
  }
- openSheet(`<h2>${esc(n.t)}</h2>${top}${sm?figHTML({k:'sim',id:sm}):''}${noteBody(n)}${wy!==null&&!(n.fig||[]).some(f=>f.id==='world')?figHTML({k:'sim',id:'world',v:{y:wy},cap:'年を動かすと、そのころの日本と世界が見られるよ'}):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
+ openSheet(`<h2>${esc(n.t)}</h2>${top}${sm[0]&&!w0?figHTML({k:'sim',id:sm[0].id,v:sm[0].v}):''}${noteBody(n)}${it&&!id?linkHTML(it):''}${sm.slice(w0?0:1).map(x=>fold('動かしてみよう：'+SIM[x.id].t,figHTML({k:'sim',id:x.id,v:x.v}))).join('')}${w0?fold('そのころ世界では？（世界の時間軸）',figHTML({k:'sim',id:'world',v:{y:wy}})):''}${relHTML(it&&!id?relatedFor(it):noteItems(n.id).length?shuffle(noteItems(n.id)).slice(0,3):[])}${noteLinks(n)}`,'note');
 }
 function relShow(i){
  const x=NREL[i],el=$('#rel'+i);if(!x||!el)return;const V=present(x);

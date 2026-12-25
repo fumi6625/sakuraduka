@@ -127,7 +127,7 @@ GEN.sim_word={name:'連立方程式の文章題',f(r,lv){
  return{q:`${s1}、${s2}です。${nm[askN?1:0]}の値段は？`,a:[String(ans)],unit:'円',disp:ans+'円',exp:[`${nm[0]}を x円、${nm[1]}を y円とする：${lxy(a1,b1)} ＝ ${c1}、${lxy(a2,b2)} ＝ ${c2}`,`加減法で解くと　x ＝ ${p}、y ＝ ${n}`,`答え：${nm[askN?1:0]}は ${ans}円`],v:()=>a1*p+b1*n===c1&&a2*p+b2*n===c2&&a1*b2-a2*b1!==0};
 }};
 GEN.prop={name:'比例・反比例',f(r,lv){
- if(lv===1||r()<.5){const k=rnz(r,-6,6),x1=rnz(r,1,6),x2=rnz(r,-6,8);
+ if(lv===1||r()<.5){const k=rnz(r,-6,6),x1=rnz(r,1,6),x0=rnz(r,-6,8),x2=x0===x1?x1+1:x0;
   return{q:`y は x に比例し、x ＝ ${x1} のとき y ＝ ${sg(k*x1)} です。x ＝ ${sg(x2)} のとき y は？`,a:[String(k*x2)],disp:sg(k*x2),exp:[`y ＝ ax とおく。x ＝ ${x1}、y ＝ ${sg(k*x1)} を入れると a ＝ ${sg(k)}`,`y ＝ ${k===1?'':k===-1?MI:sg(k)}x に x ＝ ${sg(x2)} を入れて　y ＝ ${sg(k*x2)}`],v:()=>true}}
  const P=pick([12,18,24,30,36,40,48,60],r),x1=pick([1,2,3,4,6].filter(d=>P%d===0),r),sgn=r()<.5?1:-1,divs=[1,2,3,4,5,6,8,10,12].filter(d=>P%d===0&&d!==x1),x2=pick(divs,r);
  return{q:`y は x に反比例し、x ＝ ${x1} のとき y ＝ ${sg(sgn*P/x1)} です。x ＝ ${x2} のとき y は？`,a:[String(sgn*P/x2)],disp:sg(sgn*P/x2),exp:[`y ＝ a/x とおく。x ＝ ${x1}、y ＝ ${sg(sgn*P/x1)} を入れると a ＝ ${sg(sgn*P)}（xy が一定）`,`x ＝ ${x2} のとき　y ＝ ${sg(sgn*P)} ÷ ${x2} ＝ ${sg(sgn*P/x2)}`],v:()=>true};

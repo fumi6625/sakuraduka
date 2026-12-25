@@ -15,8 +15,8 @@ for (const id of ids) {
   await P.evaluate((id) => {
     let x = document.querySelector('#simx'); if (!x) { x = document.createElement('div'); x.id = 'simx'; document.body.appendChild(x) }
     const m = __sq.SIM[id], base = {}; m.c.forEach((c) => (base[c.k] = c.v)); const vs = [base];
-    m.c.forEach((c) => { const L = c.opt ? c.opt.map((_, i) => i) : [0, .25, .5, .75, 1].map((t) => c.min + Math.round(((c.max - c.min) * t) / c.step) * c.step); L.forEach((q) => vs.push({ ...base, [c.k]: +(+q).toFixed(6) })) });
-    x.innerHTML = vs.slice(0, 12).map((v) => __sq.figHTML({ k: 'sim', id, v })).join('');
+    m.c.forEach((c) => { const L = c.opt || c.sel ? (c.opt || c.sel).map((_, i) => i) : [0, .25, .5, .75, 1].map((t) => c.min + Math.round(((c.max - c.min) * t) / c.step) * c.step); L.forEach((q) => vs.push({ ...base, [c.k]: +(+q).toFixed(6) })) });
+    x.innerHTML = vs.slice(+(new URLSearchParams(location.search).get('from') || 0), 30).map((v) => __sq.figHTML({ k: 'sim', id, v })).join('');
   }, id);
   await (await P.$('#simx')).screenshot({ path: path.join(out, id + '.png') });
 }

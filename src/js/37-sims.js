@@ -60,13 +60,15 @@ function worldYear(it){
  const k=String(it.tag).split('/');return ERA_MID[k[1]||k[0]]||null;
 }
 
-/* この問題（またはカード n）に合う、動かせる図を1つえらぶ：for（教材|タグ）が合い、kw が問題・答え・解説・カードの題かポイントに出てくるもの */
-function simFor(it,n){
- if((n.fig||[]).some(f=>f.k==='sim'))return null;
- const keys=it?[noteKey(it)]:n.for,tx=it?noteQ(it)+' '+noteAns(it)+' '+(it.exp||''):'',tn=n.t+' '+n.point+' '+(n.kw||[]).join(' ');let best=null,bs=0;
- for(const id in SIM){const m=SIM[id];if(!m.for.some(f=>keys.some(k=>noteHit(f,k)||(!it&&noteHit(k,f)))))continue;
-  let s=0;for(const k of m.kw){if(tx.includes(k))s+=k.length*2;if(tn.includes(k))s+=k.length}
-  if(it&&m.q&&!m.kw.some(k=>tx.includes(k)))continue; /* q:1 の図は、カードの題だけでなく、問題の文に言葉があるときだけ */
-  if(s>bs){bs=s;best=id}}
- return best;
+/* この問題（またはカード n）に合う、動かせる図を max 個まで：for（教材|タグ）が合い、kw が問題・答え・解説・カードの題かポイントに出てくるもの。
+   q:1 の図は、問題の文に言葉があるときだけ。at(it) のある図は、問題に合うはじめの値を返す（null なら出さない） */
+function simsFor(it,n,max=2){
+ const own=new Set((n.fig||[]).filter(f=>f.k==='sim').map(f=>f.id));
+ const keys=it?[noteKey(it)]:n.for,tx=it?noteQ(it)+' '+noteAns(it)+' '+(it.exp||''):'',tn=n.t+' '+n.point+' '+(n.kw||[]).join(' '),out=[];
+ for(const id in SIM){const m=SIM[id];if(own.has(id)||!m.for.some(f=>keys.some(k=>noteHit(f,k)||(!it&&noteHit(k,f)))))continue;
+  const v=it&&m.at?m.at(it):undefined;if(v===null)continue;
+  let s=v?20:0;for(const k of m.kw){if(tx.includes(k))s+=k.length*2;if(tn.includes(k))s+=k.length}
+  if(!s||(it&&m.q&&!m.at&&!m.kw.some(k=>tx.includes(k))))continue;
+  out.push({id,v,s})}
+ return out.sort((a,b)=>b.s-a.s).slice(0,max);
 }
