@@ -8,7 +8,7 @@ const num = (s) => (s === undefined ? NaN : parseFloat(s));
 const at = (a, k) => (a.match(new RegExp(`(?:^|\\s)${k}="([^"]*)"`)) || [])[1];
 const wid = (s, fs) => [...s].reduce((t, c) => t + (/[\x20-\x7e]/.test(c) ? 0.58 : 1), 0) * fs;
 
-export function checkNote(n, ids) {
+export function checkNote(n, ids, sims) {
   const e = [], len = (k, v, m) => { if (v && [...v].length > m) e.push(`${k}が長い（${[...v].length}字。${m}字まで）`); };
   if (!/^[a-z0-9-]+$/.test(n.id || '')) e.push('idの形');
   if (!'国数英理社'.includes(n.s) || !n.u || !n.t) e.push('s・u・t');
@@ -25,8 +25,19 @@ export function checkNote(n, ids) {
     else if (f.k === 'steps') { if (!f.rows?.every((r) => r.length === 2)) e.push('steps'); }
     else if (f.k === 'line') { if (!f.items?.every((r) => r.length === 2)) e.push('line'); }
     else if (f.k === 'vs') { if (!Array.isArray(f.a?.[1]) || !Array.isArray(f.b?.[1])) e.push('vs'); }
-    else if (f.k === 'svg') {
-      const s = f.svg, vb = (s.match(/^<svg viewBox="0 0 (\d+) (\d+)"/) || []).slice(1).map(Number);
+    else if (f.k === 'sim') { if (!f.id || (sims && !sims[f.id])) e.push(`simがない ${f.id}`); }
+    else if (f.k === 'svg') e.push(...checkSvg(f.svg));
+    else e.push(`figの種類 ${f.k}`);
+  }
+  if (/undefined|NaN/.test(JSON.stringify(n))) e.push('undefined');
+  return e;
+}
+/** 図（svg）の検査。動かせる図の出力にも使う */
+export function checkSvg(svg) {
+  const e = [];
+  for (const s of [svg]) {
+    {
+      const vb = (s.match(/^<svg viewBox="0 0 (\d+) (\d+)"/) || []).slice(1).map(Number);
       if (vb.length < 2) { e.push('svgのviewBox'); continue }
       if (vb[0] !== 340 || vb[1] > 300) e.push(`svgの大きさ ${vb}`);
       const st = [];
@@ -45,17 +56,16 @@ export function checkNote(n, ids) {
         const x = num(at(m[1], 'x')), y = num(at(m[1], 'y')), w = wid(tx, fs || 13), an = at(m[1], 'text-anchor') || 'start', x0 = an === 'middle' ? x - w / 2 : an === 'end' ? x - w : x;
         if (!/<g[^>]*transform/.test(s) && (x0 < 0 || x0 + w > 342 || y < 10 || y > vb[1] - 1)) e.push(`文字がはみ出す「${tx}」`);
       }
-    } else e.push(`figの種類 ${f.k}`);
+    }
   }
-  if (/undefined|NaN/.test(JSON.stringify(n))) e.push('undefined');
   return e;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const C = loadCore(['NOTES', 'BK', 'GEN', 'makeGen', 'noteFor', 'noteKey', 'noteHit']), pre = process.argv[2] || '';
+  const C = loadCore(['NOTES', 'BK', 'GEN', 'makeGen', 'noteFor', 'noteKey', 'noteHit', 'SIM']), pre = process.argv[2] || '';
   const ids = new Set(C.NOTES.map((n) => n.id)); let bad = 0;
   if (ids.size !== C.NOTES.length) console.log('idが重なっている');
   const mine = C.NOTES.filter((n) => n.id.startsWith(pre)), cnt = {}, none = {};
-  for (const n of mine) { const e = checkNote(n, ids); if (e.length) { bad++; console.log(`✕ ${n.id}: ${e.join('／')}`); } for (const f of n.for) if (f.startsWith('G|') && !C.GEN[f.slice(2)]) console.log(`✕ ${n.id}: ${f} はない`); }
+  for (const n of mine) { const e = checkNote(n, ids, C.SIM); if (e.length) { bad++; console.log(`✕ ${n.id}: ${e.join('／')}`); } for (const f of n.for) if (f.startsWith('G|') && !C.GEN[f.slice(2)]) console.log(`✕ ${n.id}: ${f} はない`); }
   const all = [...Object.values(C.BK).flatMap((b) => b.items), ...Object.keys(C.GEN).map((g) => C.makeGen(g, 1, 5))];
   for (const it of all) { const n = C.noteFor(it); if (n) cnt[n.id] = (cnt[n.id] || 0) + 1; else { const k = /^[EJ]R\|/.test(C.noteKey(it)) ? it.bank : C.noteKey(it); none[k] = (none[k] || 0) + 1 } }
   console.log(`カード ${mine.length}枚・直すもの ${bad}枚`);
