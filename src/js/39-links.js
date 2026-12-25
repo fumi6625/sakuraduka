@@ -9,7 +9,7 @@ const isHist=it=>!!it&&(it.bank==='OT'||it.bank==='OQ'&&String(it.tag).startsWit
 /* 敬語：1つの言葉を、尊敬語・謙譲語・丁寧語で ならべてくらべる */
 SIM.jKeigoHyo={t:'敬語くらべ（尊敬・謙譲・丁寧）',s:'国',q:1,for:['JG|敬語','JC|敬語'],kw:['敬語','尊敬','謙譲','丁寧','先生','お客','申','召し','いただ','ご覧','拝見','伺','参','おっしゃ','いらっしゃ'],
  c:[{k:'w',t:'もとの言葉',sel:KEIGO.map(k=>k.w),v:0}],
- at:it=>{const i=bestBy(KEIGO.map(k=>({kw:[...k.son,...k.ken,...k.w.split(/[・／/]/).map(w=>'「'+w.replace(/（.*/,'')+'」')]})),txOf(it));return i<0?null:{w:i}},
+ at:it=>{const i=bestBy(KEIGO.map(k=>({kw:[...(k.kw||[]),...k.son,...k.ken,...k.w.split(/[・／/]/).map(w=>'「'+w.replace(/（.*/,'')+'」')]})),txOf(it));return i<0?null:{w:i}},
  draw(v){const k=KEIGO[v.w];return{svg:'',figs:[{k:'table',head:['「'+k.w+'」の','言い方','例文'],rows:[['尊敬語\n相手がする','**'+k.son.join('・')+'**',k.ex[0]],['謙譲語\n自分がする','**'+k.ken.join('・')+'**',k.ex[1]],['丁寧語\nです・ます','**'+k.tei.join('・')+'**',k.ex[2]]]}],html:k.n||''}}};
 /* 古語：昔の意味と、今の意味をくらべる */
 SIM.jKogoHyo={t:'古語くらべ（昔の意味・今の意味）',s:'国',q:1,for:['JG|古語の意味','JG|古文のきまり','JG|古典の作品','JG|歴史的仮名遣い','JR'],kw:KOGO.flatMap(k=>k.kw),
