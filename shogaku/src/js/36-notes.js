@@ -4,8 +4,8 @@
 const noteKey=it=>it.k==='gen'?'G|'+it.gid:it.bank+'|'+(it.tag||'');
 const noteHit=(f,key)=>key===f||key.startsWith(f+'/')||key.startsWith(f+'|');
 const NOTE_BY={};NOTES.forEach(n=>NOTE_BY[n.id]=n);
-const noteAns=it=>String(it.a||it.c||it.m||it.en||it.disp||(it.seq?it.seq.join(' '):'')||'')+(it.k==='verb'?' '+it.base:'')+(it.k==='word'||it.k==='yomi'?' '+(it.ja||it.r||''):'');
-const noteQ=it=>String(it.q||it.w||it.ja||it.base||'')+(it.k==='mc'||it.k==='read'||it.k==='listen'?'':'')+(it.text&&it.k==='listen'?' '+it.text:'');
+const noteAns=it=>String(it.a||it.c||it.m||it.en||it.disp||(it.seq?it.seq.join(' '):'')||'')+(it.k==='verb'?' '+it.base:'')+(it.k==='word'||it.k==='yomi'?' '+(it.ja||it.r||''):'')+(it.bank==='JW'?' '+it.c+(/］([ぁ-ん]*)/.exec(it.q)||['',''])[1]:'');
+const noteQ=it=>String(it.q||it.w||it.ja||it.base||'')+(it.k==='mc'||it.k==='read'||it.k==='listen'?'':'')+(it.text&&it.k==='listen'?' '+it.text:'')+(it.q0?' '+it.q0:'');
 function noteFor(it){
  if(!it||it.k==='mist')return null;
  if(it._nt!==undefined)return it._nt?NOTE_BY[it._nt]:null;
