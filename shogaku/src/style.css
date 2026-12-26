@@ -1091,3 +1091,5 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 .fdrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;width:100%;min-height:50px;margin:6px 0;padding:8px 10px;border:2px solid rgba(var(--line-rgb),.3);border-radius:12px;background:none;color:var(--tx);font:inherit;text-align:left}.fdrow .mini{flex-basis:100%}.star{margin-top:14px}.star[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
 .fdbox input::placeholder{color:var(--tx2);opacity:1}
 .hdn{display:none}@media (max-width:560px){.hdw{display:none}.hdn{display:inline}.hud .pl i{display:none}}
+.dpb .mini{color:inherit;opacity:.85}
+.bt.dpb{display:block;padding:10px 14px;line-height:1.4}.dpb b{display:block;font-size:13.5px;opacity:.85}.dpb .mini{white-space:nowrap}
