@@ -18,7 +18,7 @@ SIM.jKogoHyo={t:'古語くらべ（昔の意味・今の意味）',s:'国',q:1,f
  draw(v){const k=KOGO[v.w];return{svg:'',figs:[{k:'table',head:['「'+k.w+'」',k.t||'言葉'],rows:[['昔の意味','**'+k.old+'**'],['今の言葉では',k.now],['古文の例',k.ex+(k.src?'\n（'+k.src+'）':'')],['現代語にすると',k.tr]]}],html:k.n||''}}};
 
 /* 同じ読みの言葉：漢字と意味の使い分けをくらべる（熱い・暑い・厚い など） */
-SIM.jDokun={t:'同じ読み、ちがう漢字',s:'国',q:1,for:['JW','JK','JG','JI'],kw:DOKUN.flatMap(k=>k.kw),
+SIM.jDokun={t:'同じ読み、ちがう漢字',s:'国',q:1,for:['JW','JK','JG','JI'],kw:['同じ読み','使い分け','同音異義','同訓'],
  c:[{k:'w',t:'読み',sel:DOKUN.map(k=>k.w),v:0}],
  at:it=>{const x=txOf(it),i=DOKUN.findIndex(k=>k.kw.some(w=>x.a.includes(w)||x.q.includes(w)));return i<0?null:{w:i}},
  draw(v){const k=DOKUN[v.w];return{svg:'',figs:[{k:'table',head:['「'+k.w+'」','意味','使い方'],rows:k.u.map(u=>['**'+u[0]+'**',u[1],u[2]])}],html:k.n||''}}};
