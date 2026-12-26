@@ -55,7 +55,7 @@ const PASS_E=[
 [`筆者が一番好きなものは何ですか。`,`あまい黒豆`,`かまぼこ`,`えび`,`数の子`,`I like sweet black beans the best.`],
 [`筆者はお年玉をいくらもらいましたか。`,`3000円`,`300円`,`5000円`,`1000円`,`I got three thousand yen.`],
 [`What does the writer want to buy?`,`A new book.`,`A new bag.`,`A new game.`,`A new coat.`,`I want to buy a new book with it.`]]},
-{id:'e12',title:'Sports Day',text:`Our sports day is in October. I am in the red team. I run in the relay. I practice running every day after school. My friend Mika is on the white team. She does a dance. We want to win, but we also want to have fun. My family comes to see me.`,qs:[
+{id:'e12',title:'Sports Day',text:`Our sports day is in October. I am on the red team. I run in the relay. I practice running every day after school. My friend Mika is on the white team. She does a dance. We want to win, but we also want to have fun. My family comes to see me.`,qs:[
 [`運動会はいつですか。`,`10月`,`5月`,`9月`,`11月`,`Our sports day is in October.`],
 [`筆者は何の種目に出ますか。`,`リレー`,`ダンス`,`玉入れ`,`綱引き`,`I run in the relay.`],
 [`ミカは何組ですか。`,`白組`,`赤組`,`青組`,`黄組`,`Mika is on the white team.`],
@@ -100,10 +100,10 @@ const PASS_E=[
 [`クラスは何についての歌を歌いましたか。`,`友だち`,`家族`,`季節`,`ふるさと`,`a song about friends`],
 [`先生はどんなアドバイスをしましたか。`,`おたがいの声を聞くこと`,`大きな声で歌うこと`,`毎日家で練習すること`,`笑顔で歌うこと`,`Our teacher said, "Listen to each other."`],
 [`How did the class feel after the contest?`,`They were happy with their song.`,`They were angry.`,`They were tired of singing.`,`They were sad about the teacher.`,`We did not win first prize, but we were happy with our song.`]]},
-{id:'e21',title:'Junior High School',text:`Next April, I am going to enter junior high school. I am happy, but a little shy. I have new teachers and new classmates. I want to study English more. I want to join the tennis club because I like playing tennis with my brother. I also want to join the English club and make friends from other countries. I want to do my best.`,qs:[
+{id:'e21',title:'Junior High School',text:`Next April, I am going to enter junior high school. I am happy, but a little nervous. I will have new teachers and new classmates. I want to study English more. I want to join the tennis club because I like playing tennis with my big brother. I also want to join the English club and make friends from other countries. I want to do my best.`,qs:[
 [`筆者はいつ中学校に入りますか。`,`来年の4月`,`来年の9月`,`今年の4月`,`再来年の4月`,`Next April, I am going to enter junior high school.`],
 [`筆者が入りたいスポーツのクラブは何ですか。`,`テニス部`,`バスケ部`,`卓球部`,`水泳部`,`I want to join the tennis club.`],
-[`筆者はなぜそのクラブに入りたいのですか。`,`兄とテニスをするのが好きだから`,`友だちが入るから`,`親にすすめられたから`,`有名な部だから`,`because I like playing tennis with my brother`],
+[`筆者はなぜそのクラブに入りたいのですか。`,`兄とテニスをするのが好きだから`,`友だちが入るから`,`親にすすめられたから`,`有名な部だから`,`because I like playing tennis with my big brother`],
 [`What does the writer want to do in the English club?`,`Make friends from other countries.`,`Sing English songs.`,`Teach English to children.`,`Write letters to teachers.`,`make friends from other countries`]]},
 {id:'e22',title:'My Grandfather\'s Farm',text:`My grandfather has a small farm in the country. He grows rice, tomatoes and sweet potatoes. Every summer, I go to his house and help him. In the morning, we pick tomatoes. They are red and sweet. In the afternoon, we swim in the river near the farm. In autumn, we dig up sweet potatoes together. My grandfather says, "Food is a gift from the earth."`,qs:[
 [`祖父は何を育てていますか。`,`米、トマト、サツマイモ`,`米、キュウリ、ジャガイモ`,`麦、トマト、サツマイモ`,`米、トマト、ニンジン`,`He grows rice, tomatoes and sweet potatoes.`],
