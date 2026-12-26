@@ -49,7 +49,7 @@ shrine|神社|n
 stadium|競技場|n
 pool|プール|n
 fire station|消防署|n
-police station|交番；警察署|n
+police station|警察署|n
 city|市|n
 town|町|n
 village|村|n

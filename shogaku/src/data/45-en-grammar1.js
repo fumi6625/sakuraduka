@@ -17,7 +17,7 @@ I ( ) a student at this school.|am|is|are|do|主語が I なので am。
 How ( ) are you? — I'm eleven.|old|many|much|long|年れいは How old。
 Hello, I'm Emi. What's your name? — ( ).|I'm Tom|I'm fine|I'm eleven|I'm hungry|名前をたずねられたので名前で答える。
 See you ( ). — See you!|later|please|sorry|name|別れのあいさつは See you later.。
-( ) to meet you, too.|Nice|Good|Fine|Happy|Nice to meet you, too. で返す。
+( ) to meet you, too.|Nice|Fine|Here|Thank|Nice to meet you, too. で返す。
 Thank you very much. — ( ).|You're welcome|Nice to meet you|Good night|I'm sorry|お礼には You're welcome.。
 #好きなもの
 I ( ) apples.|like|am|can|go|「好き」は like。
@@ -35,7 +35,7 @@ Do you like music? — Yes, I do. I like ( ) very much.|it|them|we|he|music は1
 I like cats. ( ) you?|How about|What|Where|Who|「あなたはどう？」は How about you?。
 What food do you like? — I like ( ).|curry|tennis|rabbits|purple|food（食べ物）の答えを選ぶ。
 Do you like natto? — No, I ( ). It smells strong.|don't|do|can|am|No のあとは don't。
-I like swimming, ( ) I don't like running.|but|and|so|or|反対の内容をつなぐときは but。
+I like swimming, ( ) I don't like running.|but|because|so|or|反対の内容をつなぐときは but。
 I like music. I ( ) the piano.|play|read|eat|drink|楽器は play を使う。
 #できること
 I ( ) swim.|can|am|do|like|「泳げる」は can swim。
@@ -86,7 +86,7 @@ I ( ) a bath at 8:00.|take|make|eat|play|「おふろに入る」は take a bath
 I ( ) lunch at 12:20.|have|take|go|get|「昼ごはんを食べる」は have lunch。
 What time do you go to school? — I go to school ( ) 8:00.|at|in|on|for|時刻の前は at。
 I ( ) TV after dinner.|watch|see|look|talk|テレビは watch を使う。
-I ( ) my teeth in the morning.|brush|wash|clean|take|「歯をみがく」は brush my teeth。
+I ( ) my teeth in the morning.|brush|play|eat|take|「歯をみがく」は brush my teeth。
 I ( ) dinner with my family.|have|play|take|go|「晩ごはんを食べる」は have dinner。
 What time is it? — It's ( ).|8:15|Tuesday|April|snowy|時刻をたずねられたので時刻で答える。
 I ( ) the dishes after dinner.|wash|take|make|go|「お皿を洗う」は wash the dishes。
@@ -126,7 +126,7 @@ Turn right ( ) the second corner.|at|on|in|to|場所の前は at。
 Is there a bank near here? — Yes, ( ) is.|there|it|that|here|Is there ～? には Yes, there is.。
 #注文・ねだん
 What would you like? — I'd like ( ) hamburger.|a|an|two|many|hamburger は子音ではじまるので a。
-How ( ) is this T-shirt?|much|many|old|long|ねだんは How much。
+How ( ) is this T-shirt?|much|many|far|fast|ねだんは How much。
 How much is it? — It's 500 ( ).|yen|years|cats|o'clock|お金の単位は yen。
 How much are these oranges? — They ( ) 300 yen.|are|is|am|do|these は複数なので They are。
 What would you like? — I'd like ( ) ice cream, please.|an|a|two|many|ice は母音ではじまるので an。
@@ -135,7 +135,7 @@ I'd like a steak, ( ).|please|thanks|sorry|hello|注文のあとに please を�
 Anything ( )? — No, thank you.|else|of|each|most|「ほかに何か？」は Anything else?。
 Here you ( ). — Thank you.|are|do|see|can|ものを渡すときは Here you are.。
 How ( ) apples do you want? — Two, please.|many|much|old|long|数をたずねるのは How many。
-Two ( ), please.|sandwiches|sandwich|a sandwich|one sandwich|2つ以上は es をつけて sandwiches。
+Two ( ), please.|sandwiches|sandwich|a sandwich|one sandwich|2つ以上のときの形にする。ふつうは s だけど、sandwich は es をつけるよ。
 I'd like a ( ) of juice.|glass|pair|bag|piece|ジュースは glass（コップ）に入れる。
 How much is the cake? — It's 450 ( ).|yen|cakes|o'clock|years|金額の単位は yen。
 What would you like for dessert? — I'd like a ( ).|parfait|steak|salad|curry|デザートの答えは parfait。

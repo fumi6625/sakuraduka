@@ -114,7 +114,7 @@ I enjoyed ( ) in the sea.|swimming|swim|swam|swum|enjoy のあとは ing 形。
 I ( ) my friends at the festival yesterday.|met|meet|meets|meeting|yesterday があるので過去形は met。
 I enjoyed ( ) a rice ball.|making|make|makes|made|enjoy のあとは ing 形。
 My best memory is the music ( ).|festival|picture|food|friend|音楽会は music festival。
-I enjoyed the ( ). It was exciting.|sports day|swim|run|tall|運動会は sports day。
+I enjoyed the ( ). It was exciting.|sports day|went|sang|tall|運動会は sports day。
 What was your best memory? — I ( ) the chorus contest last year.|enjoyed|enjoy|enjoys|enjoying|last year があるので過去形は enjoyed。
 We ( ) the festival last Saturday.|enjoyed|enjoy|enjoys|enjoying|last Saturday があるので過去形は enjoyed。
 We ( ) happy at the graduation.|were|was|am|is|we のとき過去は were。
