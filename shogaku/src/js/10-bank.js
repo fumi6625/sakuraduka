@@ -14,7 +14,8 @@ const BANKS=[
 const BK={};const ITEMS={};
 BANKS.forEach(b=>{BK[b[0]]={id:b[0],name:b[1],subj:b[2],items:[]}});
 /* 問題文の直し：idは元の問題文から作るので、文だけを差しかえる（おぼえ具合の記録が消えないように）。元の文 → 直した文 */
-const QFIX={};
+const QFIX={
+ '鎌倉幕府を開いた頼朝をまつる、鎌倉の神社は？':'鎌倉幕府を開いた源頼朝があつくうやまった、鎌倉の神社は？'};
 const reg=it=>{if(QFIX[it.q])it.q=QFIX[it.q];ITEMS[it.id]=it;BK[it.bank].items.push(it);return it};
 const each=(raw,fn)=>{let g='';raw.split('\n').forEach(l=>{l=l.trim();if(!l||l.startsWith('//'))return;if(l[0]==='#'){g=l.slice(1).trim();return}fn(l.split('|').map(x=>x.trim()),g)})};
 const mcRow=(bank,subj)=>(f,g)=>{const w=f.slice(2,5).filter(Boolean);if(f.length<5||w.length<3)return;reg({id:bank+':'+hid(f[0]),bank,subj,k:'mc',tag:g,q:f[0],c:f[1],w,exp:f[5]||''})};
