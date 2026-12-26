@@ -182,6 +182,7 @@ const ACT={
  drillGo(){drillGo()},
  mistDrill(){const items=weakItems(20).map(freshen);if(!items.length){toast('いまミスはありません');return}closePage();startSession({title:'ミス退治（自由練習）',subj:'総',items,skipBrief:true})},
  naiLog(){const c=naiCalc(),label=($('#naiLabel')||{}).value||'学校のテスト';needPin('テストの結果を記録します（目標の点ではなく、実際の点を入れてあるか確かめてから）。',()=>{S.tl.push({d:today(),tot:Math.round(c.tot),gk:c.g,label});S.tl=S.tl.slice(-40);save();renderNaiLog();toast('記録した')})},
+ simOpt(a,t){simTap(t,a)},simStep(a,t){simTap(t,a,true)},noteItem(){if(!PL||!PL.cur)return;PL.hold=true;clearTimeout(PL.timer);noteSheet(PL.cur.it)},noteOpen(a){noteSheet(null,a)},relShow(a){relShow(+a)},deepGo(a){const [d,i]=a.split('|');deepSheet(d,+i)},deepAns(a,t){t.hidden=true;t.nextElementSibling.hidden=false},simOpen(a){simSheet(a)},findOpen(a){findOpen(a)},star(a,t){nfTgl(a);t.outerHTML=starBtn(a);findTop()},find(){NTQ='';openPage('notes');const q=$('#ntQ');if(q)q.focus()},noteSubj(a){NTS=a;renderNotes()},
  naiUndo(){if(!S.tl.length)return;needPin('いちばん新しい記録を消します。',()=>{S.tl.pop();save();renderNaiLog();toast('消した')})},
  msAdd(){
   const memo=$('#msMemo').value.trim();
@@ -239,7 +240,9 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{
  const el=e.target;
- if(el.id==='naiGk'){S.nai.gk=+el.value;S.nai.set=1;save();naiOut()}
+ if(el.dataset.sk){simPaint(el.closest('.sim'));return}
+ if(el.id==='ntQ'){NTQ=el.value;clearTimeout(findShow.t);findShow.t=setTimeout(findShow,180)}
+ else if(el.id==='naiGk'){S.nai.gk=+el.value;S.nai.set=1;save();naiOut()}
  else if(el.id==='setNick'){S.nick=el.value.slice(0,12);saveSoon();renderHud()}
  else if(el.id==='setPin'){el.value=el.value.replace(/\D/g,'').slice(0,4)}
  else if(el.dataset.memo!=null){S.memo[+el.dataset.memo]=el.value;saveSoon()}
@@ -262,7 +265,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!PL&&!PG)
 document.addEventListener('touchstart',()=>{},{passive:true});
 
 /* ---- 開発用：?debug を付けると、テスト用の入り口が出る ---- */
-if(/[?&]debug/.test(location.search))window.__sq={get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
+if(/[?&]debug/.test(location.search))window.__sq={DEEP,deepSheet,findOpen,fdL:()=>fdIndex().L.map(e=>e.key),NOTES,noteFor,noteSheet,figHTML,SIM,get S(){return S},get PL(){return PL},ACT,routeFor,flowState,present,judge,correctText,show,refresh,openPage,makeGen,GEN,BK,ITEMS,startSession,levelUp,setToday,completeStage,recordAnswer,drillItems,lvInfo};
 
 /* ---- 初期化 ---- */
 (function init(){

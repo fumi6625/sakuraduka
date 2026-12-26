@@ -3,6 +3,7 @@ const MENU=[
  ['school','5・6年の学びの旅','学ぶこと・1年半の流れ・自分のめあて','school','var(--pink)'],
  ['diag','診断・テストの記録','いまの実力と、学校のテストの点の記録','chart','var(--cyan)'],
  ['subj','教科ガイド','教科ごとの作戦・お手本ドリル','book','var(--yellow)'],
+ ['notes','解説をさがす・図かん','言葉でさがす／さいきん見た／お気に入り','bulb','var(--lime)'],
  ['ai','AI先生チーム','相談・練習・作戦会議の相手（8人）','chat','var(--lime)'],
  ['mist','ミス図鑑','まちがえた問題の一覧と再戦','splat','var(--orange)'],
  ['family','おうちの人・設定','週報・バックアップ・チームカラー','user','var(--sou)']];
@@ -20,6 +21,7 @@ let PG='';
 function openPage(id){
  if(!$('#pg-'+id))return;
  PG=id;$$('.pg').forEach(p=>p.hidden=p.id!=='pg-'+id);
+ if(id==='notes')renderNotes();
  if(id==='diag'){renderNai();renderDg();renderDiagOut()}
  if(id==='subj')renderSubj();
  if(id==='ai')renderAgents();
