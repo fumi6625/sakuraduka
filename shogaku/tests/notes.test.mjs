@@ -79,7 +79,7 @@ test('解説をさがす：言葉・ひらがな・英単語から見つかる�
   const F = loadCore(['findNotes', 'fdIndex', 'fdBy', 'nhAdd', 'nfTgl', 'S', 'SIM', 'FD_SUB']), L = F.fdIndex().L;
   assert.equal(new Set(L.map((e) => e.key)).size, L.length, '同じキーがある');
   const top = (q) => F.findNotes(q, 6).L.map((e) => e.t).join('／');
-  for (const [q, w] of [['最小公倍数', '最小公倍数'], ['さいしょうこうばいすう', '最小公倍数'], ['わりあい', '割合'], ['ふりこ', 'ふりこ'], ['ひかり', '光'], ['たいかのかいしん', '大化の改新'], ['関ヶ原', '関ヶ原'], ['ＦＲＩＥＮＤ', 'friend'], ['見る', '見る'], ['おおしおのらん', '大塩']]) assert.ok(top(q).includes(w), q + ' → ' + top(q));
+  for (const [q, w] of [['最小公倍数', '最小公倍数'], ['さいしょうこうばいすう', '最小公倍数'], ['わりあい', '割合'], ['ふりこ', 'ふりこ'], ['速さの求め方', '速さ'], ['上弦の月', '月'], ['もののもえかた', '燃'], ['つき', '月'], ['たいかのかいしん', '大化の改新'], ['関ヶ原', '江戸幕府'], ['ＷＡＮＴ', 'want'], ['うつす', '同じ読み'], ['見る', '見る'], ['おおしおのらん', '大塩']]) assert.ok(top(q).includes(w), q + ' → ' + top(q));
   assert.equal(F.findNotes('', 5).L.length, 0);
   L.slice(0, 40).forEach((e) => F.nhAdd(e.key)); F.nhAdd(L[39].key); assert.equal(F.S.nh.length, 30); assert.equal(F.S.nh[0], L[39].key);
   F.nfTgl(L[0].key); assert.equal(F.S.nf.length, 1); F.nfTgl(L[0].key); assert.equal(F.S.nf.length, 0);
