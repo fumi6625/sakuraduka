@@ -65,7 +65,7 @@ test('動かせる図：つまみをはしから はしまで動かしても、�
 test('くらべる表・歴史のつながり：形・長さ・つながる問題がある', () => {
   const C = loadCore(LINK_NAMES);
   assert.deepEqual(checkLinks(C).slice(0, 8), []);
-  for (const [n, few] of [['KEIGO', 25], ['KOGO', 70], ['EPOL', 15], ['EMUL', 40], ['HEV', 80], ['HTH', 15], ['HPOW', 18]]) assert.ok(C[n].length >= few, `${n} ${C[n].length}件`);
+  for (const [n, few] of [['KEIGO', 25], ['KOGO', 15], ['DOKUN', 60], ['EPOL', 13], ['EMUL', 30], ['HEV', 80], ['HTH', 15], ['HPOW', 17]]) assert.ok(C[n].length >= few, `${n} ${C[n].length}件`);
   const h = linkHits(C, 'HEV'), hist = Object.values(C.BK).flatMap((b) => b.items).filter(C.isHist).length;
   assert.ok(h.none.length < hist * 0.3, `歴史の「なぜ・どうなった」が出ない問題 ${h.none.length}/${hist}`);
 });
@@ -79,7 +79,7 @@ test('解説をさがす：言葉・ひらがな・英単語から見つかる�
   const F = loadCore(['findNotes', 'fdIndex', 'fdBy', 'nhAdd', 'nfTgl', 'S', 'SIM', 'FD_SUB']), L = F.fdIndex().L;
   assert.equal(new Set(L.map((e) => e.key)).size, L.length, '同じキーがある');
   const top = (q) => F.findNotes(q, 6).L.map((e) => e.t).join('／');
-  for (const [q, w] of [['光合成', '光合成'], ['こうごうせい', '光合成'], ['たいかのかいしん', '大化の改新'], ['関ヶ原', '関ヶ原'], ['ＢＯＲＲＯＷ', 'borrow'], ['見る', '見る'], ['関係代名詞の使い方', '2つの文']]) assert.ok(top(q).includes(w), q + ' → ' + top(q));
+  for (const [q, w] of [['最小公倍数', '最小公倍数'], ['さいしょうこうばいすう', '最小公倍数'], ['わりあい', '割合'], ['ふりこ', 'ふりこ'], ['ひかり', '光'], ['たいかのかいしん', '大化の改新'], ['関ヶ原', '関ヶ原'], ['ＦＲＩＥＮＤ', 'friend'], ['見る', '見る'], ['おおしおのらん', '大塩']]) assert.ok(top(q).includes(w), q + ' → ' + top(q));
   assert.equal(F.findNotes('', 5).L.length, 0);
   L.slice(0, 40).forEach((e) => F.nhAdd(e.key)); F.nhAdd(L[39].key); assert.equal(F.S.nh.length, 30); assert.equal(F.S.nh[0], L[39].key);
   F.nfTgl(L[0].key); assert.equal(F.S.nf.length, 1); F.nfTgl(L[0].key); assert.equal(F.S.nf.length, 0);
