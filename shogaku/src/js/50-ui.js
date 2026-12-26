@@ -139,5 +139,5 @@ function renderHud(){
  $('#nmN').textContent=S.nick||'ゲスト';
  $('#nmR').innerHTML='Lv.'+L.lv+'<span class="rn">　'+esc(L.name)+'</span>';
  $('#av').innerHTML=avatarSVG();
- $('#hud').innerHTML=`<div class="pl cd"><small>まとめの日まで</small><b>${Math.max(0,d)}</b><i>日</i></div><div class="pl fl"><small>れんぞく</small><b>${curStreak()}</b><i>日</i></div><div class="pl"><small>コイン</small><b>${S.coin}</b></div><button class="fdic" data-act="find" aria-label="解説をさがす"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>`;
+ $('#hud').innerHTML=`<div class="pl cd"><small><span class="hdw">まとめの日</span><span class="hdn">まとめ</span>まで</small><b>${Math.max(0,d)}</b><i>日</i></div><div class="pl fl"><small>れんぞく</small><b>${curStreak()}</b><i>日</i></div><div class="pl"><small>コイン</small><b>${S.coin}</b></div><button class="fdic" data-act="find" aria-label="解説をさがす"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>`;
 }

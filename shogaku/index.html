@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>まなびクエスト</title>
+<meta name="claude:search" content="小学5・6年生の5教科の学習アプリ。4年の復習つき。毎日のドリル、まちがえた問題の復習、図や動かせる図つきのくわしい解説、解説の検索ができる。ノートとはなまるのような、明るい赤とやさしい色の見た目。学習ゲーム、暗記アプリ、家庭学習。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1107,6 +1108,7 @@ html[data-theme=neon] .disk,html[data-theme=night] .disk{color:#fff}
 .pg .bar .bt{white-space:nowrap;flex:none}.fdbox input{background:var(--pn);color:var(--tx);border:3px solid rgba(var(--line-rgb),.6);box-shadow:none;-webkit-appearance:none;appearance:none;width:100%;min-height:52px;font-size:18px;margin:8px 0 4px;border-radius:26px;padding:0 18px}
 .fdrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;width:100%;min-height:50px;margin:6px 0;padding:8px 10px;border:2px solid rgba(var(--line-rgb),.3);border-radius:12px;background:none;color:var(--tx);font:inherit;text-align:left}.fdrow .mini{flex-basis:100%}.star{margin-top:14px}.star[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
 .fdbox input::placeholder{color:var(--tx2);opacity:1}
+.hdn{display:none}@media (max-width:560px){.hdw{display:none}.hdn{display:inline}.hud .pl i{display:none}}
 </style>
 <div id="bg" aria-hidden="true"></div>
 <div class="app">
@@ -7425,7 +7427,7 @@ const NOTES=[];
 NOTES.push({
  id:'m-wari-sansu',s:'数',u:'割合',t:'割合って、何をくらべている？',for:['MQ|割合','G|percent'],kw:['もとにする量','くらべる量'],
  point:'割合（わりあい）は「もとにする量を1と見たとき、くらべる量がいくつ分か」を表す数だよ。',
- fig:[{k:'svg',svg:'<svg viewBox="0 0 340 170"><rect x="50" y="30" width="240" height="30" rx="4" fill="var(--cyan)" stroke="var(--ink)" stroke-width="2.5"/><rect x="50" y="90" width="96" height="30" rx="4" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5"/><line x1="146" y1="24" x2="146" y2="126" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><text x="170" y="50" font-size="14" text-anchor="middle" fill="var(--on)">もと：定員 50人</text><text x="98" y="110" font-size="14" text-anchor="middle" fill="var(--on)">希望 20人</text><text x="50" y="148" font-size="14" text-anchor="middle" fill="var(--ink)">0</text><text x="146" y="148" font-size="14" text-anchor="middle" fill="var(--ink)">0.4</text><text x="290" y="148" font-size="14" text-anchor="middle" fill="var(--ink)">1</text></svg>',cap:'50人を1と見ると、20人は0.4（40%）'},
+ fig:[{k:'svg',svg:'<svg viewBox="0 0 340 170"><rect x="50" y="30" width="240" height="30" rx="4" fill="var(--cyan)" stroke="var(--ink)" stroke-width="2.5"/><rect x="50" y="90" width="96" height="30" rx="4" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5"/><line x1="146" y1="24" x2="146" y2="126" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><text x="220" y="50" font-size="14" text-anchor="middle" fill="var(--on)">もと：定員 50人</text><text x="98" y="110" font-size="14" text-anchor="middle" fill="var(--on)">希望 20人</text><text x="50" y="148" font-size="14" text-anchor="middle" fill="var(--ink)">0</text><text x="146" y="148" font-size="14" text-anchor="middle" fill="var(--ink)">0.4</text><text x="290" y="148" font-size="14" text-anchor="middle" fill="var(--ink)">1</text></svg>',cap:'50人を1と見ると、20人は0.4（40%）'},
   {k:'steps',rows:[['割合 ＝ くらべる量 ÷ もとにする量','20 ÷ 50 ＝ 0.4'],['くらべる量 ＝ もとにする量 × 割合','50 × 0.4 ＝ 20'],['もとにする量 ＝ くらべる量 ÷ 割合','20 ÷ 0.4 ＝ 50']],cap:'3つの式は、同じ関係を言いかえただけ'}],
  body:['「50人のうちの20人」と「10人のうちの8人」。人数は20人が多いけれど、うまり具合は8人のほうが上。もとの大きさがちがうから、**もとを1にそろえて**くらべるんだ。'],
  miss:'「〜の」「〜をもとにすると」の前にある量が、もとにする量。大きい数がもと、とはかぎらないよ。',
@@ -10275,7 +10277,7 @@ function renderHud(){
  $('#nmN').textContent=S.nick||'ゲスト';
  $('#nmR').innerHTML='Lv.'+L.lv+'<span class="rn">　'+esc(L.name)+'</span>';
  $('#av').innerHTML=avatarSVG();
- $('#hud').innerHTML=`<div class="pl cd"><small>まとめの日まで</small><b>${Math.max(0,d)}</b><i>日</i></div><div class="pl fl"><small>れんぞく</small><b>${curStreak()}</b><i>日</i></div><div class="pl"><small>コイン</small><b>${S.coin}</b></div><button class="fdic" data-act="find" aria-label="解説をさがす"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>`;
+ $('#hud').innerHTML=`<div class="pl cd"><small><span class="hdw">まとめの日</span><span class="hdn">まとめ</span>まで</small><b>${Math.max(0,d)}</b><i>日</i></div><div class="pl fl"><small>れんぞく</small><b>${curStreak()}</b><i>日</i></div><div class="pl"><small>コイン</small><b>${S.coin}</b></div><button class="fdic" data-act="find" aria-label="解説をさがす"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>`;
 }
 /* ===== ホーム：「いま やること」が1つだけ大きく出る画面 =====
    習慣づくりの途中の子向け。
